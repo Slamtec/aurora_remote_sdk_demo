@@ -22,7 +22,9 @@ var group__Session__Management =
       [ "handle", "classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#aa5156449a55d476ff788fbb449a60fc9", null ],
       [ "lidar2DMapBuilder", "classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#aaec692cc68218881d6af5ae16135035f", null ],
       [ "mapManager", "classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a6efc994d92a0f5559e6f8f9286aa3ceb", null ],
+      [ "persistenceMap", "classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a8809167a91af8234b95ba048422e5cf8", null ],
       [ "persistentConfig", "group__Cxx__Config__Operations.html#gada7452e147b94b632f6760e05cfbaa60", null ],
+      [ "poi", "group__Cxx__POI__Operations.html#gaba94cdbe818dda5fceb5143b5237b13c", null ],
       [ "rawDataRecorder", "group__Cxx__Data__Recorder__Operations.html#gaf2e2215161948e09c5ee12aad654c335", null ]
     ] ],
     [ "slamtec_aurora_sdk_create_session", "group__Session__Management.html#ga18b5d85d673637250e0cece78fb5bdcb", null ],

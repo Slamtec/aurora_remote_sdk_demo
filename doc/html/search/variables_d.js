@@ -1,23 +1,4 @@
 var searchData=
 [
-  ['offset_5ferror_5fns_1455',['offset_error_ns',['../structslamtec__aurora__sdk__wallclock__accuracy__result__t.html#a658520c07c2d9a2ec4f773840abe3cf6',1,'slamtec_aurora_sdk_wallclock_accuracy_result_t']]],
-  ['offset_5fns_1456',['offset_ns',['../structslamtec__aurora__sdk__timesync__quality__t.html#a9fe6926181d6fd108f0604811b5dcf62',1,'slamtec_aurora_sdk_timesync_quality_t::offset_ns()'],['../structslamtec__aurora__sdk__wallclock__offset__result__t.html#afec6bfd4dc003fe0454bc9c646bda3bb',1,'slamtec_aurora_sdk_wallclock_offset_result_t::offset_ns()'],['../structTimeSyncQuality.html#a6295b9c1e8e9f010168ba188c80c8112',1,'TimeSyncQuality::offset_ns()']]],
-  ['offset_5fstd_5fdev_5fns_1457',['offset_std_dev_ns',['../structslamtec__aurora__sdk__timesync__quality__t.html#a62a2ed05624231171a74ccc94020ea91',1,'slamtec_aurora_sdk_timesync_quality_t::offset_std_dev_ns()'],['../structTimeSyncQuality.html#a0e3c9dc14dc4d989a700558d949f67e5',1,'TimeSyncQuality::offset_std_dev_ns()']]],
-  ['on_5fcamera_5fpreview_5fimage_1458',['on_camera_preview_image',['../struct__slamtec__aurora__sdk__listener__t.html#aaa4b32ba750bcef1591e8e47c7188de2',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fconnection_5fstatus_1459',['on_connection_status',['../struct__slamtec__aurora__sdk__listener__t.html#aae9189b72021c56ce001e35c6cc15da7',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fdepthcam_5fimage_5farrived_1460',['on_depthcam_image_arrived',['../struct__slamtec__aurora__sdk__listener__t.html#a3115fa999bcbbd626980abb4e4fc668e',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fdevice_5fstatus_1461',['on_device_status',['../struct__slamtec__aurora__sdk__listener__t.html#a98c98a830dfc3036d6f8a1f77ca35fdd',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fimu_5fdata_1462',['on_imu_data',['../struct__slamtec__aurora__sdk__listener__t.html#acd69219d54cbe86212e5447dfbf588c9',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fkeyframe_1463',['on_keyframe',['../struct__slamtec__aurora__sdk__map__data__visitor__t.html#a5253ea2441c1e0403f5e6b2e84fdc169',1,'_slamtec_aurora_sdk_map_data_visitor_t']]],
-  ['on_5flidar_5fscan_1464',['on_lidar_scan',['../struct__slamtec__aurora__sdk__listener__t.html#a4bce1867c55517a70683a1550474de4c',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fmap_5fdesc_1465',['on_map_desc',['../struct__slamtec__aurora__sdk__map__data__visitor__t.html#ad34fddc1cca42625c3b0fd6b9b714a1c',1,'_slamtec_aurora_sdk_map_data_visitor_t']]],
-  ['on_5fmap_5fpoint_1466',['on_map_point',['../struct__slamtec__aurora__sdk__map__data__visitor__t.html#acbc13e808d7aa54c64b3816bbab955d7',1,'_slamtec_aurora_sdk_map_data_visitor_t']]],
-  ['on_5fmapping_5fflags_1467',['on_mapping_flags',['../struct__slamtec__aurora__sdk__listener__t.html#acecff8c1235ac878480d9f279b5d025e',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fpose_5faugmentation_5fresult_1468',['on_pose_augmentation_result',['../struct__slamtec__aurora__sdk__listener__t.html#aad7033e9543311bea92eedd5ad94aa5e',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fpose_5fcovariance_1469',['on_pose_covariance',['../struct__slamtec__aurora__sdk__listener__t.html#a549c93b4f3741cb880b377e45032c55e',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fraw_5fimage_5fdata_1470',['on_raw_image_data',['../struct__slamtec__aurora__sdk__listener__t.html#a7a48a7a14bfda0f8b2ef8439446b1059',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5fsemantic_5fsegmentation_5fimage_5farrived_1471',['on_semantic_segmentation_image_arrived',['../struct__slamtec__aurora__sdk__listener__t.html#a32d9ada6a8c305250316023f8561d3ce',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['on_5ftracking_5fdata_1472',['on_tracking_data',['../struct__slamtec__aurora__sdk__listener__t.html#afd79507bee83b3a3e514fa48d836bf22',1,'_slamtec_aurora_sdk_listener_t']]],
-  ['outlier_5fthreshold_1473',['outlier_threshold',['../structslamtec__aurora__sdk__timesync__options__t.html#a7c7e549d71a9bc0176e0b800a6cc7a80',1,'slamtec_aurora_sdk_timesync_options_t::outlier_threshold()'],['../structTimeSyncOptions.html#a5ee7a23d773a8368d21b475ace2bfca6',1,'TimeSyncOptions::outlier_threshold()']]],
-  ['output_5ffrequency_1474',['output_frequency',['../struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a2a55a895a0656424b608dbc1520e594a',1,'_slamtec_aurora_sdk_pose_augmentation_config_t']]]
+  ['name_1880',['name',['../struct__slamtec__aurora__sdk__poi__info__t.html#af9a2b13f8fae427f5bcfc8951d794e90',1,'_slamtec_aurora_sdk_poi_info_t::name()'],['../struct__slamtec__aurora__sdk__poi__selector__t.html#aad0d9e34df1f778a6381af0ed075a31d',1,'_slamtec_aurora_sdk_poi_selector_t::name()'],['../struct__slamtec__aurora__sdk__poi__update__t.html#a19dbdf5b40653e322b6cd5c58dd34eed',1,'_slamtec_aurora_sdk_poi_update_t::name()']]]
 ];

@@ -13,6 +13,12 @@ This demo demonstrates how to retrieve and export camera calibration and transfo
   - IMU to Camera transformation matrix
   - External Camera transformation matrix
 
+- **Stereo Depth Calibration Export** *(SDK 2.2)*: Retrieves and exports the calibration of the rectified stereo depth camera:
+  - Rectification matrix R1 (3x3)
+  - Projection matrix P1 (3x4)
+  - Disparity-to-depth reprojection matrix Q (4x4), usable with `cv::reprojectImageTo3D`
+  - Disparity map size and maximum disparity
+
 - **Multiple Output Formats**: Supports both XML and YAML formats for OpenCV compatibility
 
 - **Command Line Interface**: Full command-line support with options for output directory and format selection
@@ -55,6 +61,7 @@ The demo generates the following calibration files:
 2. **right_camera_calibration.xml/yml**: Right camera intrinsic parameters  
 3. **stereo_calibration.xml/yml**: Complete stereo camera setup parameters
 4. **transform_calibration.xml/yml**: Device transform calibration data
+5. **stereo_depth_calibration.xml/yml**: Rectified stereo depth camera calibration (R1/P1/Q, disparity size, max disparity) — only exported when the device provides a stereo depth camera
 
 ## Example Output
 
@@ -81,10 +88,20 @@ IMU to Camera Translation: [0.025, 0.012, -0.008]
 External Camera Translation: [0.000, 0.000, 0.000]
 ===================================
 
+=== Stereo Depth Calibration Summary ===
+Disparity Size: 640x400
+Max Disparity: 192
+P1 (3x4 projection matrix):
+  [455.2185, 0.0000, 335.6803, 0.0000]
+  [0.0000, 455.2185, 201.2264, 0.0000]
+  [0.0000, 0.0000, 1.0000, 0.0000]
+========================================
+
 Left camera calibration exported to: ./calibration/left_camera_calibration.xml
 Right camera calibration exported to: ./calibration/right_camera_calibration.xml
 Stereo calibration exported to: ./calibration/stereo_calibration.xml
 Transform calibration exported to: ./calibration/transform_calibration.xml
+Stereo depth calibration exported to: ./calibration/stereo_depth_calibration.xml
 
 Calibration export completed successfully!
 ```

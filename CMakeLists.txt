@@ -146,6 +146,18 @@ target_link_libraries(transform_manager ${AURORA_LIB_NAME})
 add_executable(dashcam_recorder demo/dashcam_recorder/src/dashcam_recorder.cpp)
 target_link_libraries(dashcam_recorder ${AURORA_LIB_NAME})
 
+## persistence_map
+add_executable(persistence_map demo/persistence_map/src/persistence_map.cpp)
+target_link_libraries(persistence_map ${AURORA_LIB_NAME})
+
+## poi_manager
+add_executable(poi_manager demo/poi_manager/src/poi_manager.cpp)
+target_link_libraries(poi_manager ${AURORA_LIB_NAME})
+
+## localization_control
+add_executable(localization_control demo/localization_control/src/localization_control.cpp)
+target_link_libraries(localization_control ${AURORA_LIB_NAME})
+
 ## system_power
 add_executable(system_power demo/system_power/src/system_power.cpp)
 target_link_libraries(system_power ${AURORA_LIB_NAME})
@@ -157,6 +169,11 @@ if(ENABLE_DEMOS_WITH_OPENCV)
 add_executable(frame_preview demo/frame_preview/src/frame_preview.cpp)
 target_include_directories(frame_preview PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(frame_preview ${AURORA_LIB_NAME} ${OpenCV_LIBS})
+
+## full resolution preview
+add_executable(fullres_preview demo/fullres_preview/src/fullres_preview.cpp)
+target_include_directories(fullres_preview PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(fullres_preview ${AURORA_LIB_NAME} ${OpenCV_LIBS})
 
 ## map render
 add_executable(map_render demo/map_render/src/map_render.cpp)

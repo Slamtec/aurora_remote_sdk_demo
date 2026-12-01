@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['_7econfigdata_1354',['~ConfigData',['../classrp_1_1standalone_1_1aurora_1_1ConfigData.html#a01da2a3b4efc5e1e71997a025aa28e93',1,'rp::standalone::aurora::ConfigData']]],
-  ['_7eremotedashcamstorageinfo_1355',['~RemoteDashcamStorageInfo',['../classrp_1_1standalone_1_1aurora_1_1RemoteDashcamStorageInfo.html#ae4ab202155d8bcc4fe9e9cba203a11ca',1,'rp::standalone::aurora::RemoteDashcamStorageInfo']]],
-  ['_7eremotetimesyncclient_1356',['~RemoteTimeSyncClient',['../classRemoteTimeSyncClient.html#a0c26aee7733837ab07ede1375aca9d88',1,'RemoteTimeSyncClient']]]
+  ['unregister_1754',['unregister',['../classrp_1_1standalone_1_1aurora_1_1RemotePOIMonitor.html#a0372ea9bf22ee87be3a3e7b94fa8d3e9',1,'rp::standalone::aurora::RemotePOIMonitor']]],
+  ['update_1755',['update',['../classrp_1_1standalone_1_1aurora_1_1POIManager.html#a4a9a3ce8000fb18a197d4bef9d37b2b2',1,'rp::standalone::aurora::POIManager']]],
+  ['updatemulti_1756',['updateMulti',['../classrp_1_1standalone_1_1aurora_1_1POIManager.html#a523419cac6cbd9faec0d44939009e08f',1,'rp::standalone::aurora::POIManager']]]
 ];

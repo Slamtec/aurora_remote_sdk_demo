@@ -20,7 +20,7 @@ This repository contains the Demo code and project skeleton for using the SLAMTE
 
 ## ROS Integration
 - SLAMTEC provides Aurora ROS wrapper nodes for [ROS](https://github.com/Slamtec/aurora_ros) and [ROS2](https://github.com/Slamtec/aurora_ros/tree/ros2).
-- You can find the wrapper nodes on SLAMTEC Aurora Website. ([ROS Wrapper Nodes](https://developer.slamtec.com/docs/slamware/aurora-ros2-sdk-en/))
+- You can find the wrapper nodes on SLAMTEC Aurora Website. ([ROS Wrapper Nodes](https://developer.slamtec.com/docs/slamware/aurora_ros2_sdk_en/))
 - Some Aurora specific features are not supported in the ROS wrapper nodes, such as the auto floor detection.
 - If you want to use the Aurora specific features, you need to use the Remote SDK.
 
@@ -77,7 +77,20 @@ This is the API reference for the Remote SDK. It contains the function prototype
 
 #### relocalization  
 - Demonstrates how to trigger relocalization to establish device position in a known map.
+- Shows the pose update policy (`ON_TRACK_ONLY`), mapping/localization mode events, and tracking working state monitoring (SDK 2.2).
+- Prints the per-frame stream state next to the on-demand tracking status snapshot (SDK 2.2).
 - [📖 Detailed README](demo/relocalization/README.md)
+
+#### localization_control (SDK 2.2)
+- Pause localization in place without losing the map, and resume it choosing how the pose is re-established.
+- Force the device's pose onto a POI or a literal pose, and watch the recovery ladder to its conclusion — including the wrong-pose case.
+- Configure the startup pose the device comes up at after the boot auto-load.
+- [📖 Detailed README](demo/localization_control/README.md)
+
+#### poi_manager (SDK 2.2)
+- Interactive console for the points of interest stored by the device: add, query, rename, move, remove, batch operations.
+- Client side cache control and POI update monitors that report changes without polling.
+- [📖 Detailed README](demo/poi_manager/README.md)
 
 #### pure_c_demo
 - Pure C implementation without C++ wrapper dependencies.
@@ -88,12 +101,15 @@ This is the API reference for the Remote SDK. It contains the function prototype
 #### depthcam_view
 ![depthcam_view](res/demo_depthcam.gif)
 - Depth camera visualization with 3D point cloud export capabilities.
+- Runtime toggle of the stereo depth precision (high-accuracy) mode (SDK 2.2).
+- Per-pixel stereo confidence map, fetched atomically with the depth frame, with a live confidence threshold (SDK 2.2).
 - Requires OpenCV.
 - [📖 Detailed README](demo/depthcam_view/README.md)
 
 #### semantic_segmentation
 ![Semantic Segmentation Demo](res/demo_sematic_seg.gif)
 - Real-time semantic segmentation with interactive visualization and model switching.
+- Per-instance detection bounding boxes with class label and confidence (SDK 2.2).
 - Requires OpenCV.
 - [📖 Detailed README](demo/semantic_segmentation/README.md)
 
@@ -106,8 +122,15 @@ This is the API reference for the Remote SDK. It contains the function prototype
 #### frame_preview
 ![frame_preview](res/demo_tracking_prev_full.png)
 - Captures and displays tracking frames and raw stereo camera images.
+- Shows the tracking working state and the current tracking map ID (SDK 2.2).
 - Requires OpenCV.
 - [📖 Detailed README](demo/frame_preview/README.md)
+
+#### fullres_preview
+- Streams and displays the full sensor resolution (high-res) camera images (SDK 2.2).
+- Maps tracking keypoints onto the full-res image and demonstrates the high-res ↔ standard image transform APIs.
+- Requires OpenCV and a device supporting the high-resolution image stream.
+- [📖 Detailed README](demo/fullres_preview/README.md)
 
 #### lidar_scan_plot
 ![lidar_scan_plot](res/demo.lidar.scan.rendering.gif)  
@@ -131,7 +154,15 @@ This is the API reference for the Remote SDK. It contains the function prototype
 
 #### vslam_map_saveload
 - Command-line tool for downloading/uploading VSLAM maps to/from devices.
+- Upload session options: freeze localization during the load, and recover tracking at a given pose (SDK 2.2).
 - [📖 Detailed README](demo/vslam_map_saveload/README.md)
+
+#### persistence_map (SDK 2.2)
+- Interactive console for managing the in-device persistent maps: list, save, load, delete, rename.
+- Configure a map to be automatically loaded at device boot, and the startup pose the device comes up at.
+- Load a map together with the pose the tracker should recover at in it.
+- Availability is detected from the device feature bitmap.
+- [📖 Detailed README](demo/persistence_map/README.md)
 
 
 
@@ -139,11 +170,13 @@ This is the API reference for the Remote SDK. It contains the function prototype
 
 #### calibration_exporter
 - Command-line tool for exporting camera and transform calibration data.
+- Exports the rectified stereo depth camera calibration (R1/P1/Q) as well (SDK 2.2).
 - Requires OpenCV.
 - [📖 Detailed README](demo/calibration_exporter/README.md)
 
 #### device_info_monitor
 - Real-time monitoring of device basic information and status.
+- Decodes the feature bitmaps (persistence map, dashcam, high-res camera, ...) and logs device status events including the new mapping/localization mode, POI updated and configuration optimized events (SDK 2.2).
 - [📖 Detailed README](demo/device_info_monitor/README.md)
 
 ### Dataset Recording Demos (SDK 2.0)

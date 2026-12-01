@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -117,6 +117,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga735a6217e4d60986f09745af2aa811f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#ga735a6217e4d60986f09745af2aa811f8">slamtec_aurora_sdk_dataprovider_depthcam_peek_frame</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, slamtec_aurora_sdk_depthcam_frame_type_t frame_type, <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</a> *frame_desc_out, const <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t</a> *frame_buffer)</td></tr>
 <tr class="memdesc:ga735a6217e4d60986f09745af2aa811f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek the current depth camera frame.  <a href="group__EnhancedImaging__Operations.html#ga735a6217e4d60986f09745af2aa811f8">More...</a><br /></td></tr>
 <tr class="separator:ga735a6217e4d60986f09745af2aa811f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf5904ac4f31c3bc56866613ac82d65f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#gaf5904ac4f31c3bc56866613ac82d65f1">slamtec_aurora_sdk_dataprovider_depthcam_peek_frame_with_confidence</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, slamtec_aurora_sdk_depthcam_frame_type_t frame_type, <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</a> *frame_desc_out, const <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t</a> *frame_buffer, <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</a> *conf_desc_out, const <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t</a> *conf_buffer)</td></tr>
+<tr class="memdesc:gaf5904ac4f31c3bc56866613ac82d65f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek a depth camera frame together with its per-pixel confidence map, atomically.  <a href="group__EnhancedImaging__Operations.html#gaf5904ac4f31c3bc56866613ac82d65f1">More...</a><br /></td></tr>
+<tr class="separator:gaf5904ac4f31c3bc56866613ac82d65f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga6fe446ab04f7b57fcf53aa418a90e617"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#ga6fe446ab04f7b57fcf53aa418a90e617">slamtec_aurora_sdk_dataprovider_depthcam_peek_related_rectified_image</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, uint64_t timestamp, <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</a> *frame_desc_out, const <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t</a> *frame_buffer)</td></tr>
 <tr class="memdesc:ga6fe446ab04f7b57fcf53aa418a90e617"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek the related rectified image of the current depth camera frame.  <a href="group__EnhancedImaging__Operations.html#ga6fe446ab04f7b57fcf53aa418a90e617">More...</a><br /></td></tr>
 <tr class="separator:ga6fe446ab04f7b57fcf53aa418a90e617"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -132,6 +135,18 @@ Functions</h2></td></tr>
 <tr class="memitem:ga67c36d38bc9981dd9e1fde7f35e90b0a"><td class="memItemLeft" align="right" valign="top">int AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#ga67c36d38bc9981dd9e1fde7f35e90b0a">slamtec_aurora_sdk_dataprovider_semantic_segmentation_is_using_alternative_model</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle)</td></tr>
 <tr class="memdesc:ga67c36d38bc9981dd9e1fde7f35e90b0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the semantic segmentation is using the alternative model.  <a href="group__EnhancedImaging__Operations.html#ga67c36d38bc9981dd9e1fde7f35e90b0a">More...</a><br /></td></tr>
 <tr class="separator:ga67c36d38bc9981dd9e1fde7f35e90b0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1d593dc2a6f9242007042616590eb13a"><td class="memItemLeft" align="right" valign="top">int AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#ga1d593dc2a6f9242007042616590eb13a">slamtec_aurora_sdk_dataprovider_semantic_segmentation_is_current_model_bounding_box_supported</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle)</td></tr>
+<tr class="memdesc:ga1d593dc2a6f9242007042616590eb13a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether the currently-selected semantic segmentation model provides per-instance bounding boxes.  <a href="group__EnhancedImaging__Operations.html#ga1d593dc2a6f9242007042616590eb13a">More...</a><br /></td></tr>
+<tr class="separator:ga1d593dc2a6f9242007042616590eb13a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga87be5bda2df3716b7ed36fa6248d7f42"><td class="memItemLeft" align="right" valign="top">int AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#ga87be5bda2df3716b7ed36fa6248d7f42">slamtec_aurora_sdk_dataprovider_depthcam_is_precision_mode_enabled</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle)</td></tr>
+<tr class="memdesc:ga87be5bda2df3716b7ed36fa6248d7f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether the stereo-depth high-accuracy ("precision") mode is currently enabled.  <a href="group__EnhancedImaging__Operations.html#ga87be5bda2df3716b7ed36fa6248d7f42">More...</a><br /></td></tr>
+<tr class="separator:ga87be5bda2df3716b7ed36fa6248d7f42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabc30c40ea7ff3f8f73102b5882054c41"><td class="memItemLeft" align="right" valign="top">int AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#gabc30c40ea7ff3f8f73102b5882054c41">slamtec_aurora_sdk_dataprovider_depthcam_get_confidence_threshold</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle)</td></tr>
+<tr class="memdesc:gabc30c40ea7ff3f8f73102b5882054c41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the stereo-depth confidence threshold the device is currently applying.  <a href="group__EnhancedImaging__Operations.html#gabc30c40ea7ff3f8f73102b5882054c41">More...</a><br /></td></tr>
+<tr class="separator:gabc30c40ea7ff3f8f73102b5882054c41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa18da36ea58cfccf86b92be99db3e6d1"><td class="memItemLeft" align="right" valign="top">int AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#gaa18da36ea58cfccf86b92be99db3e6d1">slamtec_aurora_sdk_dataprovider_depthcam_is_confidence_map_supported</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle)</td></tr>
+<tr class="memdesc:gaa18da36ea58cfccf86b92be99db3e6d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether the connected device's stereo model provides the per-pixel confidence map.  <a href="group__EnhancedImaging__Operations.html#gaa18da36ea58cfccf86b92be99db3e6d1">More...</a><br /></td></tr>
+<tr class="separator:gaa18da36ea58cfccf86b92be99db3e6d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga7c039cd6978c88536bddec4a4520b3ea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#ga7c039cd6978c88536bddec4a4520b3ea">slamtec_aurora_sdk_dataprovider_semantic_segmentation_get_config_info</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, <a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__config__info.html">slamtec_aurora_sdk_semantic_segmentation_config_info_t</a> *config_info)</td></tr>
 <tr class="memdesc:ga7c039cd6978c88536bddec4a4520b3ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the semantic segmentation config info.  <a href="group__EnhancedImaging__Operations.html#ga7c039cd6978c88536bddec4a4520b3ea">More...</a><br /></td></tr>
 <tr class="separator:ga7c039cd6978c88536bddec4a4520b3ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -147,6 +162,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga62e0136b7771fdc8a0e311469473348c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#ga62e0136b7771fdc8a0e311469473348c">slamtec_aurora_sdk_dataprovider_semantic_segmentation_peek_frame</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</a> *frame_desc_out, const <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t</a> *frame_buffer)</td></tr>
 <tr class="memdesc:ga62e0136b7771fdc8a0e311469473348c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek the current semantic segmentation frame.  <a href="group__EnhancedImaging__Operations.html#ga62e0136b7771fdc8a0e311469473348c">More...</a><br /></td></tr>
 <tr class="separator:ga62e0136b7771fdc8a0e311469473348c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2fef98a8e2496b4fb707296260a64d73"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__EnhancedImaging__Operations.html#ga2fef98a8e2496b4fb707296260a64d73">slamtec_aurora_sdk_dataprovider_semantic_segmentation_peek_frame_with_bounding_boxes</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</a> *frame_desc_out, const <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t</a> *frame_buffer, <a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__bounding__box__info.html">slamtec_aurora_sdk_semantic_segmentation_bounding_box_info_t</a> *bounding_box_info_out)</td></tr>
+<tr class="memdesc:ga2fef98a8e2496b4fb707296260a64d73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek the current semantic segmentation frame AND its bounding boxes atomically.  <a href="group__EnhancedImaging__Operations.html#ga2fef98a8e2496b4fb707296260a64d73">More...</a><br /></td></tr>
+<tr class="separator:ga2fef98a8e2496b4fb707296260a64d73"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Functions for accessing Enhanced Imaging data. </p>
@@ -214,6 +232,34 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="gabc30c40ea7ff3f8f73102b5882054c41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabc30c40ea7ff3f8f73102b5882054c41">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_dataprovider_depthcam_get_confidence_threshold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_depthcam_get_confidence_threshold </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the stereo-depth confidence threshold the device is currently applying. </p>
+<p>Reflects the value the device last confirmed, so it stays correct even when another client changes it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the current threshold, 0..255. Devices without confidence support report the default (1). </dd></dl>
+
+</div>
+</div>
 <a id="gae8086c1a512f57fc643237d2f691fe5b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gae8086c1a512f57fc643237d2f691fe5b">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_dataprovider_depthcam_get_config_info()</h2>
 
@@ -242,6 +288,61 @@ Functions</h2></td></tr>
 
 <p>Get the depth camera config info. </p>
 <p>Caller can use this function to get the depth camera config info. </p>
+
+</div>
+</div>
+<a id="gaa18da36ea58cfccf86b92be99db3e6d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa18da36ea58cfccf86b92be99db3e6d1">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_dataprovider_depthcam_is_confidence_map_supported()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_depthcam_is_confidence_map_supported </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check whether the connected device's stereo model provides the per-pixel confidence map. </p>
+<p>When non-zero, slamtec_aurora_sdk_dataprovider_depthcam_peek_frame_with_confidence can return the per-pixel map (enable its streaming first via SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_DEPTH_CONFIDENCE) and slamtec_aurora_sdk_controller_set_stereo_depth_confidence_threshold is honoured by the device. Zero on older devices and on models without confidence output.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>non-zero if the confidence map is supported, zero otherwise </dd></dl>
+
+</div>
+</div>
+<a id="ga87be5bda2df3716b7ed36fa6248d7f42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga87be5bda2df3716b7ed36fa6248d7f42">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_dataprovider_depthcam_is_precision_mode_enabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_depthcam_is_precision_mode_enabled </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check whether the stereo-depth high-accuracy ("precision") mode is currently enabled. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>non-zero if the high-accuracy mode is enabled, zero otherwise </dd></dl>
 
 </div>
 </div>
@@ -314,6 +415,75 @@ Functions</h2></td></tr>
     <tr><td class="paramname">frame_type</td><td>- the frame type </td></tr>
     <tr><td class="paramname">frame_desc</td><td>- the frame description </td></tr>
     <tr><td class="paramname">frame_buffer</td><td>- the frame buffer </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the error code </dd></dl>
+
+</div>
+</div>
+<a id="gaf5904ac4f31c3bc56866613ac82d65f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf5904ac4f31c3bc56866613ac82d65f1">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_dataprovider_depthcam_peek_frame_with_confidence()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API slamtec_aurora_sdk_dataprovider_depthcam_peek_frame_with_confidence </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">slamtec_aurora_sdk_depthcam_frame_type_t&#160;</td>
+          <td class="paramname"><em>frame_type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</a> *&#160;</td>
+          <td class="paramname"><em>frame_desc_out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t</a> *&#160;</td>
+          <td class="paramname"><em>frame_buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</a> *&#160;</td>
+          <td class="paramname"><em>conf_desc_out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t</a> *&#160;</td>
+          <td class="paramname"><em>conf_buffer</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Peek a depth camera frame together with its per-pixel confidence map, atomically. </p>
+<p>Returns the requested frame AND the confidence map of the SAME capture, read under one lock on the SDK side &ndash; fetching them with two separate peek calls can straddle a frame arrival and pair an image with another frame's confidence.</p>
+<p>Uses the same two-call idiom as slamtec_aurora_sdk_dataprovider_depthcam_peek_frame: call once with NULL frame_data pointers to learn both buffer sizes, then again with allocated buffers.</p>
+<p>On devices/models without confidence support (see support_confidence_map in slamtec_aurora_sdk_depthcam_config_info_t), or for a frame that carries no map, the call still succeeds and conf_desc_out-&gt;image_desc.data_size is 0.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+    <tr><td class="paramname">frame_type</td><td>- the frame type to retrieve (typically DEPTH_MAP or POINT3D) </td></tr>
+    <tr><td class="paramname">frame_desc_out</td><td>- the frame descriptor to be filled </td></tr>
+    <tr><td class="paramname">frame_buffer</td><td>- the caller-allocated buffer for the frame data </td></tr>
+    <tr><td class="paramname">conf_desc_out</td><td>- the confidence map descriptor to be filled; may be NULL if not wanted </td></tr>
+    <tr><td class="paramname">conf_buffer</td><td>- the caller-allocated buffer for the confidence data (one uint8 per pixel, image format gray); may be NULL to fetch the descriptor only </td></tr>
   </table>
   </dd>
 </dl>
@@ -582,6 +752,35 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga1d593dc2a6f9242007042616590eb13a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1d593dc2a6f9242007042616590eb13a">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_dataprovider_semantic_segmentation_is_current_model_bounding_box_supported()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_semantic_segmentation_is_current_model_bounding_box_supported </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check whether the currently-selected semantic segmentation model provides per-instance bounding boxes. </p>
+<p>bbox output is a per-model capability, so the result tracks the active model selection and</p>
+<p>changes when the segmentation model is switched.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>non-zero if the current model outputs per-instance bounding boxes + confidence, zero otherwise </dd></dl>
+
+</div>
+</div>
 <a id="gabd690554a092b5d6693296d46e1d90a1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gabd690554a092b5d6693296d46e1d90a1">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_dataprovider_semantic_segmentation_is_ready()</h2>
 
@@ -664,6 +863,59 @@ Functions</h2></td></tr>
     <tr><td class="paramname">frame_type</td><td>- the frame type </td></tr>
     <tr><td class="paramname">frame_desc_out</td><td>- the frame description </td></tr>
     <tr><td class="paramname">frame_buffer</td><td>- the frame buffer </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the error code </dd></dl>
+
+</div>
+</div>
+<a id="ga2fef98a8e2496b4fb707296260a64d73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2fef98a8e2496b4fb707296260a64d73">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_dataprovider_semantic_segmentation_peek_frame_with_bounding_boxes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API slamtec_aurora_sdk_dataprovider_semantic_segmentation_peek_frame_with_bounding_boxes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</a> *&#160;</td>
+          <td class="paramname"><em>frame_desc_out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t</a> *&#160;</td>
+          <td class="paramname"><em>frame_buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__bounding__box__info.html">slamtec_aurora_sdk_semantic_segmentation_bounding_box_info_t</a> *&#160;</td>
+          <td class="paramname"><em>bounding_box_info_out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Peek the current semantic segmentation frame AND its bounding boxes atomically. </p>
+<p>Retrieves the class map (frame) and the per-instance detection boxes of the most recent segmentation frame in a SINGLE call, so both are guaranteed to come from the SAME frame. Prefer this over peeking the frame and boxes in two separate calls, which can race and return a mask and boxes from different frames. <code>bounding_box_info_out</code> may be NULL if the boxes are not wanted. The frame follows the same two-call (size then fill) idiom as _peek_frame (call once with frame_buffer-&gt;frame_data == NULL to size, then again to fill).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+    <tr><td class="paramname">frame_desc_out</td><td>- receives the frame description </td></tr>
+    <tr><td class="paramname">frame_buffer</td><td>- the frame buffer (class map) </td></tr>
+    <tr><td class="paramname">bounding_box_info_out</td><td>- receives the bounding boxes of the same frame (may be NULL) </td></tr>
   </table>
   </dd>
 </dl>

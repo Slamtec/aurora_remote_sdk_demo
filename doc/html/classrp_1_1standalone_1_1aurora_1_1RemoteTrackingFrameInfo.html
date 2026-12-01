@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -141,6 +141,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a0f3de8685cd6b585f6ef39fda2481024"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteTrackingFrameInfo.html#a0f3de8685cd6b585f6ef39fda2481024">getKeypointsRightCount</a> () const</td></tr>
 <tr class="memdesc:a0f3de8685cd6b585f6ef39fda2481024"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the right keypoints count.  <a href="classrp_1_1standalone_1_1aurora_1_1RemoteTrackingFrameInfo.html#a0f3de8685cd6b585f6ef39fda2481024">More...</a><br /></td></tr>
 <tr class="separator:a0f3de8685cd6b585f6ef39fda2481024"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace7c8a2326425eb498d8ed7a8fddaea8"><td class="memItemLeft" align="right" valign="top">slamtec_aurora_sdk_working_state_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteTrackingFrameInfo.html#ace7c8a2326425eb498d8ed7a8fddaea8">getWorkingState</a> () const</td></tr>
+<tr class="memdesc:ace7c8a2326425eb498d8ed7a8fddaea8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current working state.  <a href="classrp_1_1standalone_1_1aurora_1_1RemoteTrackingFrameInfo.html#ace7c8a2326425eb498d8ed7a8fddaea8">More...</a><br /></td></tr>
+<tr class="separator:ace7c8a2326425eb498d8ed7a8fddaea8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfc4d48c6ff2997abea8b05ccffd7ecf"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteTrackingFrameInfo.html#acfc4d48c6ff2997abea8b05ccffd7ecf">getCurrentMapId</a> () const</td></tr>
+<tr class="memdesc:acfc4d48c6ff2997abea8b05ccffd7ecf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current tracking map ID.  <a href="classrp_1_1standalone_1_1aurora_1_1RemoteTrackingFrameInfo.html#acfc4d48c6ff2997abea8b05ccffd7ecf">More...</a><br /></td></tr>
+<tr class="separator:acfc4d48c6ff2997abea8b05ccffd7ecf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a45a864810ad0dda35033f9a2310b1169"><td class="memItemLeft" align="right" valign="top"><a id="a45a864810ad0dda35033f9a2310b1169"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>reset</b> ()</td></tr>
 <tr class="separator:a45a864810ad0dda35033f9a2310b1169"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -310,6 +316,34 @@ std::vector&lt; <a class="el" href="group__SDK__Basic__Data__Types.html#ga1bdc64
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="acfc4d48c6ff2997abea8b05ccffd7ecf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfc4d48c6ff2997abea8b05ccffd7ecf">&#9670;&nbsp;</a></span>getCurrentMapId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t rp::standalone::aurora::RemoteTrackingFrameInfo::getCurrentMapId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the current tracking map ID. </p>
+<dl class="section return"><dt>Returns</dt><dd>The map ID </dd></dl>
+
+</div>
+</div>
 <a id="a97e7fb475b94cf419786b46b9c061e5d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a97e7fb475b94cf419786b46b9c061e5d">&#9670;&nbsp;</a></span>getKeypointsLeftBuffer()</h2>
 
@@ -419,6 +453,34 @@ std::vector&lt; <a class="el" href="group__SDK__Basic__Data__Types.html#ga1bdc64
 
 <p>Get the right keypoints count. </p>
 <p>This function is used to get the right keypoints count. </p><dl class="section return"><dt>Returns</dt><dd>The right keypoints count </dd></dl>
+
+</div>
+</div>
+<a id="ace7c8a2326425eb498d8ed7a8fddaea8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace7c8a2326425eb498d8ed7a8fddaea8">&#9670;&nbsp;</a></span>getWorkingState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">slamtec_aurora_sdk_working_state_t rp::standalone::aurora::RemoteTrackingFrameInfo::getWorkingState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the current working state. </p>
+<dl class="section return"><dt>Returns</dt><dd>The working state value from slamtec_aurora_sdk_working_state_types </dd></dl>
 
 </div>
 </div>

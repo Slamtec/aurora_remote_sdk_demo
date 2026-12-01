@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -118,6 +118,17 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>image_height</b></td><
 <tr class="memitem:a36fc7e66204b20d3d17232d671aff1da"><td class="memItemLeft" align="right" valign="top"><a id="a36fc7e66204b20d3d17232d671aff1da"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>binded_cam_id</b></td></tr>
 <tr class="separator:a36fc7e66204b20d3d17232d671aff1da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fb5e5ec0f1058aa2dc744dfede1dd3e"><td class="memItemLeft" align="right" valign="top"><a id="a6fb5e5ec0f1058aa2dc744dfede1dd3e"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>support_precision_mode</b></td></tr>
+<tr class="separator:a6fb5e5ec0f1058aa2dc744dfede1dd3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af30cf14098c15e94382f68f77ed07cd6"><td class="memItemLeft" align="right" valign="top"><a id="af30cf14098c15e94382f68f77ed07cd6"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__depthcam__config__info.html#af30cf14098c15e94382f68f77ed07cd6">support_confidence_map</a></td></tr>
+<tr class="memdesc:af30cf14098c15e94382f68f77ed07cd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-zero when the device's stereo model emits a per-pixel confidence map and honours the confidence threshold. Zero on older devices and models. <br /></td></tr>
+<tr class="separator:af30cf14098c15e94382f68f77ed07cd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a633990415a116b2fba8e197094a4b0de"><td class="memItemLeft" align="right" valign="top"><a id="a633990415a116b2fba8e197094a4b0de"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__depthcam__config__info.html#a633990415a116b2fba8e197094a4b0de">confidence_threshold</a></td></tr>
+<tr class="memdesc:a633990415a116b2fba8e197094a4b0de"><td class="mdescLeft">&#160;</td><td class="mdescRight">The confidence gate the device is currently applying (0..255): disparity pixels whose confidence is below this are masked to 0. 1 masks only what the model itself rejects (the historical behaviour), 0 disables masking. Meaningless when support_confidence_map is zero. <br /></td></tr>
+<tr class="separator:a633990415a116b2fba8e197094a4b0de"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li>inc/<a class="el" href="aurora__pubsdk__objects_8h_source.html">aurora_pubsdk_objects.h</a></li>

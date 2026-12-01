@@ -1,5 +1,6 @@
 var group__SDK__Cxx__Wrapper =
 [
+    [ "POI Operations", "group__Cxx__POI__Operations.html", "group__Cxx__POI__Operations" ],
     [ "SDK Callback Types", "group__SDK__Callback__Types.html", "group__SDK__Callback__Types" ],
     [ "Session Management", "group__Cxx__Session__Management.html", "group__Cxx__Session__Management" ],
     [ "Controller Operations", "group__Cxx__Controller__Operations.html", "group__Cxx__Controller__Operations" ],
