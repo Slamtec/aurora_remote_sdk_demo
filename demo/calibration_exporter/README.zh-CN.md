@@ -13,6 +13,12 @@
   - IMU 到相机的变换矩阵
   - 外部相机变换矩阵
 
+- **双目深度标定导出** *(SDK 2.2)*: 检索和导出矫正后双目深度相机的标定参数：
+  - 矫正矩阵 R1（3x3）
+  - 投影矩阵 P1（3x4）
+  - 视差-深度重投影矩阵 Q（4x4），可用于 `cv::reprojectImageTo3D`
+  - 视差图尺寸和最大视差
+
 - **多种输出格式**: 支持 XML 和 YAML 格式，兼容 OpenCV
 
 - **命令行界面**: 完整的命令行支持，包含输出目录和格式选择选项
@@ -55,6 +61,7 @@
 2. **right_camera_calibration.xml/yml**: 右相机内参
 3. **stereo_calibration.xml/yml**: 完整立体相机设置参数
 4. **transform_calibration.xml/yml**: 设备变换标定数据
+5. **stereo_depth_calibration.xml/yml**: 矫正后双目深度相机标定（R1/P1/Q、视差图尺寸、最大视差）— 仅当设备提供双目深度相机时导出
 
 ## 输出示例
 
@@ -81,10 +88,20 @@ IMU to Camera Translation: [0.025, 0.012, -0.008]
 External Camera Translation: [0.000, 0.000, 0.000]
 ===================================
 
+=== Stereo Depth Calibration Summary ===
+Disparity Size: 640x400
+Max Disparity: 192
+P1 (3x4 projection matrix):
+  [455.2185, 0.0000, 335.6803, 0.0000]
+  [0.0000, 455.2185, 201.2264, 0.0000]
+  [0.0000, 0.0000, 1.0000, 0.0000]
+========================================
+
 Left camera calibration exported to: ./calibration/left_camera_calibration.xml
 Right camera calibration exported to: ./calibration/right_camera_calibration.xml
 Stereo calibration exported to: ./calibration/stereo_calibration.xml
 Transform calibration exported to: ./calibration/transform_calibration.xml
+Stereo depth calibration exported to: ./calibration/stereo_depth_calibration.xml
 
 Calibration export completed successfully!
 ```

@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -108,6 +108,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga7fb0c791aade902d5a81be5aa65c785e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Map__Management.html#ga7fb0c791aade902d5a81be5aa65c785e">slamtec_aurora_sdk_mapmanager_start_storage_session</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, const char *map_file_name, <a class="el" href="group__SDK__Basic__Data__Types.html#ga9dc806524f0dd3405c9c12608c72c2b5">slamtec_aurora_sdk_mapstorage_session_type_t</a> session_type, <a class="el" href="group__SDK__Callback__Types.html#gaea6872aea877aacdcb9186baf07ca8bc">slamtec_aurora_sdk_mapstorage_session_result_callback_t</a> callback, void *user_data)</td></tr>
 <tr class="memdesc:ga7fb0c791aade902d5a81be5aa65c785e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a map storage session.  <a href="group__Map__Management.html#ga7fb0c791aade902d5a81be5aa65c785e">More...</a><br /></td></tr>
 <tr class="separator:ga7fb0c791aade902d5a81be5aa65c785e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae1e34c9e161075246b11eb33db23867f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Map__Management.html#gae1e34c9e161075246b11eb33db23867f">slamtec_aurora_sdk_mapmanager_start_storage_session_ex</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, const char *map_file_name, <a class="el" href="group__SDK__Basic__Data__Types.html#ga9dc806524f0dd3405c9c12608c72c2b5">slamtec_aurora_sdk_mapstorage_session_type_t</a> session_type, const <a class="el" href="group__SDK__Basic__Data__Types.html#gade66b37e317e2b1da6ebca119c530869">slamtec_aurora_sdk_mapstorage_session_options_t</a> *options, <a class="el" href="group__SDK__Callback__Types.html#gaea6872aea877aacdcb9186baf07ca8bc">slamtec_aurora_sdk_mapstorage_session_result_callback_t</a> callback, void *user_data)</td></tr>
+<tr class="memdesc:gae1e34c9e161075246b11eb33db23867f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a map storage session with per-session options.  <a href="group__Map__Management.html#gae1e34c9e161075246b11eb33db23867f">More...</a><br /></td></tr>
+<tr class="separator:gae1e34c9e161075246b11eb33db23867f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga0c0fa2b5bff4fe7a997bd22b5057a126"><td class="memItemLeft" align="right" valign="top">void AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Map__Management.html#ga0c0fa2b5bff4fe7a997bd22b5057a126">slamtec_aurora_sdk_mapmanager_abort_session</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle)</td></tr>
 <tr class="memdesc:ga0c0fa2b5bff4fe7a997bd22b5057a126"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abort the current map storage session.  <a href="group__Map__Management.html#ga0c0fa2b5bff4fe7a997bd22b5057a126">More...</a><br /></td></tr>
 <tr class="separator:ga0c0fa2b5bff4fe7a997bd22b5057a126"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -272,6 +275,76 @@ Functions</h2></td></tr>
     <tr><td class="paramname">session_type</td><td>- the type of the map storage session, e.g. Load or Store.<br  />
  Refer to slamtec_aurora_sdk_mapstorage_session_type_t for more details </td></tr>
     <tr><td class="paramname">callback</td><td>- the callback function to be called when the map storage session is completed. The operation result will be passed to the callback function </td></tr>
+    <tr><td class="paramname">user_data</td><td>- the user data to be passed to the callback function </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the error code </dd></dl>
+
+</div>
+</div>
+<a id="gae1e34c9e161075246b11eb33db23867f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae1e34c9e161075246b11eb33db23867f">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_mapmanager_start_storage_session_ex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API slamtec_aurora_sdk_mapmanager_start_storage_session_ex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>map_file_name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga9dc806524f0dd3405c9c12608c72c2b5">slamtec_aurora_sdk_mapstorage_session_type_t</a>&#160;</td>
+          <td class="paramname"><em>session_type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group__SDK__Basic__Data__Types.html#gade66b37e317e2b1da6ebca119c530869">slamtec_aurora_sdk_mapstorage_session_options_t</a> *&#160;</td>
+          <td class="paramname"><em>options</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__SDK__Callback__Types.html#gaea6872aea877aacdcb9186baf07ca8bc">slamtec_aurora_sdk_mapstorage_session_result_callback_t</a>&#160;</td>
+          <td class="paramname"><em>callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>user_data</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start a map storage session with per-session options. </p>
+<p>Same as slamtec_aurora_sdk_mapmanager_start_storage_session, plus options for</p>
+<p>UPLOAD (device map load) sessions: freeze localization during the load and/or a</p>
+<p>recovery pose applied after a successful load. On firmware without the</p>
+<p>map_load_session_options feature the options are silently ignored.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+    <tr><td class="paramname">map_file_name</td><td>- the name of the map file to be stored or to be loaded </td></tr>
+    <tr><td class="paramname">session_type</td><td>- the type of the map storage session, e.g. Load or Store </td></tr>
+    <tr><td class="paramname">options</td><td>- optional session options; NULL behaves like the plain variant </td></tr>
+    <tr><td class="paramname">callback</td><td>- the callback function to be called when the map storage session is completed </td></tr>
     <tr><td class="paramname">user_data</td><td>- the user data to be passed to the callback function </td></tr>
   </table>
   </dd>

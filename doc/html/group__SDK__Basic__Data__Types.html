@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -95,6 +95,7 @@ $(document).ready(function(){initNavTree('group__SDK__Basic__Data__Types.html','
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
+<a href="#define-members">Macros</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
 <a href="#enum-members">Enumerations</a>  </div>
   <div class="headertitle">
@@ -118,6 +119,12 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__dashcam__session__info__t.html">_slamtec_aurora_sdk_dashcam_session_info_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dashcam session information structure.  <a href="struct__slamtec__aurora__sdk__dashcam__session__info__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__persistence__map__file__info__t.html">_slamtec_aurora_sdk_persistence_map_file_info_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map file info structure.  <a href="struct__slamtec__aurora__sdk__persistence__map__file__info__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__persistence__map__op__response__t.html">_slamtec_aurora_sdk_persistence_map_op_response_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map operation response structure.  <a href="struct__slamtec__aurora__sdk__persistence__map__op__response__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__version__info__t.html">_slamtec_aurora_sdk_version_info_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The version info structure.  <a href="struct__slamtec__aurora__sdk__version__info__t.html#details">More...</a><br /></td></tr>
@@ -146,8 +153,29 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__pose__se3__t.html">_slamtec_aurora_sdk_pose_se3_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SE3 pose structure.  <a href="struct__slamtec__aurora__sdk__pose__se3__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__persistence__map__auto__load__options.html">_slamtec_aurora_sdk_persistence_map_auto_load_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extra options for the startup auto-load.  <a href="struct__slamtec__aurora__sdk__persistence__map__auto__load__options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__persistence__map__status__t.html">_slamtec_aurora_sdk_persistence_map_status_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map manager status structure.  <a href="struct__slamtec__aurora__sdk__persistence__map__status__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__resume__options.html">_slamtec_aurora_sdk_resume_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for resuming (unfreezing) localization.  <a href="struct__slamtec__aurora__sdk__resume__options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__force__pose__request.html">_slamtec_aurora_sdk_force_pose_request</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A force-pose request: put the device at this pose and seed tracking there.  <a href="struct__slamtec__aurora__sdk__force__pose__request.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__pose__t.html">_slamtec_aurora_sdk_pose_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pose structure using translation and Euler angle.  <a href="struct__slamtec__aurora__sdk__pose__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__mapstorage__load__session__options.html">_slamtec_aurora_sdk_mapstorage_load_session_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for a map storage session.  <a href="struct__slamtec__aurora__sdk__mapstorage__load__session__options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__mapstorage__save__session__options.html">_slamtec_aurora_sdk_mapstorage_save_session_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for the SAVE half of a map storage session.  <a href="struct__slamtec__aurora__sdk__mapstorage__save__session__options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__mapstorage__session__options.html">_slamtec_aurora_sdk_mapstorage_session_options</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a map storage session was started with.  <a href="struct__slamtec__aurora__sdk__mapstorage__session__options.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__pose__covariance__t.html">_slamtec_aurora_sdk_pose_covariance_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pose covariance structure.  <a href="struct__slamtec__aurora__sdk__pose__covariance__t.html#details">More...</a><br /></td></tr>
@@ -157,6 +185,9 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html">_slamtec_aurora_sdk_pose_augmentation_config_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pose augmentation configuration.  <a href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__tracking__status__desc.html">_slamtec_aurora_sdk_tracking_status_desc</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The on-demand tracking status snapshot.  <a href="struct__slamtec__aurora__sdk__tracking__status__desc.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__device__status__desc.html">_slamtec_aurora_sdk_device_status_desc</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The device status structure.  <a href="struct__slamtec__aurora__sdk__device__status__desc.html#details">More...</a><br /></td></tr>
@@ -171,6 +202,9 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__keypoint__t.html">_slamtec_aurora_sdk_keypoint_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The keypoint structure.  <a href="struct__slamtec__aurora__sdk__keypoint__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__highres__transform__t.html">_slamtec_aurora_sdk_highres_transform_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The high-res &lt;-&gt; standard image transform parameters.  <a href="struct__slamtec__aurora__sdk__highres__transform__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__tracking__data__buffer__t.html">_slamtec_aurora_sdk_tracking_data_buffer_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tracking data buffer structure.  <a href="struct__slamtec__aurora__sdk__tracking__data__buffer__t.html#details">More...</a><br /></td></tr>
@@ -236,6 +270,9 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__camera__calibration__t.html">_slamtec_aurora_sdk_camera_calibration_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The camera calibration structure.  <a href="struct__slamtec__aurora__sdk__camera__calibration__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__stereo__depth__calib__t.html">_slamtec_aurora_sdk_stereo_depth_calib_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stereo depth calibration structure.  <a href="struct__slamtec__aurora__sdk__stereo__depth__calib__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">_slamtec_aurora_sdk_enhanced_imaging_frame_desc</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__buffer.html">_slamtec_aurora_sdk_enhanced_imaging_frame_buffer</a></td></tr>
@@ -248,12 +285,35 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__label__info.html">_slamtec_aurora_sdk_semantic_segmentation_label_info</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__bounding__box.html">_slamtec_aurora_sdk_semantic_segmentation_bounding_box</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__bounding__box__info.html">_slamtec_aurora_sdk_semantic_segmentation_bounding_box_info</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__listener__t.html">_slamtec_aurora_sdk_listener_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The listener structure.  <a href="struct__slamtec__aurora__sdk__listener__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__map__data__visitor__t.html">_slamtec_aurora_sdk_map_data_visitor_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The map data visitor structure.  <a href="struct__slamtec__aurora__sdk__map__data__visitor__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__poi__info__t.html">_slamtec_aurora_sdk_poi_info_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI (point of interest) information structure.  <a href="struct__slamtec__aurora__sdk__poi__info__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__poi__selector__t.html">_slamtec_aurora_sdk_poi_selector_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI selector structure, used to address an existing POI.  <a href="struct__slamtec__aurora__sdk__poi__selector__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__poi__update__t.html">_slamtec_aurora_sdk_poi_update_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI update request structure.  <a href="struct__slamtec__aurora__sdk__poi__update__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct__slamtec__aurora__sdk__poi__item__result__t.html">_slamtec_aurora_sdk_poi_item_result_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The per POI result of a batch POI operation.  <a href="struct__slamtec__aurora__sdk__poi__item__result__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga7241074abf375155f53240ad17659c27"><td class="memItemLeft" align="right" valign="top"><a id="ga7241074abf375155f53240ad17659c27"></a>
+#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga7241074abf375155f53240ad17659c27">SLAMTEC_AURORA_SDK_POI_NAME_MAX_LEN</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memdesc:ga7241074abf375155f53240ad17659c27"><td class="mdescLeft">&#160;</td><td class="mdescRight">The maximum length of a POI name, including the terminating null character. <br /></td></tr>
+<tr class="separator:ga7241074abf375155f53240ad17659c27"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -306,9 +366,24 @@ typedef struct <a class="el" href="struct__slamtec__aurora__sdk__dashcam__sessio
 <tr class="memitem:gabe3149a034fc57619b38d9ab295a3600"><td class="memItemLeft" align="right" valign="top">typedef void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gabe3149a034fc57619b38d9ab295a3600">slamtec_aurora_sdk_dashcam_storage_info_t</a></td></tr>
 <tr class="memdesc:gabe3149a034fc57619b38d9ab295a3600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dashcam storage info handle type.  <a href="group__SDK__Basic__Data__Types.html#gabe3149a034fc57619b38d9ab295a3600">More...</a><br /></td></tr>
 <tr class="separator:gabe3149a034fc57619b38d9ab295a3600"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga7b62fad09c4914fe6e344b8bf2415edb"><td class="memItemLeft" align="right" valign="top"><a id="ga7b62fad09c4914fe6e344b8bf2415edb"></a>
+typedef struct <a class="el" href="struct__slamtec__aurora__sdk__persistence__map__file__info__t.html">_slamtec_aurora_sdk_persistence_map_file_info_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga7b62fad09c4914fe6e344b8bf2415edb">slamtec_aurora_sdk_persistence_map_file_info_t</a></td></tr>
+<tr class="memdesc:ga7b62fad09c4914fe6e344b8bf2415edb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map file info structure. <br /></td></tr>
+<tr class="separator:ga7b62fad09c4914fe6e344b8bf2415edb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga45ac93a894d7277b1bcaf33784146d42"><td class="memItemLeft" align="right" valign="top"><a id="ga45ac93a894d7277b1bcaf33784146d42"></a>
+typedef struct <a class="el" href="struct__slamtec__aurora__sdk__persistence__map__op__response__t.html">_slamtec_aurora_sdk_persistence_map_op_response_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga45ac93a894d7277b1bcaf33784146d42">slamtec_aurora_sdk_persistence_map_op_response_t</a></td></tr>
+<tr class="memdesc:ga45ac93a894d7277b1bcaf33784146d42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map operation response structure. <br /></td></tr>
+<tr class="separator:ga45ac93a894d7277b1bcaf33784146d42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa60371df546ae9eeca1b655804d57044"><td class="memItemLeft" align="right" valign="top">typedef void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaa60371df546ae9eeca1b655804d57044">slamtec_aurora_sdk_persistence_map_list_t</a></td></tr>
+<tr class="memdesc:gaa60371df546ae9eeca1b655804d57044"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map list handle type.  <a href="group__SDK__Basic__Data__Types.html#gaa60371df546ae9eeca1b655804d57044">More...</a><br /></td></tr>
+<tr class="separator:gaa60371df546ae9eeca1b655804d57044"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga7f2d99f69e4465cf7d76630948fb6a38"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__version__info__t.html">_slamtec_aurora_sdk_version_info_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga7f2d99f69e4465cf7d76630948fb6a38">slamtec_aurora_sdk_version_info_t</a></td></tr>
 <tr class="memdesc:ga7f2d99f69e4465cf7d76630948fb6a38"><td class="mdescLeft">&#160;</td><td class="mdescRight">The version info structure.  <a href="group__SDK__Basic__Data__Types.html#ga7f2d99f69e4465cf7d76630948fb6a38">More...</a><br /></td></tr>
 <tr class="separator:ga7f2d99f69e4465cf7d76630948fb6a38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0fae579b8b680f632408ea0895c7521f"><td class="memItemLeft" align="right" valign="top"><a id="ga0fae579b8b680f632408ea0895c7521f"></a>
+typedef uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga0fae579b8b680f632408ea0895c7521f">slamtec_aurora_sdk_session_creation_flags_t</a></td></tr>
+<tr class="memdesc:ga0fae579b8b680f632408ea0895c7521f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The session creation flags type. <br /></td></tr>
+<tr class="separator:ga0fae579b8b680f632408ea0895c7521f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gafc94f40f0ed55db52704be4af01db718"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__session__config__t.html">_slamtec_aurora_sdk_session_config_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gafc94f40f0ed55db52704be4af01db718">slamtec_aurora_sdk_session_config_t</a></td></tr>
 <tr class="memdesc:gafc94f40f0ed55db52704be4af01db718"><td class="mdescLeft">&#160;</td><td class="mdescRight">The session config structure.  <a href="group__SDK__Basic__Data__Types.html#gafc94f40f0ed55db52704be4af01db718">More...</a><br /></td></tr>
 <tr class="separator:gafc94f40f0ed55db52704be4af01db718"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -336,9 +411,31 @@ typedef struct <a class="el" href="struct__slamtec__aurora__sdk__dashcam__sessio
 <tr class="memitem:ga01840dc21269a490c9c337e9b723d0df"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__pose__se3__t.html">_slamtec_aurora_sdk_pose_se3_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga01840dc21269a490c9c337e9b723d0df">slamtec_aurora_sdk_pose_se3_t</a></td></tr>
 <tr class="memdesc:ga01840dc21269a490c9c337e9b723d0df"><td class="mdescLeft">&#160;</td><td class="mdescRight">The SE3 pose structure.  <a href="group__SDK__Basic__Data__Types.html#ga01840dc21269a490c9c337e9b723d0df">More...</a><br /></td></tr>
 <tr class="separator:ga01840dc21269a490c9c337e9b723d0df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadba1267d70b0eeecec4fbdf7b5c89cda"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__persistence__map__auto__load__options.html">_slamtec_aurora_sdk_persistence_map_auto_load_options</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gadba1267d70b0eeecec4fbdf7b5c89cda">slamtec_aurora_sdk_persistence_map_auto_load_options_t</a></td></tr>
+<tr class="memdesc:gadba1267d70b0eeecec4fbdf7b5c89cda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extra options for the startup auto-load.  <a href="group__SDK__Basic__Data__Types.html#gadba1267d70b0eeecec4fbdf7b5c89cda">More...</a><br /></td></tr>
+<tr class="separator:gadba1267d70b0eeecec4fbdf7b5c89cda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga604b69cdbeb6fbb3d59539e4503108a2"><td class="memItemLeft" align="right" valign="top"><a id="ga604b69cdbeb6fbb3d59539e4503108a2"></a>
+typedef struct <a class="el" href="struct__slamtec__aurora__sdk__persistence__map__status__t.html">_slamtec_aurora_sdk_persistence_map_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga604b69cdbeb6fbb3d59539e4503108a2">slamtec_aurora_sdk_persistence_map_status_t</a></td></tr>
+<tr class="memdesc:ga604b69cdbeb6fbb3d59539e4503108a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map manager status structure. <br /></td></tr>
+<tr class="separator:ga604b69cdbeb6fbb3d59539e4503108a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga01ec79c4bb8c4129939e0eb931ba9233"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__resume__options.html">_slamtec_aurora_sdk_resume_options</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga01ec79c4bb8c4129939e0eb931ba9233">slamtec_aurora_sdk_resume_options_t</a></td></tr>
+<tr class="memdesc:ga01ec79c4bb8c4129939e0eb931ba9233"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for resuming (unfreezing) localization.  <a href="group__SDK__Basic__Data__Types.html#ga01ec79c4bb8c4129939e0eb931ba9233">More...</a><br /></td></tr>
+<tr class="separator:ga01ec79c4bb8c4129939e0eb931ba9233"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafb6a2b46c1095a5a1542f47240f438af"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__force__pose__request.html">_slamtec_aurora_sdk_force_pose_request</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gafb6a2b46c1095a5a1542f47240f438af">slamtec_aurora_sdk_force_pose_request_t</a></td></tr>
+<tr class="memdesc:gafb6a2b46c1095a5a1542f47240f438af"><td class="mdescLeft">&#160;</td><td class="mdescRight">A force-pose request: put the device at this pose and seed tracking there.  <a href="group__SDK__Basic__Data__Types.html#gafb6a2b46c1095a5a1542f47240f438af">More...</a><br /></td></tr>
+<tr class="separator:gafb6a2b46c1095a5a1542f47240f438af"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga030139c15355bd7f2bea47ccce8b1f56"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__pose__t.html">_slamtec_aurora_sdk_pose_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga030139c15355bd7f2bea47ccce8b1f56">slamtec_aurora_sdk_pose_t</a></td></tr>
 <tr class="memdesc:ga030139c15355bd7f2bea47ccce8b1f56"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pose structure using translation and Euler angle.  <a href="group__SDK__Basic__Data__Types.html#ga030139c15355bd7f2bea47ccce8b1f56">More...</a><br /></td></tr>
 <tr class="separator:ga030139c15355bd7f2bea47ccce8b1f56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4a525abf3eae0f5bb8da9b0bedb8ac6b"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__mapstorage__load__session__options.html">_slamtec_aurora_sdk_mapstorage_load_session_options</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga4a525abf3eae0f5bb8da9b0bedb8ac6b">slamtec_aurora_sdk_mapstorage_load_session_options_t</a></td></tr>
+<tr class="memdesc:ga4a525abf3eae0f5bb8da9b0bedb8ac6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for a map storage session.  <a href="group__SDK__Basic__Data__Types.html#ga4a525abf3eae0f5bb8da9b0bedb8ac6b">More...</a><br /></td></tr>
+<tr class="separator:ga4a525abf3eae0f5bb8da9b0bedb8ac6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga30564e98efae3438fc2a074c17a4e272"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__mapstorage__save__session__options.html">_slamtec_aurora_sdk_mapstorage_save_session_options</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga30564e98efae3438fc2a074c17a4e272">slamtec_aurora_sdk_mapstorage_save_session_options_t</a></td></tr>
+<tr class="memdesc:ga30564e98efae3438fc2a074c17a4e272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for the SAVE half of a map storage session.  <a href="group__SDK__Basic__Data__Types.html#ga30564e98efae3438fc2a074c17a4e272">More...</a><br /></td></tr>
+<tr class="separator:ga30564e98efae3438fc2a074c17a4e272"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gade66b37e317e2b1da6ebca119c530869"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__mapstorage__session__options.html">_slamtec_aurora_sdk_mapstorage_session_options</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gade66b37e317e2b1da6ebca119c530869">slamtec_aurora_sdk_mapstorage_session_options_t</a></td></tr>
+<tr class="memdesc:gade66b37e317e2b1da6ebca119c530869"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a map storage session was started with.  <a href="group__SDK__Basic__Data__Types.html#gade66b37e317e2b1da6ebca119c530869">More...</a><br /></td></tr>
+<tr class="separator:gade66b37e317e2b1da6ebca119c530869"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga500134a3664f0e30e101236b714a7503"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__pose__covariance__t.html">_slamtec_aurora_sdk_pose_covariance_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga500134a3664f0e30e101236b714a7503">slamtec_aurora_sdk_pose_covariance_t</a></td></tr>
 <tr class="memdesc:ga500134a3664f0e30e101236b714a7503"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pose covariance structure.  <a href="group__SDK__Basic__Data__Types.html#ga500134a3664f0e30e101236b714a7503">More...</a><br /></td></tr>
 <tr class="separator:ga500134a3664f0e30e101236b714a7503"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -368,6 +465,18 @@ typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_a
 <tr class="memitem:gaa2e5bfb04d8284ae0e23d7d5b0c646d5"><td class="memItemLeft" align="right" valign="top">typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaa2e5bfb04d8284ae0e23d7d5b0c646d5">slamtec_aurora_sdk_device_relocalization_status_t</a></td></tr>
 <tr class="memdesc:gaa2e5bfb04d8284ae0e23d7d5b0c646d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The device relocalization status value.  <a href="group__SDK__Basic__Data__Types.html#gaa2e5bfb04d8284ae0e23d7d5b0c646d5">More...</a><br /></td></tr>
 <tr class="separator:gaa2e5bfb04d8284ae0e23d7d5b0c646d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafa6055016522a9e792dedebb87ea221f"><td class="memItemLeft" align="right" valign="top">typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gafa6055016522a9e792dedebb87ea221f">slamtec_aurora_sdk_pose_recovery_status_t</a></td></tr>
+<tr class="memdesc:gafa6055016522a9e792dedebb87ea221f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pose recovery status value.  <a href="group__SDK__Basic__Data__Types.html#gafa6055016522a9e792dedebb87ea221f">More...</a><br /></td></tr>
+<tr class="separator:gafa6055016522a9e792dedebb87ea221f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1fec0426464ae9fc8707f211a32cddae"><td class="memItemLeft" align="right" valign="top"><a id="ga1fec0426464ae9fc8707f211a32cddae"></a>
+typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_pose_update_policy_t</b></td></tr>
+<tr class="separator:ga1fec0426464ae9fc8707f211a32cddae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6a828fc2d821ec3d93a1d9e51c2e9d5a"><td class="memItemLeft" align="right" valign="top"><a id="ga6a828fc2d821ec3d93a1d9e51c2e9d5a"></a>
+typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_working_state_t</b></td></tr>
+<tr class="separator:ga6a828fc2d821ec3d93a1d9e51c2e9d5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1b24b46855355781582874b7fe0a9d72"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__tracking__status__desc.html">_slamtec_aurora_sdk_tracking_status_desc</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga1b24b46855355781582874b7fe0a9d72">slamtec_aurora_sdk_tracking_status_desc_t</a></td></tr>
+<tr class="memdesc:ga1b24b46855355781582874b7fe0a9d72"><td class="mdescLeft">&#160;</td><td class="mdescRight">The on-demand tracking status snapshot.  <a href="group__SDK__Basic__Data__Types.html#ga1b24b46855355781582874b7fe0a9d72">More...</a><br /></td></tr>
+<tr class="separator:ga1b24b46855355781582874b7fe0a9d72"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gab8b542aeeebae795d3d18e88b1153b31"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__device__status__desc.html">_slamtec_aurora_sdk_device_status_desc</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gab8b542aeeebae795d3d18e88b1153b31">slamtec_aurora_sdk_device_status_desc_t</a></td></tr>
 <tr class="memdesc:gab8b542aeeebae795d3d18e88b1153b31"><td class="mdescLeft">&#160;</td><td class="mdescRight">The device status structure.  <a href="group__SDK__Basic__Data__Types.html#gab8b542aeeebae795d3d18e88b1153b31">More...</a><br /></td></tr>
 <tr class="separator:gab8b542aeeebae795d3d18e88b1153b31"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -389,6 +498,9 @@ typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_a
 <tr class="memitem:ga1bdc64d217dab4043eced36edd9af103"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__keypoint__t.html">_slamtec_aurora_sdk_keypoint_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga1bdc64d217dab4043eced36edd9af103">slamtec_aurora_sdk_keypoint_t</a></td></tr>
 <tr class="memdesc:ga1bdc64d217dab4043eced36edd9af103"><td class="mdescLeft">&#160;</td><td class="mdescRight">The keypoint structure.  <a href="group__SDK__Basic__Data__Types.html#ga1bdc64d217dab4043eced36edd9af103">More...</a><br /></td></tr>
 <tr class="separator:ga1bdc64d217dab4043eced36edd9af103"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6fcc368fc24886468ce5e7f1cc93f67c"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__highres__transform__t.html">_slamtec_aurora_sdk_highres_transform_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga6fcc368fc24886468ce5e7f1cc93f67c">slamtec_aurora_sdk_highres_transform_t</a></td></tr>
+<tr class="memdesc:ga6fcc368fc24886468ce5e7f1cc93f67c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The high-res &lt;-&gt; standard image transform parameters.  <a href="group__SDK__Basic__Data__Types.html#ga6fcc368fc24886468ce5e7f1cc93f67c">More...</a><br /></td></tr>
+<tr class="separator:ga6fcc368fc24886468ce5e7f1cc93f67c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gaa263216dfecdcc7c1757cba6d945c435"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__tracking__data__buffer__t.html">_slamtec_aurora_sdk_tracking_data_buffer_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaa263216dfecdcc7c1757cba6d945c435">slamtec_aurora_sdk_tracking_data_buffer_t</a></td></tr>
 <tr class="memdesc:gaa263216dfecdcc7c1757cba6d945c435"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tracking data buffer structure.  <a href="group__SDK__Basic__Data__Types.html#gaa263216dfecdcc7c1757cba6d945c435">More...</a><br /></td></tr>
 <tr class="separator:gaa263216dfecdcc7c1757cba6d945c435"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -464,6 +576,9 @@ typedef struct <a class="el" href="struct__slamtec__aurora__sdk__ext__camera__tr
 <tr class="memitem:gafd3ab285bc40043a6a142a939ac91257"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__camera__calibration__t.html">_slamtec_aurora_sdk_camera_calibration_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gafd3ab285bc40043a6a142a939ac91257">slamtec_aurora_sdk_camera_calibration_t</a></td></tr>
 <tr class="memdesc:gafd3ab285bc40043a6a142a939ac91257"><td class="mdescLeft">&#160;</td><td class="mdescRight">The camera calibration structure.  <a href="group__SDK__Basic__Data__Types.html#gafd3ab285bc40043a6a142a939ac91257">More...</a><br /></td></tr>
 <tr class="separator:gafd3ab285bc40043a6a142a939ac91257"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2f480f27d882d424042fab4778269b99"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__stereo__depth__calib__t.html">_slamtec_aurora_sdk_stereo_depth_calib_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga2f480f27d882d424042fab4778269b99">slamtec_aurora_sdk_stereo_depth_calib_t</a></td></tr>
+<tr class="memdesc:ga2f480f27d882d424042fab4778269b99"><td class="mdescLeft">&#160;</td><td class="mdescRight">The stereo depth calibration structure.  <a href="group__SDK__Basic__Data__Types.html#ga2f480f27d882d424042fab4778269b99">More...</a><br /></td></tr>
+<tr class="separator:ga2f480f27d882d424042fab4778269b99"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gafc8606d9566d4cd12d572fb3eceafed1"><td class="memItemLeft" align="right" valign="top"><a id="gafc8606d9566d4cd12d572fb3eceafed1"></a>
 typedef struct <a class="el" href="struct__slamtec__aurora__sdk__enhanced__imaging__frame__desc.html">_slamtec_aurora_sdk_enhanced_imaging_frame_desc</a>&#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_enhanced_imaging_frame_desc_t</b></td></tr>
 <tr class="separator:gafc8606d9566d4cd12d572fb3eceafed1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -485,6 +600,12 @@ typedef struct <a class="el" href="struct__slamtec__aurora__sdk__semantic__segme
 <tr class="memitem:ga0eb783fe4292d9e642f5c3850521c32b"><td class="memItemLeft" align="right" valign="top"><a id="ga0eb783fe4292d9e642f5c3850521c32b"></a>
 typedef struct <a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__label__info.html">_slamtec_aurora_sdk_semantic_segmentation_label_info</a>&#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_semantic_segmentation_label_info_t</b></td></tr>
 <tr class="separator:ga0eb783fe4292d9e642f5c3850521c32b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga393b3aadcc860e8b2fa52914f6f23674"><td class="memItemLeft" align="right" valign="top"><a id="ga393b3aadcc860e8b2fa52914f6f23674"></a>
+typedef struct <a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__bounding__box.html">_slamtec_aurora_sdk_semantic_segmentation_bounding_box</a>&#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_semantic_segmentation_bounding_box_t</b></td></tr>
+<tr class="separator:ga393b3aadcc860e8b2fa52914f6f23674"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3f9239b3e7bbf109f0226ca2d3c0a1b2"><td class="memItemLeft" align="right" valign="top"><a id="ga3f9239b3e7bbf109f0226ca2d3c0a1b2"></a>
+typedef struct <a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__bounding__box__info.html">_slamtec_aurora_sdk_semantic_segmentation_bounding_box_info</a>&#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_semantic_segmentation_bounding_box_info_t</b></td></tr>
+<tr class="separator:ga3f9239b3e7bbf109f0226ca2d3c0a1b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga119a8fe3f1d9ba95efd97a0bf3fc1f49"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__listener__t.html">_slamtec_aurora_sdk_listener_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga119a8fe3f1d9ba95efd97a0bf3fc1f49">slamtec_aurora_sdk_listener_t</a></td></tr>
 <tr class="memdesc:ga119a8fe3f1d9ba95efd97a0bf3fc1f49"><td class="mdescLeft">&#160;</td><td class="mdescRight">The listener structure.  <a href="group__SDK__Basic__Data__Types.html#ga119a8fe3f1d9ba95efd97a0bf3fc1f49">More...</a><br /></td></tr>
 <tr class="separator:ga119a8fe3f1d9ba95efd97a0bf3fc1f49"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -494,10 +615,40 @@ typedef struct <a class="el" href="struct__slamtec__aurora__sdk__semantic__segme
 <tr class="memitem:ga7406daaca92a1c9574f00d73ef81c333"><td class="memItemLeft" align="right" valign="top"><a id="ga7406daaca92a1c9574f00d73ef81c333"></a>
 typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_datarecorder_type_t</b></td></tr>
 <tr class="separator:ga7406daaca92a1c9574f00d73ef81c333"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga95d2333c2c2129574c99386e6774ec10"><td class="memItemLeft" align="right" valign="top">typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga95d2333c2c2129574c99386e6774ec10">slamtec_aurora_sdk_poi_flags_t</a></td></tr>
+<tr class="memdesc:ga95d2333c2c2129574c99386e6774ec10"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI status flags.  <a href="group__SDK__Basic__Data__Types.html#ga95d2333c2c2129574c99386e6774ec10">More...</a><br /></td></tr>
+<tr class="separator:ga95d2333c2c2129574c99386e6774ec10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga825baf063b394bdd74d081b29f7954ef"><td class="memItemLeft" align="right" valign="top">typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga825baf063b394bdd74d081b29f7954ef">slamtec_aurora_sdk_poi_field_t</a></td></tr>
+<tr class="memdesc:ga825baf063b394bdd74d081b29f7954ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI fields to update.  <a href="group__SDK__Basic__Data__Types.html#ga825baf063b394bdd74d081b29f7954ef">More...</a><br /></td></tr>
+<tr class="separator:ga825baf063b394bdd74d081b29f7954ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2748fbeac41bd6eafecbafc8a2f4a117"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__poi__info__t.html">_slamtec_aurora_sdk_poi_info_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga2748fbeac41bd6eafecbafc8a2f4a117">slamtec_aurora_sdk_poi_info_t</a></td></tr>
+<tr class="memdesc:ga2748fbeac41bd6eafecbafc8a2f4a117"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI (point of interest) information structure.  <a href="group__SDK__Basic__Data__Types.html#ga2748fbeac41bd6eafecbafc8a2f4a117">More...</a><br /></td></tr>
+<tr class="separator:ga2748fbeac41bd6eafecbafc8a2f4a117"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga922f1a46a3b56bbfc568266ad4ff858c"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__poi__selector__t.html">_slamtec_aurora_sdk_poi_selector_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga922f1a46a3b56bbfc568266ad4ff858c">slamtec_aurora_sdk_poi_selector_t</a></td></tr>
+<tr class="memdesc:ga922f1a46a3b56bbfc568266ad4ff858c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI selector structure, used to address an existing POI.  <a href="group__SDK__Basic__Data__Types.html#ga922f1a46a3b56bbfc568266ad4ff858c">More...</a><br /></td></tr>
+<tr class="separator:ga922f1a46a3b56bbfc568266ad4ff858c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaabe3879f76aec08b9ed32141c4e11195"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__poi__update__t.html">_slamtec_aurora_sdk_poi_update_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaabe3879f76aec08b9ed32141c4e11195">slamtec_aurora_sdk_poi_update_t</a></td></tr>
+<tr class="memdesc:gaabe3879f76aec08b9ed32141c4e11195"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI update request structure.  <a href="group__SDK__Basic__Data__Types.html#gaabe3879f76aec08b9ed32141c4e11195">More...</a><br /></td></tr>
+<tr class="separator:gaabe3879f76aec08b9ed32141c4e11195"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadd71c835f5695e151fcf06eecc6b8c27"><td class="memItemLeft" align="right" valign="top">typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gadd71c835f5695e151fcf06eecc6b8c27">slamtec_aurora_sdk_poi_status_t</a></td></tr>
+<tr class="memdesc:gadd71c835f5695e151fcf06eecc6b8c27"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI operation status.  <a href="group__SDK__Basic__Data__Types.html#gadd71c835f5695e151fcf06eecc6b8c27">More...</a><br /></td></tr>
+<tr class="separator:gadd71c835f5695e151fcf06eecc6b8c27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga91a0d54bd74fde80b11c83b3e3a64211"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__poi__item__result__t.html">_slamtec_aurora_sdk_poi_item_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga91a0d54bd74fde80b11c83b3e3a64211">slamtec_aurora_sdk_poi_item_result_t</a></td></tr>
+<tr class="memdesc:ga91a0d54bd74fde80b11c83b3e3a64211"><td class="mdescLeft">&#160;</td><td class="mdescRight">The per POI result of a batch POI operation.  <a href="group__SDK__Basic__Data__Types.html#ga91a0d54bd74fde80b11c83b3e3a64211">More...</a><br /></td></tr>
+<tr class="separator:ga91a0d54bd74fde80b11c83b3e3a64211"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga63f239374ea15246b94ae25a1a0e4a31"><td class="memItemLeft" align="right" valign="top">typedef void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga63f239374ea15246b94ae25a1a0e4a31">slamtec_aurora_sdk_poi_list_t</a></td></tr>
+<tr class="memdesc:ga63f239374ea15246b94ae25a1a0e4a31"><td class="mdescLeft">&#160;</td><td class="mdescRight">POI list handle type.  <a href="group__SDK__Basic__Data__Types.html#ga63f239374ea15246b94ae25a1a0e4a31">More...</a><br /></td></tr>
+<tr class="separator:ga63f239374ea15246b94ae25a1a0e4a31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga78283cd50471213533f279192a9c5ff3"><td class="memItemLeft" align="right" valign="top">typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga78283cd50471213533f279192a9c5ff3">slamtec_aurora_sdk_poi_monitor_event_t</a></td></tr>
+<tr class="memdesc:ga78283cd50471213533f279192a9c5ff3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI update monitor event.  <a href="group__SDK__Basic__Data__Types.html#ga78283cd50471213533f279192a9c5ff3">More...</a><br /></td></tr>
+<tr class="separator:ga78283cd50471213533f279192a9c5ff3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa266e709452d62a0df99b1f13e636e0f"><td class="memItemLeft" align="right" valign="top">typedef void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaa266e709452d62a0df99b1f13e636e0f">slamtec_aurora_sdk_on_poi_update_callback_t</a>) (void *user_data, <a class="el" href="group__SDK__Basic__Data__Types.html#ga78283cd50471213533f279192a9c5ff3">slamtec_aurora_sdk_poi_monitor_event_t</a> event, const <a class="el" href="group__SDK__Basic__Data__Types.html#ga2748fbeac41bd6eafecbafc8a2f4a117">slamtec_aurora_sdk_poi_info_t</a> *poi)</td></tr>
+<tr class="memdesc:gaa266e709452d62a0df99b1f13e636e0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI update monitor callback.  <a href="group__SDK__Basic__Data__Types.html#gaa266e709452d62a0df99b1f13e636e0f">More...</a><br /></td></tr>
+<tr class="separator:gaa266e709452d62a0df99b1f13e636e0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:gad2a362b177366365108872a09cad9fff"><td class="memItemLeft" align="right" valign="top"><a id="gad2a362b177366365108872a09cad9fff"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gad2a362b177366365108872a09cad9fff">slamtec_aurora_sdk_errorcode_types</a> { <br />
+<tr class="memitem:gad2a362b177366365108872a09cad9fff"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gad2a362b177366365108872a09cad9fff">slamtec_aurora_sdk_errorcode_types</a> { <br />
 &#160;&#160;<b>SLAMTEC_AURORA_SDK_ERRORCODE_OK</b> = 0, 
 <b>SLAMTEC_AURORA_SDK_ERRORCODE_OP_FAILED</b> = -1, 
 <b>SLAMTEC_AURORA_SDK_ERRORCODE_INVALID_ARGUMENT</b> = -2, 
@@ -508,10 +659,12 @@ Enumerations</h2></td></tr>
 <b>SLAMTEC_AURORA_SDK_ERRORCODE_IO_ERROR</b> = -6, 
 <b>SLAMTEC_AURORA_SDK_ERRORCODE_NOT_READY</b> = -7, 
 <br />
-&#160;&#160;<b>SLAMTEC_AURORA_SDK_ERRORCODE_INSUFFICIENT_BUFFER</b> = -8
+&#160;&#160;<b>SLAMTEC_AURORA_SDK_ERRORCODE_INSUFFICIENT_BUFFER</b> = -8, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggad2a362b177366365108872a09cad9fffa5c62549c2e758e4971161286149b3dcc">SLAMTEC_AURORA_SDK_ERRORCODE_NOT_FOUND</a> = -9, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggad2a362b177366365108872a09cad9fffafc83b8f4f4e36f3d9c1938796634f4d2">SLAMTEC_AURORA_SDK_ERRORCODE_ALREADY_EXIST</a> = -10
 <br />
  }</td></tr>
-<tr class="memdesc:gad2a362b177366365108872a09cad9fff"><td class="mdescLeft">&#160;</td><td class="mdescRight">The error code types. <br /></td></tr>
+<tr class="memdesc:gad2a362b177366365108872a09cad9fff"><td class="mdescLeft">&#160;</td><td class="mdescRight">The error code types.  <a href="group__SDK__Basic__Data__Types.html#gad2a362b177366365108872a09cad9fff">More...</a><br /></td></tr>
 <tr class="separator:gad2a362b177366365108872a09cad9fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga92bf200c619cdfebf929827ecad86c5a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga92bf200c619cdfebf929827ecad86c5a">slamtec_aurora_sdk_power_operation</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#gga92bf200c619cdfebf929827ecad86c5aaba3f2a5b7abdaaa295526fa02091e0fc">SLAMTEC_AURORA_SDK_POWER_OP_REBOOT</a> = 0, 
 <a class="el" href="group__SDK__Basic__Data__Types.html#gga92bf200c619cdfebf929827ecad86c5aa3a2c178efc872709fa9dd9630951b171">SLAMTEC_AURORA_SDK_POWER_OP_SHUTDOWN</a> = 1
@@ -531,6 +684,42 @@ Enumerations</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:ga47f505f69d757b3a047717b66758cdf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dashcam recorder working state. <br /></td></tr>
 <tr class="separator:ga47f505f69d757b3a047717b66758cdf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaee004783c6ac22a16427ca22e11d53f1"><td class="memItemLeft" align="right" valign="top"><a id="gaee004783c6ac22a16427ca22e11d53f1"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaee004783c6ac22a16427ca22e11d53f1">slamtec_aurora_sdk_persistence_map_working_state_t</a> { <br />
+&#160;&#160;<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_STATE_UNKNOWN</b> = 0, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_STATE_INITIALIZING</b> = 1, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_STATE_READY</b> = 2, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_STATE_BUSY</b> = 3, 
+<br />
+&#160;&#160;<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_STATE_ERROR_STORAGE</b> = 4, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_STATE_ERROR_IO</b> = 5, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_STATE_ERROR_INIT</b> = 6
+<br />
+ }</td></tr>
+<tr class="memdesc:gaee004783c6ac22a16427ca22e11d53f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map working state. <br /></td></tr>
+<tr class="separator:gaee004783c6ac22a16427ca22e11d53f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga56f9474b10005ef53a604662521b8e6c"><td class="memItemLeft" align="right" valign="top"><a id="ga56f9474b10005ef53a604662521b8e6c"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga56f9474b10005ef53a604662521b8e6c">slamtec_aurora_sdk_persistence_map_operation_state_t</a> { <br />
+&#160;&#160;<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_OP_IDLE</b> = 0, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_OP_SAVING</b> = 1, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_OP_LOADING</b> = 2, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_OP_DELETING</b> = 3, 
+<br />
+&#160;&#160;<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_OP_RENAMING</b> = 4
+<br />
+ }</td></tr>
+<tr class="memdesc:ga56f9474b10005ef53a604662521b8e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map operation state. <br /></td></tr>
+<tr class="separator:ga56f9474b10005ef53a604662521b8e6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa57724517bcf97d52ee6f2f578bbc831"><td class="memItemLeft" align="right" valign="top"><a id="gaa57724517bcf97d52ee6f2f578bbc831"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaa57724517bcf97d52ee6f2f578bbc831">slamtec_aurora_sdk_persistence_map_op_result_t</a> { <b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_RESULT_NONE</b> = 0, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_RESULT_SUCCESS</b> = 1, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_RESULT_FAILED</b> = 2, 
+<b>SLAMTEC_AURORA_SDK_PERSISTENCE_MAP_RESULT_ABORTED</b> = 3
+ }</td></tr>
+<tr class="memdesc:gaa57724517bcf97d52ee6f2f578bbc831"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistence map operation result. <br /></td></tr>
+<tr class="separator:gaa57724517bcf97d52ee6f2f578bbc831"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab4ffdfeedf9dc0e733a835cc473f465a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gab4ffdfeedf9dc0e733a835cc473f465a">slamtec_aurora_sdk_session_creation_flags</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#ggab4ffdfeedf9dc0e733a835cc473f465aa2e972462c314afc8e3dff3428b9fcecd">SLAMTEC_AURORA_SDK_SESSION_FLAG_DEFAULT</a> = 0, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggab4ffdfeedf9dc0e733a835cc473f465aa8856eb8c941a0342b8689608fd60c311">SLAMTEC_AURORA_SDK_SESSION_FLAG_NO_PREVIEW_IMAGE_SUBSCRIPTION</a> = (0x1 &lt;&lt; 0)
+ }</td></tr>
+<tr class="memdesc:gab4ffdfeedf9dc0e733a835cc473f465a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The session creation flags.  <a href="group__SDK__Basic__Data__Types.html#gab4ffdfeedf9dc0e733a835cc473f465a">More...</a><br /></td></tr>
+<tr class="separator:gab4ffdfeedf9dc0e733a835cc473f465a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga29524f2538e52e304eb1d21b98d9d57c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga29524f2538e52e304eb1d21b98d9d57c">slamtec_aurora_sdk_mapstorage_session_type_types</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#gga29524f2538e52e304eb1d21b98d9d57cacfdeedc9f20631756908c4ab40734fd6">SLAMTEC_AURORA_SDK_MAPSTORAGE_SESSION_TYPE_UPLOAD</a> = 0, 
 <a class="el" href="group__SDK__Basic__Data__Types.html#gga29524f2538e52e304eb1d21b98d9d57ca0186833c93c538705246b1a3abcf94cc">SLAMTEC_AURORA_SDK_MAPSTORAGE_SESSION_TYPE_DOWNLOAD</a> = 1
  }</td></tr>
@@ -549,6 +738,23 @@ Enumerations</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:ga6ea5fa690d7a225807fd31ca0fe1ef3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The map storage session status flags.  <a href="group__SDK__Basic__Data__Types.html#ga6ea5fa690d7a225807fd31ca0fe1ef3b">More...</a><br /></td></tr>
 <tr class="separator:ga6ea5fa690d7a225807fd31ca0fe1ef3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadf7004584cdecc11ca7d15635b67224a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gadf7004584cdecc11ca7d15635b67224a">slamtec_aurora_sdk_map_auto_load_pose_mode_t</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#ggadf7004584cdecc11ca7d15635b67224aab869ba64b6a4c6cd2a1e1f40f8b51e42">SLAMTEC_AURORA_SDK_MAP_AUTO_LOAD_POSE_MODE_NONE</a> = 0, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggadf7004584cdecc11ca7d15635b67224aa5b147ce69949357030c85ab69f765a5c">SLAMTEC_AURORA_SDK_MAP_AUTO_LOAD_POSE_MODE_POI</a> = 1, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggadf7004584cdecc11ca7d15635b67224aa221cf493ec64e5af21579638a1a7f994">SLAMTEC_AURORA_SDK_MAP_AUTO_LOAD_POSE_MODE_POSE</a> = 2
+ }</td></tr>
+<tr class="memdesc:gadf7004584cdecc11ca7d15635b67224a"><td class="mdescLeft">&#160;</td><td class="mdescRight">How auto-load establishes the pose when the map comes back at startup.  <a href="group__SDK__Basic__Data__Types.html#gadf7004584cdecc11ca7d15635b67224a">More...</a><br /></td></tr>
+<tr class="separator:gadf7004584cdecc11ca7d15635b67224a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa3dcaa50c8095f459bfc97c4eae03d0c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaa3dcaa50c8095f459bfc97c4eae03d0c">slamtec_aurora_sdk_resume_option_flags</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#ggaa3dcaa50c8095f459bfc97c4eae03d0ca0fc7815b4e5971682e3c0ae01947fa44">SLAMTEC_AURORA_SDK_RESUME_OPTION_NONE</a> = 0, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggaa3dcaa50c8095f459bfc97c4eae03d0cacc0d14a6a350c3985841a8c6925d1367">SLAMTEC_AURORA_SDK_RESUME_OPTION_HAS_POSE</a> = (0x1 &lt;&lt; 0)
+ }</td></tr>
+<tr class="memdesc:gaa3dcaa50c8095f459bfc97c4eae03d0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional fields carried by a localization resume request.  <a href="group__SDK__Basic__Data__Types.html#gaa3dcaa50c8095f459bfc97c4eae03d0c">More...</a><br /></td></tr>
+<tr class="separator:gaa3dcaa50c8095f459bfc97c4eae03d0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4af74f004931cddb87270ef869b76a73"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga4af74f004931cddb87270ef869b76a73">slamtec_aurora_sdk_mapstorage_session_option_flags</a> { <b>SLAMTEC_AURORA_SDK_MAPSTORAGE_SESSION_OPTION_NONE</b> = 0, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga4af74f004931cddb87270ef869b76a73ab41355b276c7fae07dd7e48c7a258565">SLAMTEC_AURORA_SDK_MAPSTORAGE_SESSION_OPTION_PAUSE_DURING_LOADING</a> = (0x1 &lt;&lt; 0), 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga4af74f004931cddb87270ef869b76a73a8300cfb035b0f1a4ff4763b5c1766a17">SLAMTEC_AURORA_SDK_MAPSTORAGE_SESSION_OPTION_HAS_RESUME_POSE</a> = (0x1 &lt;&lt; 1)
+ }</td></tr>
+<tr class="memdesc:ga4af74f004931cddb87270ef869b76a73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Option flags for a map storage session.  <a href="group__SDK__Basic__Data__Types.html#ga4af74f004931cddb87270ef869b76a73">More...</a><br /></td></tr>
+<tr class="separator:ga4af74f004931cddb87270ef869b76a73"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gabcd6caa2b17581749f0e307ff7824258"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gabcd6caa2b17581749f0e307ff7824258">slamtec_aurora_sdk_pose_augmentation_mode</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#ggabcd6caa2b17581749f0e307ff7824258a9c70b684074e55d82731514ae60177a9">SLAMTEC_AURORA_SDK_POSE_AUGMENTATION_MODE_VISUAL_ONLY</a> = 0, 
 <a class="el" href="group__SDK__Basic__Data__Types.html#ggabcd6caa2b17581749f0e307ff7824258ad0a8c9035734d9aa44446556644f388c">SLAMTEC_AURORA_SDK_POSE_AUGMENTATION_MODE_IMU_VISION_MIXED</a> = 1
  }</td></tr>
@@ -567,8 +773,12 @@ Enumerations</h2></td></tr>
 <a class="el" href="group__SDK__Basic__Data__Types.html#ggaa7e147f0e0a8a79a4277351e3f6e5323a6aed8367d125c218deab64165864b4ac">SLAMTEC_AURORA_SDK_MAPPING_FLAG_LC_DISABLED</a> = (0x1 &lt;&lt; 2), 
 <a class="el" href="group__SDK__Basic__Data__Types.html#ggaa7e147f0e0a8a79a4277351e3f6e5323a62a3f8a6f934d1be6aedf615f9f0bbc8">SLAMTEC_AURORA_SDK_MAPPING_FLAG_GBA_RUNNING</a> = (0x1 &lt;&lt; 3), 
 <br />
-&#160;&#160;<a class="el" href="group__SDK__Basic__Data__Types.html#ggaa7e147f0e0a8a79a4277351e3f6e5323aae0b8a8a4d24fe3a06c12868901947b1">SLAMTEC_AURORA_SDK_MAPPING_FLAG_LOSTED</a> = (0x1 &lt;&lt; 16), 
-<a class="el" href="group__SDK__Basic__Data__Types.html#ggaa7e147f0e0a8a79a4277351e3f6e5323a210c4c52a12dbc9ecb98f24d75614da9">SLAMTEC_AURORA_SDK_MAPPING_FLAG_STORAGE_IN_PROGRESS</a> = (0x1 &lt;&lt; 17)
+&#160;&#160;<a class="el" href="group__SDK__Basic__Data__Types.html#ggaa7e147f0e0a8a79a4277351e3f6e5323a8bd2f0c0a0c9d3ddb1b99f0b29beeab0">SLAMTEC_AURORA_SDK_MAPPING_FLAG_LOCALIZATION_FROZEN</a> = (0x1 &lt;&lt; 5), 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggaa7e147f0e0a8a79a4277351e3f6e5323af4a003124b69db9cda537c736ad94bc9">SLAMTEC_AURORA_SDK_MAPPING_FLAG_LOCALIZATION_RESUMING</a> = (0x1 &lt;&lt; 6), 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggaa7e147f0e0a8a79a4277351e3f6e5323ad310cc618e942f6d235d0ee99f5d120a">SLAMTEC_AURORA_SDK_MAPPING_FLAG_LOCALIZATION_FREEZING</a> = (0x1 &lt;&lt; 7), 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggaa7e147f0e0a8a79a4277351e3f6e5323aae0b8a8a4d24fe3a06c12868901947b1">SLAMTEC_AURORA_SDK_MAPPING_FLAG_LOSTED</a> = (0x1 &lt;&lt; 16), 
+<br />
+&#160;&#160;<a class="el" href="group__SDK__Basic__Data__Types.html#ggaa7e147f0e0a8a79a4277351e3f6e5323a210c4c52a12dbc9ecb98f24d75614da9">SLAMTEC_AURORA_SDK_MAPPING_FLAG_STORAGE_IN_PROGRESS</a> = (0x1 &lt;&lt; 17)
 <br />
  }</td></tr>
 <tr class="memdesc:gaa7e147f0e0a8a79a4277351e3f6e5323"><td class="mdescLeft">&#160;</td><td class="mdescRight">The mapping flag types.  <a href="group__SDK__Basic__Data__Types.html#gaa7e147f0e0a8a79a4277351e3f6e5323">More...</a><br /></td></tr>
@@ -599,7 +809,13 @@ Enumerations</h2></td></tr>
 <a class="el" href="group__SDK__Basic__Data__Types.html#gga1d71fa469656986247d1604d8c690b86acf89be04c7ba1484f6582f493295cd0d">SLAMTEC_AURORA_SDK_DEVICE_RELOCALIZATION_FAILED</a>, 
 <a class="el" href="group__SDK__Basic__Data__Types.html#gga1d71fa469656986247d1604d8c690b86a5301ef7a5672168ee715084d4fec0337">SLAMTEC_AURORA_SDK_DEVICE_RELOCALIZATION_CANCELLED</a>, 
 <br />
-&#160;&#160;<a class="el" href="group__SDK__Basic__Data__Types.html#gga1d71fa469656986247d1604d8c690b86aa8b3d0c546faacd555e7389b4ccdfe5b">SLAMTEC_AURORA_SDK_DEVICE_RELOCALIZATION_STARTED</a>
+&#160;&#160;<a class="el" href="group__SDK__Basic__Data__Types.html#gga1d71fa469656986247d1604d8c690b86aa8b3d0c546faacd555e7389b4ccdfe5b">SLAMTEC_AURORA_SDK_DEVICE_RELOCALIZATION_STARTED</a>, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga1d71fa469656986247d1604d8c690b86a035bf8e2fe6703e69ae1131422c83675">SLAMTEC_AURORA_SDK_DEVICE_TRACKING_ON_TRACKED_MAP</a>, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga1d71fa469656986247d1604d8c690b86a0f297ca1f29d19196a5ac78b308a8ccf">SLAMTEC_AURORA_SDK_DEVICE_MAPPING_MODE_ENTERED</a>, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga1d71fa469656986247d1604d8c690b86a4f717ab02b4c67fe913e1437f1a05940">SLAMTEC_AURORA_SDK_DEVICE_LOCALIZATION_MODE_ENTERED</a>, 
+<br />
+&#160;&#160;<a class="el" href="group__SDK__Basic__Data__Types.html#gga1d71fa469656986247d1604d8c690b86a27b66deff642153b30061985db4d6869">SLAMTEC_AURORA_SDK_DEVICE_POI_UPDATED</a>, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga1d71fa469656986247d1604d8c690b86a98f677c627aac9156584fb481d4702f5">SLAMTEC_AURORA_SDK_DEVICE_CONFIGURATION_OPTIMIZED</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ga1d71fa469656986247d1604d8c690b86"><td class="mdescLeft">&#160;</td><td class="mdescRight">The device status types.  <a href="group__SDK__Basic__Data__Types.html#ga1d71fa469656986247d1604d8c690b86">More...</a><br /></td></tr>
@@ -611,24 +827,46 @@ Enumerations</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:gab182d9677705bba5f736a8accd64214f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The device relocalization status types.  <a href="group__SDK__Basic__Data__Types.html#gab182d9677705bba5f736a8accd64214f">More...</a><br /></td></tr>
 <tr class="separator:gab182d9677705bba5f736a8accd64214f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaeb4d4c21bb1cb6524e7073ca98f7aab7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaeb4d4c21bb1cb6524e7073ca98f7aab7">slamtec_aurora_sdk_pose_recovery_status_types</a> { <b>SLAMTEC_AURORA_SDK_POSE_RECOVERY_STATUS_NONE</b> = 0, 
+<b>SLAMTEC_AURORA_SDK_POSE_RECOVERY_STATUS_IN_PROGRESS</b>, 
+<b>SLAMTEC_AURORA_SDK_POSE_RECOVERY_STATUS_SUCCEED</b>, 
+<b>SLAMTEC_AURORA_SDK_POSE_RECOVERY_STATUS_FAILED</b>
+ }</td></tr>
+<tr class="memdesc:gaeb4d4c21bb1cb6524e7073ca98f7aab7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pose recovery (force pose) status types.  <a href="group__SDK__Basic__Data__Types.html#gaeb4d4c21bb1cb6524e7073ca98f7aab7">More...</a><br /></td></tr>
+<tr class="separator:gaeb4d4c21bb1cb6524e7073ca98f7aab7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1d79c0195bf412f7fe201c243f1e0341"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga1d79c0195bf412f7fe201c243f1e0341">slamtec_aurora_sdk_pose_update_policy_types</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#gga1d79c0195bf412f7fe201c243f1e0341afeaa2a601a18e5767814cd3dade12b67">SLAMTEC_AURORA_SDK_POSE_UPDATE_POLICY_ALWAYS</a> = 0, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga1d79c0195bf412f7fe201c243f1e0341a95b3b9213233f751e521338d362811cf">SLAMTEC_AURORA_SDK_POSE_UPDATE_POLICY_ON_TRACK_ONLY</a> = 1
+ }</td></tr>
+<tr class="memdesc:ga1d79c0195bf412f7fe201c243f1e0341"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pose update policy types.  <a href="group__SDK__Basic__Data__Types.html#ga1d79c0195bf412f7fe201c243f1e0341">More...</a><br /></td></tr>
+<tr class="separator:ga1d79c0195bf412f7fe201c243f1e0341"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9946e695bffd6edb7d2f0c16d6b89058"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga9946e695bffd6edb7d2f0c16d6b89058">slamtec_aurora_sdk_working_state_types</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#gga9946e695bffd6edb7d2f0c16d6b89058a76ef20eab8bee2a508ca1dd95fa43e53">SLAMTEC_AURORA_SDK_WORKING_STATE_TRACKING_LOST</a> = 0, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga9946e695bffd6edb7d2f0c16d6b89058a1ae011ad0b7ef055fe09286217f119b6">SLAMTEC_AURORA_SDK_WORKING_STATE_ON_TRACK</a> = 1, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga9946e695bffd6edb7d2f0c16d6b89058a848cf42fb0cb9fa5a29e902dd441e1ec">SLAMTEC_AURORA_SDK_WORKING_STATE_RECOVERING</a> = 2, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga9946e695bffd6edb7d2f0c16d6b89058a7f563a79bd17946ab393ea00553abcdf">SLAMTEC_AURORA_SDK_WORKING_STATE_TRACKING_PAUSED</a> = 3
+ }</td></tr>
+<tr class="memdesc:ga9946e695bffd6edb7d2f0c16d6b89058"><td class="mdescLeft">&#160;</td><td class="mdescRight">Working state types.  <a href="group__SDK__Basic__Data__Types.html#ga9946e695bffd6edb7d2f0c16d6b89058">More...</a><br /></td></tr>
+<tr class="separator:ga9946e695bffd6edb7d2f0c16d6b89058"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga268f997aadc4003cd810d10c686eaf68"><td class="memItemLeft" align="right" valign="top"><a id="ga268f997aadc4003cd810d10c686eaf68"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_device_hw_feature_bitmaps</b> { <b>SLAMTEC_AURORA_SDK_HW_FEATURE_BIT_2D_LIDAR</b> = (0x1ULL&lt;&lt;0), 
 <b>SLAMTEC_AURORA_SDK_HW_FEATURE_BIT_IMU</b> = (0x1ULL&lt;&lt;4), 
-<b>SLAMTEC_AURORA_SDK_HW_FEATURE_BIT_CAMERA_COLOR_MODE</b> = (0x1ULL&lt;&lt;17)
+<b>SLAMTEC_AURORA_SDK_HW_FEATURE_BIT_CAMERA_COLOR_MODE</b> = (0x1ULL&lt;&lt;17), 
+<b>SLAMTEC_AURORA_SDK_HW_FEATURE_BIT_CAMERA_HIGH_RESOLUTION</b> = (0x1ULL&lt;&lt;18)
  }</td></tr>
 <tr class="separator:ga268f997aadc4003cd810d10c686eaf68"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga9aa6932875682ed054363905c9cfc109"><td class="memItemLeft" align="right" valign="top"><a id="ga9aa6932875682ed054363905c9cfc109"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_device_sensing_feature_bitmaps</b> { <br />
-&#160;&#160;<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_VIO</b> = (0x1ULL&lt;&lt;0), 
-<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_SPARSE_MAPPING</b> = (0x1ULL&lt;&lt;1), 
-<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_LOOP_CLOSURE</b> = (0x1ULL&lt;&lt;2), 
-<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_LOCALIZATION</b> = (0x1ULL&lt;&lt;3), 
+&#160;&#160;<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_VIO</b> = (0x1ULL &lt;&lt; 0), 
+<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_SPARSE_MAPPING</b> = (0x1ULL &lt;&lt; 1), 
+<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_LOOP_CLOSURE</b> = (0x1ULL &lt;&lt; 2), 
+<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_LOCALIZATION</b> = (0x1ULL &lt;&lt; 3), 
 <br />
-&#160;&#160;<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_GLOBAL_LOCALIZATION</b> = (0x1ULL&lt;&lt;4), 
-<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_STEREO_DENSE_DISPARITY</b> = (0x1ULL&lt;&lt;16), 
-<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_SEMANTIC_SEGMENTATION</b> = (0x1ULL&lt;&lt;17)
+&#160;&#160;<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_GLOBAL_LOCALIZATION</b> = (0x1ULL &lt;&lt; 4), 
+<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_STEREO_DENSE_DISPARITY</b> = (0x1ULL &lt;&lt; 16), 
+<b>SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_SEMANTIC_SEGMENTATION</b> = (0x1ULL &lt;&lt; 17)
 <br />
  }</td></tr>
 <tr class="separator:ga9aa6932875682ed054363905c9cfc109"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gad051c0525ca2e0fc67b130038d31e879"><td class="memItemLeft" align="right" valign="top"><a id="gad051c0525ca2e0fc67b130038d31e879"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_device_sw_feature_bitmaps</b> { <b>SLAMTEC_AURORA_SDK_SW_FEATURE_BIT_CAMREA_PREVIEW_STREAM</b> = (0x1ULL&lt;&lt;0)
+<tr class="memitem:gad051c0525ca2e0fc67b130038d31e879"><td class="memItemLeft" align="right" valign="top"><a id="gad051c0525ca2e0fc67b130038d31e879"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_device_sw_feature_bitmaps</b> { <b>SLAMTEC_AURORA_SDK_SW_FEATURE_BIT_CAMREA_PREVIEW_STREAM</b> = (0x1ULL&lt;&lt;0), 
+<b>SLAMTEC_AURORA_SDK_SW_FEATURE_BIT_PERSISTENCE_MAP</b> = (0x1ULL&lt;&lt;19), 
+<b>SLAMTEC_AURORA_SDK_SW_FEATURE_BIT_DASHCAM</b> = (0x1ULL&lt;&lt;20)
  }</td></tr>
 <tr class="separator:gad051c0525ca2e0fc67b130038d31e879"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga544e579eb32d2e2867152de2f7fd4041"><td class="memItemLeft" align="right" valign="top"><a id="ga544e579eb32d2e2867152de2f7fd4041"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_relocalization_status_types</b> { <br />
@@ -641,9 +879,10 @@ Enumerations</h2></td></tr>
 <br />
  }</td></tr>
 <tr class="separator:ga544e579eb32d2e2867152de2f7fd4041"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gad4cb71cd9853d9799943ba32657ce839"><td class="memItemLeft" align="right" valign="top"><a id="gad4cb71cd9853d9799943ba32657ce839"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><b>slamtec_aurora_sdk_enhanced_image_type</b> { <b>SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_NONE</b> = 0, 
+<tr class="memitem:gad4cb71cd9853d9799943ba32657ce839"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gad4cb71cd9853d9799943ba32657ce839">slamtec_aurora_sdk_enhanced_image_type</a> { <b>SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_NONE</b> = 0, 
 <b>SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_DEPTH</b>, 
-<b>SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_SEMANTIC</b>
+<b>SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_SEMANTIC</b>, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggad4cb71cd9853d9799943ba32657ce839a3fd0bb56021653be9d8e5ffe43cd1145">SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_DEPTH_CONFIDENCE</a>
  }</td></tr>
 <tr class="separator:gad4cb71cd9853d9799943ba32657ce839"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gaae5e700d46d37b869e6f7c03b034cf60"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gaae5e700d46d37b869e6f7c03b034cf60">slamtec_aurora_sdk_tracking_status_t</a> { <br />
@@ -699,6 +938,43 @@ Enumerations</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:ga1d5fd7b1ca76fd1eebab5fd0689d77f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The data recorder type.  <a href="group__SDK__Basic__Data__Types.html#ga1d5fd7b1ca76fd1eebab5fd0689d77f5">More...</a><br /></td></tr>
 <tr class="separator:ga1d5fd7b1ca76fd1eebab5fd0689d77f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga00b0ec311b93b5925e41c7aeaf18521a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga00b0ec311b93b5925e41c7aeaf18521a">slamtec_aurora_sdk_poi_flag_types</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#gga00b0ec311b93b5925e41c7aeaf18521aa0e29547e23833a6c908d3c9c82907c80">SLAMTEC_AURORA_SDK_POI_FLAG_NONE</a> = 0, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga00b0ec311b93b5925e41c7aeaf18521aa52fe8428e7d561ddc5c63b40122b5ef5">SLAMTEC_AURORA_SDK_POI_FLAG_POSE_STALE</a> = (0x1 &lt;&lt; 0)
+ }</td></tr>
+<tr class="memdesc:ga00b0ec311b93b5925e41c7aeaf18521a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI status flag types.  <a href="group__SDK__Basic__Data__Types.html#ga00b0ec311b93b5925e41c7aeaf18521a">More...</a><br /></td></tr>
+<tr class="separator:ga00b0ec311b93b5925e41c7aeaf18521a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae31aa069e33f70a6dabc21a399faf2d0"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gae31aa069e33f70a6dabc21a399faf2d0">slamtec_aurora_sdk_poi_field_types</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#ggae31aa069e33f70a6dabc21a399faf2d0a6a4edcbd4ab18f9f0580a960ff13193a">SLAMTEC_AURORA_SDK_POI_FIELD_NAME</a> = (0x1 &lt;&lt; 0), 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggae31aa069e33f70a6dabc21a399faf2d0a744db25beabc60ac029c8eec6ec7d13b">SLAMTEC_AURORA_SDK_POI_FIELD_POSE</a> = (0x1 &lt;&lt; 1), 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggae31aa069e33f70a6dabc21a399faf2d0aa2d3735a0cd2797c9dcdfcfd27e4b033">SLAMTEC_AURORA_SDK_POI_FIELD_PROPERTY</a> = (0x1 &lt;&lt; 2)
+ }</td></tr>
+<tr class="memdesc:gae31aa069e33f70a6dabc21a399faf2d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI field types used to select which fields of a POI to update.  <a href="group__SDK__Basic__Data__Types.html#gae31aa069e33f70a6dabc21a399faf2d0">More...</a><br /></td></tr>
+<tr class="separator:gae31aa069e33f70a6dabc21a399faf2d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac2cdf7a0a402c4e3ae718b8ab30142a6"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#gac2cdf7a0a402c4e3ae718b8ab30142a6">slamtec_aurora_sdk_poi_status_types</a> { <br />
+&#160;&#160;<b>SLAMTEC_AURORA_SDK_POI_STATUS_OK</b> = 0, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6a5f4dc03d8daba4782740245d4bbb3fb4">SLAMTEC_AURORA_SDK_POI_STATUS_NOT_FOUND</a> = 1, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6a5c2f8bf1d8b3dbd930798e47b6cf7a31">SLAMTEC_AURORA_SDK_POI_STATUS_NAME_ALREADY_EXISTS</a> = 2, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6a1c31735fac6eb655ada599cba1071e62">SLAMTEC_AURORA_SDK_POI_STATUS_NO_ANCHOR_KEYFRAME</a> = 3, 
+<br />
+&#160;&#160;<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6ab6ad7c70e2d17857726f1c79c08d21bd">SLAMTEC_AURORA_SDK_POI_STATUS_MAP_SAVING</a> = 4, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6a4a5f5af62c75ed65eade5e80c2be8d9a">SLAMTEC_AURORA_SDK_POI_STATUS_INVALID_REQUEST</a> = 5, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6ad653d86fec6de255e95725262cf82ecf">SLAMTEC_AURORA_SDK_POI_STATUS_NOT_READY</a> = 6, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6a186b0758023c93719755debf5028288b">SLAMTEC_AURORA_SDK_POI_STATUS_INTERNAL_ERROR</a> = 7, 
+<br />
+&#160;&#160;<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6a61db3a0627a6e0753790ebbb6b29730c">SLAMTEC_AURORA_SDK_POI_STATUS_POSE_UNAVAILABLE</a> = 8, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6af90f2f099a1d716fa29112d64335b3c9">SLAMTEC_AURORA_SDK_POI_STATUS_TIMEOUT</a> = 9, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6aa5a74388e4d4c3a3001da3d7bdb604b0">SLAMTEC_AURORA_SDK_POI_STATUS_NOT_CONNECTED</a> = 10, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6a8a64a1a7ab6364c508af175b88e128a5">SLAMTEC_AURORA_SDK_POI_STATUS_NOT_SUPPORTED</a> = 11, 
+<br />
+&#160;&#160;<a class="el" href="group__SDK__Basic__Data__Types.html#ggac2cdf7a0a402c4e3ae718b8ab30142a6aa10569f39ee59791ed258f79234f2d65">SLAMTEC_AURORA_SDK_POI_STATUS_FAILED</a> = 12
+<br />
+ }</td></tr>
+<tr class="memdesc:gac2cdf7a0a402c4e3ae718b8ab30142a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI operation status types.  <a href="group__SDK__Basic__Data__Types.html#gac2cdf7a0a402c4e3ae718b8ab30142a6">More...</a><br /></td></tr>
+<tr class="separator:gac2cdf7a0a402c4e3ae718b8ab30142a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6109e7f7a4bf969eb10861d7ca44180e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__SDK__Basic__Data__Types.html#ga6109e7f7a4bf969eb10861d7ca44180e">slamtec_aurora_sdk_poi_monitor_event_types</a> { <a class="el" href="group__SDK__Basic__Data__Types.html#gga6109e7f7a4bf969eb10861d7ca44180ea5f4d38cfd10abf2fda5bf9625e637c80">SLAMTEC_AURORA_SDK_POI_MONITOR_EVENT_UPDATED</a> = 0, 
+<a class="el" href="group__SDK__Basic__Data__Types.html#gga6109e7f7a4bf969eb10861d7ca44180ea4060ceef0bb1d8da2f86af0785c48c3b">SLAMTEC_AURORA_SDK_POI_MONITOR_EVENT_REMOVED</a> = 1
+ }</td></tr>
+<tr class="memdesc:ga6109e7f7a4bf969eb10861d7ca44180e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The POI update monitor event types.  <a href="group__SDK__Basic__Data__Types.html#ga6109e7f7a4bf969eb10861d7ca44180e">More...</a><br /></td></tr>
+<tr class="separator:ga6109e7f7a4bf969eb10861d7ca44180e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Basic data types used in the SDK. </p>
@@ -1009,6 +1285,24 @@ Enumerations</h2></td></tr>
 
 </div>
 </div>
+<a id="gafb6a2b46c1095a5a1542f47240f438af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafb6a2b46c1095a5a1542f47240f438af">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_force_pose_request_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__force__pose__request.html">_slamtec_aurora_sdk_force_pose_request</a> <a class="el" href="group__SDK__Basic__Data__Types.html#gafb6a2b46c1095a5a1542f47240f438af">slamtec_aurora_sdk_force_pose_request_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>A force-pose request: put the device at this pose and seed tracking there. </p>
+<p>Zero the structure before filling it in. A force pose IS a resume carrying the</p>
+<p>force-pose recovery; this structure is that request with the recovery fixed. </p>
+
+</div>
+</div>
 <a id="ga5d3830c1d95e8023edc9fc53046a2c6b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga5d3830c1d95e8023edc9fc53046a2c6b">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_global_map_desc_t</h2>
 
@@ -1023,6 +1317,23 @@ Enumerations</h2></td></tr>
 
 <p>The global map description structure. </p>
 <p>The global map description structure contains the global map description. </p>
+
+</div>
+</div>
+<a id="ga6fcc368fc24886468ce5e7f1cc93f67c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6fcc368fc24886468ce5e7f1cc93f67c">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_highres_transform_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__highres__transform__t.html">_slamtec_aurora_sdk_highres_transform_t</a> <a class="el" href="group__SDK__Basic__Data__Types.html#ga6fcc368fc24886468ce5e7f1cc93f67c">slamtec_aurora_sdk_highres_transform_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The high-res &lt;-&gt; standard image transform parameters. </p>
+<p>Describes how the standard/preview image maps to the full-resolution image: highres = standard * scale + offset ; standard = (highres - offset) / scale. When force_scale is non-zero the mapping is a plain resize and the scale should be derived from the actual image sizes (scale = highres_size / standard_size, offset = 0). </p>
 
 </div>
 </div>
@@ -1230,6 +1541,44 @@ Enumerations</h2></td></tr>
 
 </div>
 </div>
+<a id="ga4a525abf3eae0f5bb8da9b0bedb8ac6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a525abf3eae0f5bb8da9b0bedb8ac6b">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_mapstorage_load_session_options_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__mapstorage__load__session__options.html">_slamtec_aurora_sdk_mapstorage_load_session_options</a> <a class="el" href="group__SDK__Basic__Data__Types.html#ga4a525abf3eae0f5bb8da9b0bedb8ac6b">slamtec_aurora_sdk_mapstorage_load_session_options_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Options for a map storage session. </p>
+<p>Used by slamtec_aurora_sdk_mapmanager_start_storage_session_ex. On firmware</p>
+<p>without the map_load_session_options feature the options are silently ignored.</p>
+<p>Options for the LOAD half of a map storage session </p>
+
+</div>
+</div>
+<a id="ga30564e98efae3438fc2a074c17a4e272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga30564e98efae3438fc2a074c17a4e272">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_mapstorage_save_session_options_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__mapstorage__save__session__options.html">_slamtec_aurora_sdk_mapstorage_save_session_options</a> <a class="el" href="group__SDK__Basic__Data__Types.html#ga30564e98efae3438fc2a074c17a4e272">slamtec_aurora_sdk_mapstorage_save_session_options_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Options for the SAVE half of a map storage session. </p>
+<p>Empty today: a save has nothing to configure yet. It exists so that when it</p>
+<p>does, the option reaches the save path as a new field rather than as another</p>
+<p>signature change along the way. </p>
+
+</div>
+</div>
 <a id="gaa0a1e536b7aed9a59a1dcfdf401ff2f0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaa0a1e536b7aed9a59a1dcfdf401ff2f0">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_mapstorage_session_handle_t</h2>
 
@@ -1244,6 +1593,25 @@ Enumerations</h2></td></tr>
 
 <p>The map storage session handle type. </p>
 <p>The map storage session handle is used to identify a map storage session. </p>
+
+</div>
+</div>
+<a id="gade66b37e317e2b1da6ebca119c530869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gade66b37e317e2b1da6ebca119c530869">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_mapstorage_session_options_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__mapstorage__session__options.html">_slamtec_aurora_sdk_mapstorage_session_options</a> <a class="el" href="group__SDK__Basic__Data__Types.html#gade66b37e317e2b1da6ebca119c530869">slamtec_aurora_sdk_mapstorage_session_options_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>What a map storage session was started with. </p>
+<p>Which half is meaningful follows from the session type, and each session reads</p>
+<p>only its own - a caller never has to know which fields the other kind would</p>
+<p>have looked at. Zero the whole structure before filling in the half you need. </p>
 
 </div>
 </div>
@@ -1298,6 +1666,222 @@ Enumerations</h2></td></tr>
 
 </div>
 </div>
+<a id="gaa266e709452d62a0df99b1f13e636e0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa266e709452d62a0df99b1f13e636e0f">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_on_poi_update_callback_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(* slamtec_aurora_sdk_on_poi_update_callback_t) (void *user_data, <a class="el" href="group__SDK__Basic__Data__Types.html#ga78283cd50471213533f279192a9c5ff3">slamtec_aurora_sdk_poi_monitor_event_t</a> event, const <a class="el" href="group__SDK__Basic__Data__Types.html#ga2748fbeac41bd6eafecbafc8a2f4a117">slamtec_aurora_sdk_poi_info_t</a> *poi)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI update monitor callback. </p>
+<p>Receives POI update monitor events; refer to slamtec_aurora_sdk_poi_register_update_monitor for what is reported and when.</p>
+<p>The callback runs on an SDK worker thread, between other network replies: never block in it, and never call a POI operation (or any other blocking SDK call) from it - the operation would wait for the very thread the callback is holding. Hand the event over to an application thread instead. Registering or unregistering POI update monitors from within the callback is allowed. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">user_data</td><td>The user data to be passed to the callback </td></tr>
+    <tr><td class="paramname">event</td><td>What happened to the POI </td></tr>
+    <tr><td class="paramname">poi</td><td>The reported POI record, only valid for the duration of the callback </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gadba1267d70b0eeecec4fbdf7b5c89cda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadba1267d70b0eeecec4fbdf7b5c89cda">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_persistence_map_auto_load_options_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__persistence__map__auto__load__options.html">_slamtec_aurora_sdk_persistence_map_auto_load_options</a> <a class="el" href="group__SDK__Basic__Data__Types.html#gadba1267d70b0eeecec4fbdf7b5c89cda">slamtec_aurora_sdk_persistence_map_auto_load_options_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Extra options for the startup auto-load. </p>
+<p>Passed to slamtec_aurora_sdk_persistence_map_set_auto_load_options. Zero the whole</p>
+<p>structure before filling it in, so unset (and future) fields read as defaults.</p>
+<p>Whether auto-load runs at all, and which file it loads, stays with</p>
+<p>slamtec_aurora_sdk_persistence_map_set_auto_load - these options only say where the</p>
+<p>device should consider itself once that map is back. </p>
+
+</div>
+</div>
+<a id="gaa60371df546ae9eeca1b655804d57044"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa60371df546ae9eeca1b655804d57044">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_persistence_map_list_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void* <a class="el" href="group__SDK__Basic__Data__Types.html#gaa60371df546ae9eeca1b655804d57044">slamtec_aurora_sdk_persistence_map_list_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Persistence map list handle type. </p>
+<p>Opaque handle to persistence map list, retrieved via <a class="el" href="group__PersistenceMap__Operations.html#ga83ea2d9dc627bcf11c9b5c40883f34f3" title="Get the list of stored maps.">slamtec_aurora_sdk_persistence_map_get_map_list()</a>. Must be destroyed with <a class="el" href="group__PersistenceMap__Operations.html#ga81a1f7fb036c56cf9b63ca468a672a9c" title="Destroy a persistence map list handle.">slamtec_aurora_sdk_persistence_map_list_destroy()</a> when done. </p>
+
+</div>
+</div>
+<a id="ga825baf063b394bdd74d081b29f7954ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga825baf063b394bdd74d081b29f7954ef">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_field_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint32_t <a class="el" href="group__SDK__Basic__Data__Types.html#ga825baf063b394bdd74d081b29f7954ef">slamtec_aurora_sdk_poi_field_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI fields to update. </p>
+<p>The value is a combination of the fields selected from enum slamtec_aurora_sdk_poi_field_types </p>
+
+</div>
+</div>
+<a id="ga95d2333c2c2129574c99386e6774ec10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga95d2333c2c2129574c99386e6774ec10">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_flags_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint32_t <a class="el" href="group__SDK__Basic__Data__Types.html#ga95d2333c2c2129574c99386e6774ec10">slamtec_aurora_sdk_poi_flags_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI status flags. </p>
+<p>The value is a combination of the flags selected from enum slamtec_aurora_sdk_poi_flag_types </p>
+
+</div>
+</div>
+<a id="ga2748fbeac41bd6eafecbafc8a2f4a117"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2748fbeac41bd6eafecbafc8a2f4a117">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_info_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__poi__info__t.html">_slamtec_aurora_sdk_poi_info_t</a> <a class="el" href="group__SDK__Basic__Data__Types.html#ga2748fbeac41bd6eafecbafc8a2f4a117">slamtec_aurora_sdk_poi_info_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI (point of interest) information structure. </p>
+<p>A POI marks a meaningful location of the map. It is anchored to a keyframe of the map, so its pose follows the map as the map is optimized. </p>
+
+</div>
+</div>
+<a id="ga91a0d54bd74fde80b11c83b3e3a64211"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga91a0d54bd74fde80b11c83b3e3a64211">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_item_result_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__poi__item__result__t.html">_slamtec_aurora_sdk_poi_item_result_t</a> <a class="el" href="group__SDK__Basic__Data__Types.html#ga91a0d54bd74fde80b11c83b3e3a64211">slamtec_aurora_sdk_poi_item_result_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The per POI result of a batch POI operation. </p>
+<p>A batch operation can partially succeed: this reports what happened to each POI of the request, in the order the request listed them. </p>
+
+</div>
+</div>
+<a id="ga63f239374ea15246b94ae25a1a0e4a31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga63f239374ea15246b94ae25a1a0e4a31">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_list_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void* <a class="el" href="group__SDK__Basic__Data__Types.html#ga63f239374ea15246b94ae25a1a0e4a31">slamtec_aurora_sdk_poi_list_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>POI list handle type. </p>
+<p>Opaque handle to a POI list, retrieved via <a class="el" href="group__POI__Operations.html#ga1bc135d0d16b6fc9db694d0ee724898b" title="Enumerate all the POIs stored by the device.">slamtec_aurora_sdk_poi_get_list()</a>. Must be destroyed with <a class="el" href="group__POI__Operations.html#ga5ec1792696a57510179ba214270927ea" title="Destroy a POI list.">slamtec_aurora_sdk_poi_list_destroy()</a> when done. </p>
+
+</div>
+</div>
+<a id="ga78283cd50471213533f279192a9c5ff3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga78283cd50471213533f279192a9c5ff3">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_monitor_event_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint32_t <a class="el" href="group__SDK__Basic__Data__Types.html#ga78283cd50471213533f279192a9c5ff3">slamtec_aurora_sdk_poi_monitor_event_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI update monitor event. </p>
+<p>The value is selected from enum slamtec_aurora_sdk_poi_monitor_event_types </p>
+
+</div>
+</div>
+<a id="ga922f1a46a3b56bbfc568266ad4ff858c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga922f1a46a3b56bbfc568266ad4ff858c">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_selector_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__poi__selector__t.html">_slamtec_aurora_sdk_poi_selector_t</a> <a class="el" href="group__SDK__Basic__Data__Types.html#ga922f1a46a3b56bbfc568266ad4ff858c">slamtec_aurora_sdk_poi_selector_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI selector structure, used to address an existing POI. </p>
+<p>The POI is selected by its id when poi_id is not zero, by its name otherwise. </p>
+
+</div>
+</div>
+<a id="gadd71c835f5695e151fcf06eecc6b8c27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadd71c835f5695e151fcf06eecc6b8c27">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint32_t <a class="el" href="group__SDK__Basic__Data__Types.html#gadd71c835f5695e151fcf06eecc6b8c27">slamtec_aurora_sdk_poi_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI operation status. </p>
+<p>The value is selected from enum slamtec_aurora_sdk_poi_status_types </p>
+
+</div>
+</div>
+<a id="gaabe3879f76aec08b9ed32141c4e11195"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaabe3879f76aec08b9ed32141c4e11195">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_update_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__poi__update__t.html">_slamtec_aurora_sdk_poi_update_t</a> <a class="el" href="group__SDK__Basic__Data__Types.html#gaabe3879f76aec08b9ed32141c4e11195">slamtec_aurora_sdk_poi_update_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI update request structure. </p>
+<p>Only the fields selected by the fields member are applied, the other members are ignored. </p>
+
+</div>
+</div>
 <a id="gae27d2715646304120bbf574e859982ef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gae27d2715646304120bbf574e859982ef">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_pose_augmentation_config_t</h2>
 
@@ -1348,6 +1932,23 @@ Enumerations</h2></td></tr>
 <p>The pose covariance structure. </p>
 <p>The pose covariance structure contains the raw covariance matrix of a pose estimation.</p>
 <p>The covariance is a 6x6 matrix in SE3 representation (rotation, translation). </p>
+
+</div>
+</div>
+<a id="gafa6055016522a9e792dedebb87ea221f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa6055016522a9e792dedebb87ea221f">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_pose_recovery_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef uint32_t <a class="el" href="group__SDK__Basic__Data__Types.html#gafa6055016522a9e792dedebb87ea221f">slamtec_aurora_sdk_pose_recovery_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The pose recovery status value. </p>
+<p>Selected from enum slamtec_aurora_sdk_pose_recovery_status_types. </p>
 
 </div>
 </div>
@@ -1436,6 +2037,24 @@ Enumerations</h2></td></tr>
 
 </div>
 </div>
+<a id="ga01ec79c4bb8c4129939e0eb931ba9233"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga01ec79c4bb8c4129939e0eb931ba9233">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_resume_options_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__resume__options.html">_slamtec_aurora_sdk_resume_options</a> <a class="el" href="group__SDK__Basic__Data__Types.html#ga01ec79c4bb8c4129939e0eb931ba9233">slamtec_aurora_sdk_resume_options_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Options for resuming (unfreezing) localization. </p>
+<p>Zero the structure before filling it in: all-zero is the default resume, which</p>
+<p>comes back at the last pose and asserts nothing. </p>
+
+</div>
+</div>
 <a id="gaedf34c2a27ccf0969bc5705d47193ae7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaedf34c2a27ccf0969bc5705d47193ae7">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_server_connection_info_t</h2>
 
@@ -1484,6 +2103,23 @@ Enumerations</h2></td></tr>
 
 <p>The session handle type. </p>
 <p>The session handle is used to identify a session. </p>
+
+</div>
+</div>
+<a id="ga2f480f27d882d424042fab4778269b99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2f480f27d882d424042fab4778269b99">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_stereo_depth_calib_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__stereo__depth__calib__t.html">_slamtec_aurora_sdk_stereo_depth_calib_t</a> <a class="el" href="group__SDK__Basic__Data__Types.html#ga2f480f27d882d424042fab4778269b99">slamtec_aurora_sdk_stereo_depth_calib_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The stereo depth calibration structure. </p>
+<p>The stereo depth calibration structure contains rectification and reprojection matrices. </p>
 
 </div>
 </div>
@@ -1556,6 +2192,25 @@ Enumerations</h2></td></tr>
 <p>NOTICE: the image provided by tracking info has been lossy compressed during transmission</p>
 <p>to retrieve the original image, please use the raw image data callback</p>
 <p>The raw image subscription must be enabled first </p>
+
+</div>
+</div>
+<a id="ga1b24b46855355781582874b7fe0a9d72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1b24b46855355781582874b7fe0a9d72">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_tracking_status_desc_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__slamtec__aurora__sdk__tracking__status__desc.html">_slamtec_aurora_sdk_tracking_status_desc</a> <a class="el" href="group__SDK__Basic__Data__Types.html#ga1b24b46855355781582874b7fe0a9d72">slamtec_aurora_sdk_tracking_status_desc_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The on-demand tracking status snapshot. </p>
+<p>Full tracking status returned by slamtec_aurora_sdk_controller_get_tracking_status.</p>
+<p>Unlike the per-frame tracking info stream, this snapshot stays queryable while the</p>
+<p>device is paused (no frames flow then), and it carries the pose recovery progress. </p>
 
 </div>
 </div>
@@ -1711,6 +2366,58 @@ Enumerations</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="gga1d71fa469656986247d1604d8c690b86aa8b3d0c546faacd555e7389b4ccdfe5b"></a>SLAMTEC_AURORA_SDK_DEVICE_RELOCALIZATION_STARTED&#160;</td><td class="fielddoc"><p>The device relocalization is started. </p>
 </td></tr>
+<tr><td class="fieldname"><a id="gga1d71fa469656986247d1604d8c690b86a035bf8e2fe6703e69ae1131422c83675"></a>SLAMTEC_AURORA_SDK_DEVICE_TRACKING_ON_TRACKED_MAP&#160;</td><td class="fielddoc"><p>Tracking is now on a tracked (fixed) map after recovery in localization mode. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1d71fa469656986247d1604d8c690b86a0f297ca1f29d19196a5ac78b308a8ccf"></a>SLAMTEC_AURORA_SDK_DEVICE_MAPPING_MODE_ENTERED&#160;</td><td class="fielddoc"><p>The device entered mapping mode (SLAM map building is active) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1d71fa469656986247d1604d8c690b86a4f717ab02b4c67fe913e1437f1a05940"></a>SLAMTEC_AURORA_SDK_DEVICE_LOCALIZATION_MODE_ENTERED&#160;</td><td class="fielddoc"><p>The device entered pure localization mode (map building disabled) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1d71fa469656986247d1604d8c690b86a27b66deff642153b30061985db4d6869"></a>SLAMTEC_AURORA_SDK_DEVICE_POI_UPDATED&#160;</td><td class="fielddoc"><p>The POI (point of interest) set on the device changed. </p>
+<p>Emitted when a POI is added, updated, removed, relocated to another keyframe, or when all POIs are cleared. Clients caching POI data should refresh (e.g. re-issue a query_all) upon this event. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1d71fa469656986247d1604d8c690b86a98f677c627aac9156584fb481d4702f5"></a>SLAMTEC_AURORA_SDK_DEVICE_CONFIGURATION_OPTIMIZED&#160;</td><td class="fielddoc"><p>The device brought a newly optimized configuration online. </p>
+<p>Emitted when the device finishes optimizing part of its own configuration at runtime and the new values became effective. Clients that cache device configuration should refresh it upon this event. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gad4cb71cd9853d9799943ba32657ce839"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad4cb71cd9853d9799943ba32657ce839">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_enhanced_image_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#gad4cb71cd9853d9799943ba32657ce839">slamtec_aurora_sdk_enhanced_image_type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad4cb71cd9853d9799943ba32657ce839a3fd0bb56021653be9d8e5ffe43cd1145"></a>SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_DEPTH_CONFIDENCE&#160;</td><td class="fielddoc"><p>The stereo per-pixel confidence map, delivered inside the depth frames themselves (same capture as the depth data, so there is no pairing race). Off by default: enabling asks the DEVICE to start emitting the plane, which costs wire bandwidth and device encode time, and the setting is device-global (last-writer-wins across clients). Only meaningful together with SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_DEPTH and on devices reporting support_confidence_map. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gad2a362b177366365108872a09cad9fff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad2a362b177366365108872a09cad9fff">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_errorcode_types</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#gad2a362b177366365108872a09cad9fff">slamtec_aurora_sdk_errorcode_types</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The error code types. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad2a362b177366365108872a09cad9fffa5c62549c2e758e4971161286149b3dcc"></a>SLAMTEC_AURORA_SDK_ERRORCODE_NOT_FOUND&#160;</td><td class="fielddoc"><p>The requested object does not exist, e.g. no POI carries the given name or id. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad2a362b177366365108872a09cad9fffafc83b8f4f4e36f3d9c1938796634f4d2"></a>SLAMTEC_AURORA_SDK_ERRORCODE_ALREADY_EXIST&#160;</td><td class="fielddoc"><p>An object with the same identity already exists, e.g. the POI name is already in use. </p>
+</td></tr>
 </table>
 
 </div>
@@ -1752,6 +2459,30 @@ Enumerations</h2></td></tr>
 <tr><td class="fieldname"><a id="ggacbf28948f6f1c00633a123591ed97612af3642bc704ce7b38f00a809ba2f6e659"></a>SLAMTEC_AURORA_SDK_KEYFRAME_FLAG_BAD&#160;</td><td class="fielddoc"><p>The bad keyframe flag. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ggacbf28948f6f1c00633a123591ed97612ac9e4eb4420f0ee1ee1085bc32a30dfba"></a>SLAMTEC_AURORA_SDK_KEYFRAME_FLAG_FIXED&#160;</td><td class="fielddoc"><p>The fixed keyframe flag. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gadf7004584cdecc11ca7d15635b67224a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadf7004584cdecc11ca7d15635b67224a">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_map_auto_load_pose_mode_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#gadf7004584cdecc11ca7d15635b67224a">slamtec_aurora_sdk_map_auto_load_pose_mode_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How auto-load establishes the pose when the map comes back at startup. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggadf7004584cdecc11ca7d15635b67224aab869ba64b6a4c6cd2a1e1f40f8b51e42"></a>SLAMTEC_AURORA_SDK_MAP_AUTO_LOAD_POSE_MODE_NONE&#160;</td><td class="fielddoc"><p>No pose is set: the session initializes and relocalizes as usual </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggadf7004584cdecc11ca7d15635b67224aa5b147ce69949357030c85ab69f765a5c"></a>SLAMTEC_AURORA_SDK_MAP_AUTO_LOAD_POSE_MODE_POI&#160;</td><td class="fielddoc"><p>Look up poi_name in the freshly loaded map and force the pose to that POI </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggadf7004584cdecc11ca7d15635b67224aa221cf493ec64e5af21579638a1a7f994"></a>SLAMTEC_AURORA_SDK_MAP_AUTO_LOAD_POSE_MODE_POSE&#160;</td><td class="fielddoc"><p>Force the pose to the literal pose carried in the options </p>
 </td></tr>
 </table>
 
@@ -1823,11 +2554,43 @@ Enumerations</h2></td></tr>
 <tr><td class="fieldname"><a id="ggaa7e147f0e0a8a79a4277351e3f6e5323a62a3f8a6f934d1be6aedf615f9f0bbc8"></a>SLAMTEC_AURORA_SDK_MAPPING_FLAG_GBA_RUNNING&#160;</td><td class="fielddoc"><p>The GBA running mapping flag. </p>
 <p>This flag tells the SDK that the global bundle adjustment is running. </p>
 </td></tr>
+<tr><td class="fieldname"><a id="ggaa7e147f0e0a8a79a4277351e3f6e5323a8bd2f0c0a0c9d3ddb1b99f0b29beeab0"></a>SLAMTEC_AURORA_SDK_MAPPING_FLAG_LOCALIZATION_FROZEN&#160;</td><td class="fielddoc"><p>The localization frozen mapping flag. </p>
+<p>This flag tells the SDK that localization/mapping is in the frozen state. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa7e147f0e0a8a79a4277351e3f6e5323af4a003124b69db9cda537c736ad94bc9"></a>SLAMTEC_AURORA_SDK_MAPPING_FLAG_LOCALIZATION_RESUMING&#160;</td><td class="fielddoc"><p>The localization resuming mapping flag. </p>
+<p>This flag tells the SDK that localization is in resume flow. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa7e147f0e0a8a79a4277351e3f6e5323ad310cc618e942f6d235d0ee99f5d120a"></a>SLAMTEC_AURORA_SDK_MAPPING_FLAG_LOCALIZATION_FREEZING&#160;</td><td class="fielddoc"><p>The localization freezing mapping flag. </p>
+<p>This flag tells the SDK that localization is entering the frozen state. </p>
+</td></tr>
 <tr><td class="fieldname"><a id="ggaa7e147f0e0a8a79a4277351e3f6e5323aae0b8a8a4d24fe3a06c12868901947b1"></a>SLAMTEC_AURORA_SDK_MAPPING_FLAG_LOSTED&#160;</td><td class="fielddoc"><p>The lost mapping flag. </p>
 <p>This flag tells the SDK that the tracking is lost. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ggaa7e147f0e0a8a79a4277351e3f6e5323a210c4c52a12dbc9ecb98f24d75614da9"></a>SLAMTEC_AURORA_SDK_MAPPING_FLAG_STORAGE_IN_PROGRESS&#160;</td><td class="fielddoc"><p>The storage in progress mapping flag. </p>
 <p>This flag tells the SDK that the mapping is in storage in progress. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga4af74f004931cddb87270ef869b76a73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4af74f004931cddb87270ef869b76a73">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_mapstorage_session_option_flags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#ga4af74f004931cddb87270ef869b76a73">slamtec_aurora_sdk_mapstorage_session_option_flags</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Option flags for a map storage session. </p>
+<p>Only meaningful for UPLOAD (device map load) sessions; ignored otherwise. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga4af74f004931cddb87270ef869b76a73ab41355b276c7fae07dd7e48c7a258565"></a>SLAMTEC_AURORA_SDK_MAPSTORAGE_SESSION_OPTION_PAUSE_DURING_LOADING&#160;</td><td class="fielddoc"><p>Freeze localization during the load; tracking auto-resumes when the session ends. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga4af74f004931cddb87270ef869b76a73a8300cfb035b0f1a4ff4763b5c1766a17"></a>SLAMTEC_AURORA_SDK_MAPSTORAGE_SESSION_OPTION_HAS_RESUME_POSE&#160;</td><td class="fielddoc"><p>resume_pose_twb is valid: recover tracking at that pose after a successful load </p>
 </td></tr>
 </table>
 
@@ -1898,6 +2661,121 @@ Enumerations</h2></td></tr>
 
 </div>
 </div>
+<a id="gae31aa069e33f70a6dabc21a399faf2d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae31aa069e33f70a6dabc21a399faf2d0">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_field_types</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#gae31aa069e33f70a6dabc21a399faf2d0">slamtec_aurora_sdk_poi_field_types</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI field types used to select which fields of a POI to update. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae31aa069e33f70a6dabc21a399faf2d0a6a4edcbd4ab18f9f0580a960ff13193a"></a>SLAMTEC_AURORA_SDK_POI_FIELD_NAME&#160;</td><td class="fielddoc"><p>Update the name of the POI. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae31aa069e33f70a6dabc21a399faf2d0a744db25beabc60ac029c8eec6ec7d13b"></a>SLAMTEC_AURORA_SDK_POI_FIELD_POSE&#160;</td><td class="fielddoc"><p>Update the pose of the POI, the POI will be re-anchored to the nearest keyframe. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae31aa069e33f70a6dabc21a399faf2d0aa2d3735a0cd2797c9dcdfcfd27e4b033"></a>SLAMTEC_AURORA_SDK_POI_FIELD_PROPERTY&#160;</td><td class="fielddoc"><p>Update the user defined property of the POI. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga00b0ec311b93b5925e41c7aeaf18521a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga00b0ec311b93b5925e41c7aeaf18521a">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_flag_types</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#ga00b0ec311b93b5925e41c7aeaf18521a">slamtec_aurora_sdk_poi_flag_types</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI status flag types. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga00b0ec311b93b5925e41c7aeaf18521aa0e29547e23833a6c908d3c9c82907c80"></a>SLAMTEC_AURORA_SDK_POI_FLAG_NONE&#160;</td><td class="fielddoc"><p>No flag is set. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga00b0ec311b93b5925e41c7aeaf18521aa52fe8428e7d561ddc5c63b40122b5ef5"></a>SLAMTEC_AURORA_SDK_POI_FLAG_POSE_STALE&#160;</td><td class="fielddoc"><p>The pose of the POI may be outdated. </p>
+<p>The keyframe the POI is anchored to is currently unavailable, so the device could not recompute the POI pose. The reported pose is the last known one. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga6109e7f7a4bf969eb10861d7ca44180e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6109e7f7a4bf969eb10861d7ca44180e">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_monitor_event_types</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#ga6109e7f7a4bf969eb10861d7ca44180e">slamtec_aurora_sdk_poi_monitor_event_types</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI update monitor event types. </p>
+<p>What a POI update monitor reports about one POI, refer to slamtec_aurora_sdk_poi_register_update_monitor. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga6109e7f7a4bf969eb10861d7ca44180ea5f4d38cfd10abf2fda5bf9625e637c80"></a>SLAMTEC_AURORA_SDK_POI_MONITOR_EVENT_UPDATED&#160;</td><td class="fielddoc"><p>The reported record is the POI's current state. </p>
+<p>The POI appeared, moved or changed. Treat it as an upsert: the same POI is reported again whenever the SDK learns a newer state of it, including pose changes produced by map optimization. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga6109e7f7a4bf969eb10861d7ca44180ea4060ceef0bb1d8da2f86af0785c48c3b"></a>SLAMTEC_AURORA_SDK_POI_MONITOR_EVENT_REMOVED&#160;</td><td class="fielddoc"><p>The POI is gone from the device. </p>
+<p>The reported record carries the last known state of the removed POI. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gac2cdf7a0a402c4e3ae718b8ab30142a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac2cdf7a0a402c4e3ae718b8ab30142a6">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_poi_status_types</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#gac2cdf7a0a402c4e3ae718b8ab30142a6">slamtec_aurora_sdk_poi_status_types</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The POI operation status types. </p>
+<p>Why a POI operation ended the way it did. The generic error code returned by the POI functions maps several of these onto the same value, so this is what to look at when the exact reason matters. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6a5f4dc03d8daba4782740245d4bbb3fb4"></a>SLAMTEC_AURORA_SDK_POI_STATUS_NOT_FOUND&#160;</td><td class="fielddoc"><p>No POI carries the requested id or name </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6a5c2f8bf1d8b3dbd930798e47b6cf7a31"></a>SLAMTEC_AURORA_SDK_POI_STATUS_NAME_ALREADY_EXISTS&#160;</td><td class="fielddoc"><p>Another POI already carries the requested name </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6a1c31735fac6eb655ada599cba1071e62"></a>SLAMTEC_AURORA_SDK_POI_STATUS_NO_ANCHOR_KEYFRAME&#160;</td><td class="fielddoc"><p>The map has no keyframe to anchor the POI to yet </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6ab6ad7c70e2d17857726f1c79c08d21bd"></a>SLAMTEC_AURORA_SDK_POI_STATUS_MAP_SAVING&#160;</td><td class="fielddoc"><p>A map save is streaming the POI set, so it cannot be modified right now </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6a4a5f5af62c75ed65eade5e80c2be8d9a"></a>SLAMTEC_AURORA_SDK_POI_STATUS_INVALID_REQUEST&#160;</td><td class="fielddoc"><p>The request, or one of its items, is not usable </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6ad653d86fec6de255e95725262cf82ecf"></a>SLAMTEC_AURORA_SDK_POI_STATUS_NOT_READY&#160;</td><td class="fielddoc"><p>The device has no active map, or is shutting down </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6a186b0758023c93719755debf5028288b"></a>SLAMTEC_AURORA_SDK_POI_STATUS_INTERNAL_ERROR&#160;</td><td class="fielddoc"><p>The device failed for a reason it could not classify </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6a61db3a0627a6e0753790ebbb6b29730c"></a>SLAMTEC_AURORA_SDK_POI_STATUS_POSE_UNAVAILABLE&#160;</td><td class="fielddoc"><p>The POI exists, but its anchor keyframe is gone: the pose is the last known one </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6af90f2f099a1d716fa29112d64335b3c9"></a>SLAMTEC_AURORA_SDK_POI_STATUS_TIMEOUT&#160;</td><td class="fielddoc"><p>The answer did not arrive in time; the device may still apply the operation </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6aa5a74388e4d4c3a3001da3d7bdb604b0"></a>SLAMTEC_AURORA_SDK_POI_STATUS_NOT_CONNECTED&#160;</td><td class="fielddoc"><p>The session is not connected to a device </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6a8a64a1a7ab6364c508af175b88e128a5"></a>SLAMTEC_AURORA_SDK_POI_STATUS_NOT_SUPPORTED&#160;</td><td class="fielddoc"><p>The device firmware does not support POIs </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggac2cdf7a0a402c4e3ae718b8ab30142a6aa10569f39ee59791ed258f79234f2d65"></a>SLAMTEC_AURORA_SDK_POI_STATUS_FAILED&#160;</td><td class="fielddoc"><p>Anything else, including an unusable answer </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="gabcd6caa2b17581749f0e307ff7824258"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gabcd6caa2b17581749f0e307ff7824258">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_pose_augmentation_mode</h2>
 
@@ -1953,6 +2831,46 @@ Enumerations</h2></td></tr>
 
 </div>
 </div>
+<a id="gaeb4d4c21bb1cb6524e7073ca98f7aab7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeb4d4c21bb1cb6524e7073ca98f7aab7">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_pose_recovery_status_types</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#gaeb4d4c21bb1cb6524e7073ca98f7aab7">slamtec_aurora_sdk_pose_recovery_status_types</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The pose recovery (force pose) status types. </p>
+<p>Progress of the last pose recovery (force pose) request. </p>
+
+</div>
+</div>
+<a id="ga1d79c0195bf412f7fe201c243f1e0341"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1d79c0195bf412f7fe201c243f1e0341">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_pose_update_policy_types</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#ga1d79c0195bf412f7fe201c243f1e0341">slamtec_aurora_sdk_pose_update_policy_types</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pose update policy types. </p>
+<p>Controls when pose data is updated in the SDK. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1d79c0195bf412f7fe201c243f1e0341afeaa2a601a18e5767814cd3dade12b67"></a>SLAMTEC_AURORA_SDK_POSE_UPDATE_POLICY_ALWAYS&#160;</td><td class="fielddoc"><p>Always update pose (legacy mode, default) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1d79c0195bf412f7fe201c243f1e0341a95b3b9213233f751e521338d362811cf"></a>SLAMTEC_AURORA_SDK_POSE_UPDATE_POLICY_ON_TRACK_ONLY&#160;</td><td class="fielddoc"><p>Only update pose when in on-track state (skip recovery poses in localization mode) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="ga92bf200c619cdfebf929827ecad86c5a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga92bf200c619cdfebf929827ecad86c5a">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_power_operation</h2>
 
@@ -1975,6 +2893,55 @@ Enumerations</h2></td></tr>
 
 </div>
 </div>
+<a id="gaa3dcaa50c8095f459bfc97c4eae03d0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa3dcaa50c8095f459bfc97c4eae03d0c">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_resume_option_flags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#gaa3dcaa50c8095f459bfc97c4eae03d0c">slamtec_aurora_sdk_resume_option_flags</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional fields carried by a localization resume request. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaa3dcaa50c8095f459bfc97c4eae03d0ca0fc7815b4e5971682e3c0ae01947fa44"></a>SLAMTEC_AURORA_SDK_RESUME_OPTION_NONE&#160;</td><td class="fielddoc"><p>No optional field is present. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaa3dcaa50c8095f459bfc97c4eae03d0cacc0d14a6a350c3985841a8c6925d1367"></a>SLAMTEC_AURORA_SDK_RESUME_OPTION_HAS_POSE&#160;</td><td class="fielddoc"><p>pose is valid </p>
+<p>Required by SLAMTEC_AURORA_SDK_RESUME_RECOVERY_FORCE_POSE, which asserts it. Optional for ..._RELOCALIZE, where it only centres the first search stage. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gab4ffdfeedf9dc0e733a835cc473f465a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab4ffdfeedf9dc0e733a835cc473f465a">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_session_creation_flags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#gab4ffdfeedf9dc0e733a835cc473f465a">slamtec_aurora_sdk_session_creation_flags</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The session creation flags. </p>
+<p>The session creation flags are used to configure the session behavior. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggab4ffdfeedf9dc0e733a835cc473f465aa2e972462c314afc8e3dff3428b9fcecd"></a>SLAMTEC_AURORA_SDK_SESSION_FLAG_DEFAULT&#160;</td><td class="fielddoc"><p>The default session creation flag. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggab4ffdfeedf9dc0e733a835cc473f465aa8856eb8c941a0342b8689608fd60c311"></a>SLAMTEC_AURORA_SDK_SESSION_FLAG_NO_PREVIEW_IMAGE_SUBSCRIPTION&#160;</td><td class="fielddoc"><p>Disable preview image subscription. </p>
+<p>When this flag is set, the SDK will not subscribe to preview images from the device.</p>
+<p>This can reduce bandwidth and CPU usage when preview images are not needed.</p>
+<p>The flag only drops the dedicated preview stream: preview images stay available whenever another camera stream can supply them. In particular, enabling the raw image subscription via <a class="el" href="group__Controller__Operations.html#ga1b16545b03d20a8b08804f4bd7950364" title="Set the raw data subscription.">slamtec_aurora_sdk_controller_set_raw_data_subscription()</a> keeps <a class="el" href="group__DataProvider__Operations.html#gaa63eac86ea4c1fce3dff293ae96c6732" title="Peek the camera preview image.">slamtec_aurora_sdk_dataprovider_peek_camera_preview_image()</a> and the rectified depth texture working, as the device encodes the preview stream from the very same camera frames. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="gaae5e700d46d37b869e6f7c03b034cf60"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaae5e700d46d37b869e6f7c03b034cf60">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_tracking_status_t</h2>
 
@@ -1989,6 +2956,33 @@ Enumerations</h2></td></tr>
 
 <p>The tracking status types. </p>
 <p>The tracking status types are the status types of the tracking. </p>
+
+</div>
+</div>
+<a id="ga9946e695bffd6edb7d2f0c16d6b89058"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9946e695bffd6edb7d2f0c16d6b89058">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_working_state_types</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__SDK__Basic__Data__Types.html#ga9946e695bffd6edb7d2f0c16d6b89058">slamtec_aurora_sdk_working_state_types</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Working state types. </p>
+<p>Indicates the current tracking working state. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga9946e695bffd6edb7d2f0c16d6b89058a76ef20eab8bee2a508ca1dd95fa43e53"></a>SLAMTEC_AURORA_SDK_WORKING_STATE_TRACKING_LOST&#160;</td><td class="fielddoc"><p>Tracking is lost. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9946e695bffd6edb7d2f0c16d6b89058a1ae011ad0b7ef055fe09286217f119b6"></a>SLAMTEC_AURORA_SDK_WORKING_STATE_ON_TRACK&#160;</td><td class="fielddoc"><p>Tracking normally on a known map. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9946e695bffd6edb7d2f0c16d6b89058a848cf42fb0cb9fa5a29e902dd441e1ec"></a>SLAMTEC_AURORA_SDK_WORKING_STATE_RECOVERING&#160;</td><td class="fielddoc"><p>Tracking on a new/unmerged map during recovery. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9946e695bffd6edb7d2f0c16d6b89058a7f563a79bd17946ab393ea00553abcdf"></a>SLAMTEC_AURORA_SDK_WORKING_STATE_TRACKING_PAUSED&#160;</td><td class="fielddoc"><p>Tracking paused: localization frozen or a map load holds sensor ingress. </p>
+</td></tr>
+</table>
 
 </div>
 </div>

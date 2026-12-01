@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -99,6 +99,9 @@ $(document).ready(function(){initNavTree('functions_c.html',''); initResizable()
 <li>calcDepthCameraAlignedSegmentationMap()
 : <a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a8c3423ed3496bc837e61b41b58469c51">rp::standalone::aurora::EnhancedImaging</a>
 </li>
+<li>Callback
+: <a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemotePOIMonitor.html#ab2ab07741d055de260f9ed003fce8057">rp::standalone::aurora::RemotePOIMonitor</a>
+</li>
 <li>cancelRelocalization()
 : <a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#a4387c0e670020404df238f7953630ad8">rp::standalone::aurora::RemoteController</a>
 </li>
@@ -112,7 +115,8 @@ $(document).ready(function(){initNavTree('functions_c.html',''); initResizable()
 : <a class="el" href="struct__slamtec__aurora__sdk__2d__gridmap__fetch__info__t.html#a7973887011101f4fc0e0c3c66cd9ecdc">_slamtec_aurora_sdk_2d_gridmap_fetch_info_t</a>
 </li>
 <li>clear()
-: <a class="el" href="classrp_1_1standalone_1_1aurora_1_1SDKServerConnectionDesc.html#a28896ddc03a5508b6a79cdb86dd860c2">rp::standalone::aurora::SDKServerConnectionDesc</a>
+: <a class="el" href="classrp_1_1standalone_1_1aurora_1_1POIManager.html#a46d24fdf0ed5f8b0d13f59c81af7013a">rp::standalone::aurora::POIManager</a>
+, <a class="el" href="classrp_1_1standalone_1_1aurora_1_1SDKServerConnectionDesc.html#a28896ddc03a5508b6a79cdb86dd860c2">rp::standalone::aurora::SDKServerConnectionDesc</a>
 </li>
 <li>clearHeightRange()
 : <a class="el" href="classrp_1_1standalone_1_1aurora_1_1LIDAR2DGridMapGenerationOptions.html#a3698da44f468d3f1d160b50d157bfe2c">rp::standalone::aurora::LIDAR2DGridMapGenerationOptions</a>
@@ -123,13 +127,16 @@ $(document).ready(function(){initNavTree('functions_c.html',''); initResizable()
 <li>confidence
 : <a class="el" href="struct__slamtec__aurora__sdk__floor__detection__desc__t.html#a2f961e71ffe5e02681ebcb7fc93fd8b5">_slamtec_aurora_sdk_floor_detection_desc_t</a>
 </li>
+<li>confidence_threshold
+: <a class="el" href="struct__slamtec__aurora__sdk__depthcam__config__info.html#a633990415a116b2fba8e197094a4b0de">_slamtec_aurora_sdk_depthcam_config_info</a>
+</li>
 <li>ConfigData()
 : <a class="el" href="classrp_1_1standalone_1_1aurora_1_1ConfigData.html#aea0b70f78727d23c3767c6d128acdcce">rp::standalone::aurora::ConfigData</a>
 </li>
 <li>connect()
-: <a class="el" href="classRemoteTimeSyncClient.html#a07c6f8e4f94deb3d968bcf06091a90b8">RemoteTimeSyncClient</a>
-, <a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#aa3edab7c8d8c1b449b8e2e7c2a587a01">rp::standalone::aurora::RemoteController</a>
+: <a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#aa3edab7c8d8c1b449b8e2e7c2a587a01">rp::standalone::aurora::RemoteController</a>
 , <a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#acb097eee14de72396965fb0cf59fa0da">rp::standalone::aurora::RemoteSDK</a>
+, <a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteTimeSyncClient.html#a80cf383cc310885c23f54edbf2c5ba8d">rp::standalone::aurora::RemoteTimeSyncClient</a>
 </li>
 <li>connected_frame_count
 : <a class="el" href="struct__slamtec__aurora__sdk__keyframe__desc__t.html#a4d758ecdbdb64fee69542e4c6dbf5091">_slamtec_aurora_sdk_keyframe_desc_t</a>
@@ -163,6 +170,13 @@ $(document).ready(function(){initNavTree('functions_c.html',''); initResizable()
 </li>
 <li>createTransformManager()
 : <a class="el" href="group__Cxx__TransformManager__Operations.html#gaaa118cd4f7b6b2cbfcf8e9e51a812ba8">rp::standalone::aurora::RemoteSDK</a>
+</li>
+<li>creation_flags
+: <a class="el" href="struct__slamtec__aurora__sdk__session__config__t.html#a0c157d0a8cd482a417627e4d015af099">_slamtec_aurora_sdk_session_config_t</a>
+</li>
+<li>current_map_id
+: <a class="el" href="struct__slamtec__aurora__sdk__tracking__info.html#a2e3139cf0a9ecf2b42d1ada3e5c489aa">_slamtec_aurora_sdk_tracking_info</a>
+, <a class="el" href="struct__slamtec__aurora__sdk__tracking__status__desc.html#a8e27fcd08dcafa3c4db9eb3e63ecf3b3">_slamtec_aurora_sdk_tracking_status_desc</a>
 </li>
 <li>current_size_bytes
 : <a class="el" href="struct__slamtec__aurora__sdk__dashcam__status__t.html#a0c1e0f9e40cc78ceecf5bfcd0fdb7e44">_slamtec_aurora_sdk_dashcam_status_t</a>

@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -129,6 +129,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4f84bdf419b2b54c05485e966098fbd4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteMapManager.html#a4f84bdf419b2b54c05485e966098fbd4">startSession</a> (const char *mapfilePath, <a class="el" href="group__SDK__Basic__Data__Types.html#ga9dc806524f0dd3405c9c12608c72c2b5">slamtec_aurora_sdk_mapstorage_session_type_t</a> sessionType, <a class="el" href="group__SDK__Callback__Types.html#gaea6872aea877aacdcb9186baf07ca8bc">slamtec_aurora_sdk_mapstorage_session_result_callback_t</a> resultCallBack=nullptr, void *userData=nullptr, <a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *errCode=nullptr)</td></tr>
 <tr class="memdesc:a4f84bdf419b2b54c05485e966098fbd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a map streaming session.  <a href="classrp_1_1standalone_1_1aurora_1_1RemoteMapManager.html#a4f84bdf419b2b54c05485e966098fbd4">More...</a><br /></td></tr>
 <tr class="separator:a4f84bdf419b2b54c05485e966098fbd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaef949cc583fbf657a46cbe6755fbaa8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteMapManager.html#aaef949cc583fbf657a46cbe6755fbaa8">startSession</a> (const char *mapfilePath, <a class="el" href="group__SDK__Basic__Data__Types.html#ga9dc806524f0dd3405c9c12608c72c2b5">slamtec_aurora_sdk_mapstorage_session_type_t</a> sessionType, const <a class="el" href="group__SDK__Basic__Data__Types.html#gade66b37e317e2b1da6ebca119c530869">slamtec_aurora_sdk_mapstorage_session_options_t</a> &amp;options, <a class="el" href="group__SDK__Callback__Types.html#gaea6872aea877aacdcb9186baf07ca8bc">slamtec_aurora_sdk_mapstorage_session_result_callback_t</a> resultCallBack=nullptr, void *userData=nullptr, <a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *errCode=nullptr)</td></tr>
+<tr class="memdesc:aaef949cc583fbf657a46cbe6755fbaa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a map streaming session with per-session options.  <a href="classrp_1_1standalone_1_1aurora_1_1RemoteMapManager.html#aaef949cc583fbf657a46cbe6755fbaa8">More...</a><br /></td></tr>
+<tr class="separator:aaef949cc583fbf657a46cbe6755fbaa8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7261d1a7d7115e67881e00525053df7d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteMapManager.html#a7261d1a7d7115e67881e00525053df7d">isSessionActive</a> ()</td></tr>
 <tr class="memdesc:a7261d1a7d7115e67881e00525053df7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the map streaming session is active.  <a href="classrp_1_1standalone_1_1aurora_1_1RemoteMapManager.html#a7261d1a7d7115e67881e00525053df7d">More...</a><br /></td></tr>
 <tr class="separator:a7261d1a7d7115e67881e00525053df7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -338,8 +341,82 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>RemoteSDK</b></td></
 
 </div>
 </div>
+<a id="aaef949cc583fbf657a46cbe6755fbaa8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaef949cc583fbf657a46cbe6755fbaa8">&#9670;&nbsp;</a></span>startSession() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rp::standalone::aurora::RemoteMapManager::startSession </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>mapfilePath</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga9dc806524f0dd3405c9c12608c72c2b5">slamtec_aurora_sdk_mapstorage_session_type_t</a>&#160;</td>
+          <td class="paramname"><em>sessionType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group__SDK__Basic__Data__Types.html#gade66b37e317e2b1da6ebca119c530869">slamtec_aurora_sdk_mapstorage_session_options_t</a> &amp;&#160;</td>
+          <td class="paramname"><em>options</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__SDK__Callback__Types.html#gaea6872aea877aacdcb9186baf07ca8bc">slamtec_aurora_sdk_mapstorage_session_result_callback_t</a>&#160;</td>
+          <td class="paramname"><em>resultCallBack</em> = <code>nullptr</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>userData</em> = <code>nullptr</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *&#160;</td>
+          <td class="paramname"><em>errCode</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Start a map streaming session with per-session options. </p>
+<p>Options apply to UPLOAD (device map load) sessions: freeze localization during the load and/or a recovery pose applied after a successful load. Firmware without the map_load_session_options feature ignores them. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mapfilePath</td><td>The path to the map file to stream </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sessionType</td><td>The type of the session to start </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>The session options (see slamtec_aurora_sdk_mapstorage_session_options_t) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">resultCallBack</td><td>The callback function to receive the session result, set to nullptr if not interested </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">userData</td><td>The user data to pass to the callback function, set to nullptr if not interested </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">errCode</td><td>The error code, set to nullptr if not interested </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the map streaming session is started successfully, false otherwise </dd></dl>
+
+</div>
+</div>
 <a id="a4f84bdf419b2b54c05485e966098fbd4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4f84bdf419b2b54c05485e966098fbd4">&#9670;&nbsp;</a></span>startSession()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f84bdf419b2b54c05485e966098fbd4">&#9670;&nbsp;</a></span>startSession() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">

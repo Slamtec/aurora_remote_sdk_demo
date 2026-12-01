@@ -321,7 +321,7 @@ if (abs(aurora_local_time - lidar_timestamp) < 50000000) {  // Within 50ms
 ## API Reference
 
 For detailed API documentation, refer to:
-- [Time Sync Tutorial](../../doc/TimeSync_Tutorial_EN.md)
+- [Time Sync Tutorial](../../tutorials/TimeSync_Tutorial_EN.md)
 - [API Reference](../../doc/html/index.html)
 
 ## Related Demos

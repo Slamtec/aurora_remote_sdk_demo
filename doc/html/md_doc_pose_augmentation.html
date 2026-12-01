@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -97,12 +97,12 @@ $(document).ready(function(){initNavTree('md_doc_pose_augmentation.html',''); in
 <div class="title">Pose Augmentation Tutorial </div>  </div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1><a class="anchor" id="autotoc_md19"></a>
+<div class="textblock"><h1><a class="anchor" id="autotoc_md116"></a>
 Overview</h1>
 <p>The Aurora Remote SDK provides a <b>Pose Augmentation</b> feature that delivers high-frequency pose output by integrating IMU (Inertial Measurement Unit) measurements between visual tracking updates. This feature enables applications to obtain pose estimates at frequencies up to 200Hz, significantly higher than the typical visual tracking rate of 10-20Hz.</p>
-<h1><a class="anchor" id="autotoc_md20"></a>
+<h1><a class="anchor" id="autotoc_md117"></a>
 How It Works</h1>
-<h2><a class="anchor" id="autotoc_md21"></a>
+<h2><a class="anchor" id="autotoc_md118"></a>
 Basic Principle</h2>
 <p>Visual-Inertial SLAM systems like Aurora typically track camera poses at the camera frame rate (10-20Hz). Between these visual tracking updates, the Pose Augmentation module uses <b>IMU pre-integration</b> to predict intermediate poses:</p>
 <ol type="1">
@@ -111,28 +111,28 @@ Basic Principle</h2>
 <li><b>High-Frequency Output</b>: Augmented poses are published at high frequency (50Hz, 100Hz, or 200Hz) combining visual accuracy with IMU responsiveness.</li>
 <li><b>Optional Smoothing</b>: An exponential moving average filter can be applied to reduce high-frequency noise while maintaining responsiveness.</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md22"></a>
+<h2><a class="anchor" id="autotoc_md119"></a>
 Operation Modes</h2>
 <p>The Pose Augmentation feature supports two modes:</p>
 <ul>
 <li><b>VISUAL_ONLY</b>: Only outputs visual tracking poses (10-20Hz). No IMU augmentation is performed.</li>
 <li><b>IMU_VISION_MIXED</b>: Outputs IMU-augmented poses at high frequency (50-200Hz). This is the recommended mode for most applications.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md23"></a>
+<h1><a class="anchor" id="autotoc_md120"></a>
 Benefits and Drawbacks</h1>
-<h2><a class="anchor" id="autotoc_md24"></a>
+<h2><a class="anchor" id="autotoc_md121"></a>
 Benefits</h2>
 <p>✅ <b>High Frequency Output</b>: Get pose updates at 50Hz, 100Hz, or 200Hz instead of 10-20Hz</p>
 <p>✅ <b>Low Latency</b>: IMU measurements are processed immediately, providing minimal delay</p>
 <p>✅ <b>Smooth Motion Tracking</b>: Ideal for real-time applications like robotics control, AR/VR, or smooth visualization</p>
 <p>✅ <b>Continuous Output</b>: Maintains pose output even during brief visual tracking interruptions</p>
-<h2><a class="anchor" id="autotoc_md25"></a>
+<h2><a class="anchor" id="autotoc_md122"></a>
 Drawbacks</h2>
 <p>⚠️ <b>IMU Drift</b>: IMU-based predictions accumulate errors over time. The system is corrected by visual updates, but between updates, drift can occur.</p>
 <p>⚠️ <b>Noise</b>: Raw IMU data can be noisy, leading to jitter in the augmented pose. Use the smoothing feature to mitigate this.</p>
 <p>⚠️ <b>Computational Cost</b>: IMU integration runs in a background thread and consumes additional CPU resources.</p>
 <p>⚠️ <b>Requires IMU</b>: This feature only works on devices equipped with an IMU sensor.</p>
-<h2><a class="anchor" id="autotoc_md26"></a>
+<h2><a class="anchor" id="autotoc_md123"></a>
 When to Use Pose Augmentation</h2>
 <p><b>Use Pose Augmentation when:</b></p><ul>
 <li>You need high-frequency pose updates (&gt;30Hz)</li>
@@ -146,16 +146,16 @@ When to Use Pose Augmentation</h2>
 <li>You prioritize absolute accuracy over responsiveness</li>
 <li>Your device doesn't have an IMU sensor</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md27"></a>
+<h1><a class="anchor" id="autotoc_md124"></a>
 Quick Start Guide</h1>
-<h2><a class="anchor" id="autotoc_md28"></a>
+<h2><a class="anchor" id="autotoc_md125"></a>
 Step 1: Include the Header</h2>
 <p>For C++ applications: </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;aurora_pubsdk_inc.h&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span>rp::standalone::aurora;</div>
 </div><!-- fragment --><p>For C applications: </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;aurora_pubsdk_inc.h&quot;</span></div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md29"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md126"></a>
 Step 2: Create Session and Connect</h2>
-<h3><a class="anchor" id="autotoc_md30"></a>
+<h3><a class="anchor" id="autotoc_md127"></a>
 C++ API (Recommended)</h3>
 <div class="fragment"><div class="line"><span class="comment">// Create a listener to receive pose augmentation callbacks</span></div>
 <div class="line"><span class="keyword">class </span>MyListener : <span class="keyword">public</span> RemoteSDKListener {</div>
@@ -185,8 +185,8 @@ C++ API (Recommended)</h3>
 <div class="line">info.connection_info[0].port = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_PORT;</div>
 <div class="line">info.connection_count = 1;</div>
 <div class="line"> </div>
-<div class="line">sdk-&gt;controller.connect(info);</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md31"></a>
+<div class="line">sdk-&gt;<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a24d22d4958d4a4d45d3190dfff0c4e7b">controller</a>.<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#aa3edab7c8d8c1b449b8e2e7c2a587a01">connect</a>(info);</div>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md128"></a>
 C API</h3>
 <div class="fragment"><div class="line"><span class="comment">// Callback function for pose augmentation results</span></div>
 <div class="line"><span class="keywordtype">void</span> on_pose_result(<span class="keywordtype">void</span>* user_data, uint64_t timestamp_ns,</div>
@@ -208,9 +208,9 @@ C API</h3>
 <div class="line"><a class="code" href="struct__slamtec__aurora__sdk__server__connection__info__t.html">slamtec_aurora_sdk_server_connection_info_t</a> info = {0};</div>
 <div class="line"><span class="comment">// ... (setup connection info same as C++)</span></div>
 <div class="line"><a class="code" href="group__Controller__Operations.html#gaeba582236a01f871e6eb821b51a0182c">slamtec_aurora_sdk_controller_connect</a>(session, &amp;info);</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md32"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md129"></a>
 Step 3: Configure and Start Pose Augmentation</h2>
-<h3><a class="anchor" id="autotoc_md33"></a>
+<h3><a class="anchor" id="autotoc_md130"></a>
 C++ API</h3>
 <div class="fragment"><div class="line"><span class="comment">// Configure pose augmentation</span></div>
 <div class="line"><a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html">slamtec_aurora_sdk_pose_augmentation_config_t</a> config{};</div>
@@ -219,12 +219,12 @@ C++ API</h3>
 <div class="line">config.smoothing_factor = 0.3f;  <span class="comment">// Only used if smoothing enabled</span></div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Start pose augmentation</span></div>
-<div class="line"><span class="keywordflow">if</span> (!sdk-&gt;dataProvider.startPoseAugmentation(</div>
+<div class="line"><span class="keywordflow">if</span> (!sdk-&gt;<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a3e8f1471eefd0414c84ced62b4fe8897">dataProvider</a>.<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a73872c957f5a7ad538a5e99c373fc5c7">startPoseAugmentation</a>(</div>
 <div class="line">        <a class="code" href="group__SDK__Basic__Data__Types.html#ggabcd6caa2b17581749f0e307ff7824258ad0a8c9035734d9aa44446556644f388c">SLAMTEC_AURORA_SDK_POSE_AUGMENTATION_MODE_IMU_VISION_MIXED</a>,</div>
 <div class="line">        config)) {</div>
 <div class="line">    std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to start pose augmentation!&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md34"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md131"></a>
 C API</h3>
 <div class="fragment"><div class="line"><a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html">slamtec_aurora_sdk_pose_augmentation_config_t</a> config;</div>
 <div class="line">config.<a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a2a55a895a0656424b608dbc1520e594a">output_frequency</a> = <a class="code" href="group__SDK__Basic__Data__Types.html#gga2de58ac0738ba200a676ea7ea81e8382a9acf81bab9232e15210f77c086e678e5">SLAMTEC_AURORA_SDK_POSE_OUTPUT_FREQ_200HZ</a>;</div>
@@ -240,21 +240,21 @@ C API</h3>
 <div class="line"><span class="keywordflow">if</span> (result != SLAMTEC_AURORA_SDK_ERRORCODE_OK) {</div>
 <div class="line">    printf(<span class="stringliteral">&quot;Failed to start pose augmentation: %d\n&quot;</span>, result);</div>
 <div class="line">}</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md35"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md132"></a>
 Step 4: Receive Pose Updates</h2>
 <p>Pose updates are delivered through the <code>onPoseAugmentationResult</code> callback you registered in Step 2. The callback is invoked from a background thread at the configured frequency (50Hz, 100Hz, or 200Hz).</p>
-<h2><a class="anchor" id="autotoc_md36"></a>
+<h2><a class="anchor" id="autotoc_md133"></a>
 Step 5: Stop Pose Augmentation</h2>
 <p>When you're done:</p>
-<h3><a class="anchor" id="autotoc_md37"></a>
+<h3><a class="anchor" id="autotoc_md134"></a>
 C++ API</h3>
-<div class="fragment"><div class="line">sdk-&gt;dataProvider.stopPoseAugmentation();</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md38"></a>
+<div class="fragment"><div class="line">sdk-&gt;<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a3e8f1471eefd0414c84ced62b4fe8897">dataProvider</a>.<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a506b99286325d0dd0416ef1a5109a0d4">stopPoseAugmentation</a>();</div>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md135"></a>
 C API</h3>
 <div class="fragment"><div class="line"><a class="code" href="group__DataProvider__Operations.html#ga75faf0f69a02fe4d311987196b27bab2">slamtec_aurora_sdk_dataprovider_stop_pose_augmentation</a>(session);</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md39"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md136"></a>
 Configuration Options</h1>
-<h2><a class="anchor" id="autotoc_md40"></a>
+<h2><a class="anchor" id="autotoc_md137"></a>
 Output Frequency</h2>
 <p>Choose the pose output frequency based on your application needs:</p>
 <table class="markdownTable">
@@ -269,7 +269,7 @@ Output Frequency</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>POSE_OUTPUT_FREQ_HIGHEST_POSSIBLE</code> </td><td class="markdownTableBodyNone">Maximum frequency (typically 200Hz+) </td><td class="markdownTableBodyNone">Highest  </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md41"></a>
+<h2><a class="anchor" id="autotoc_md138"></a>
 Pose Smoothing</h2>
 <p>Pose smoothing uses an exponential moving average (EMA) to reduce high-frequency noise in the IMU-augmented pose output.</p>
 <p><b>Enable smoothing when:</b></p><ul>
@@ -291,7 +291,7 @@ Pose Smoothing</h2>
 <p><b>Example with smoothing enabled:</b></p>
 <div class="fragment"><div class="line">config.<a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a7155733d61c4bf2e91674179e6d94257">enable_smoothing</a> = 1;  <span class="comment">// Enable smoothing</span></div>
 <div class="line">config.<a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#ac9e803c66569362b76685b7191471f80">smoothing_factor</a> = 0.5f;  <span class="comment">// Moderate smoothing</span></div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md42"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md139"></a>
 Complete Example</h1>
 <p>Here's a complete working example:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
@@ -338,7 +338,7 @@ Complete Example</h1>
 <div class="line">    info.<a class="code" href="struct__slamtec__aurora__sdk__server__connection__info__t.html#af3668609eadf8e9e38d38d9864650e74">connection_info</a>[0].<a class="code" href="struct__slamtec__aurora__sdk__connection__info__t.html#a129401172362ecec36d23ed451341b64">port</a> = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_PORT;</div>
 <div class="line">    info.<a class="code" href="struct__slamtec__aurora__sdk__server__connection__info__t.html#a1c82e3f0cc9f85cd78d900db06a91679">connection_count</a> = 1;</div>
 <div class="line"> </div>
-<div class="line">    <span class="keywordflow">if</span> (!sdk-&gt;controller.connect(info)) {</div>
+<div class="line">    <span class="keywordflow">if</span> (!sdk-&gt;<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a24d22d4958d4a4d45d3190dfff0c4e7b">controller</a>.<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#aa3edab7c8d8c1b449b8e2e7c2a587a01">connect</a>(info)) {</div>
 <div class="line">        std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to connect!&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line">        <span class="keywordflow">return</span> -1;</div>
 <div class="line">    }</div>
@@ -351,7 +351,7 @@ Complete Example</h1>
 <div class="line">    config.<a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a7155733d61c4bf2e91674179e6d94257">enable_smoothing</a> = 1;  <span class="comment">// Enable smoothing</span></div>
 <div class="line">    config.<a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#ac9e803c66569362b76685b7191471f80">smoothing_factor</a> = 0.3f;  <span class="comment">// Light smoothing</span></div>
 <div class="line"> </div>
-<div class="line">    <span class="keywordflow">if</span> (!sdk-&gt;dataProvider.startPoseAugmentation(</div>
+<div class="line">    <span class="keywordflow">if</span> (!sdk-&gt;<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a3e8f1471eefd0414c84ced62b4fe8897">dataProvider</a>.<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a73872c957f5a7ad538a5e99c373fc5c7">startPoseAugmentation</a>(</div>
 <div class="line">            <a class="code" href="group__SDK__Basic__Data__Types.html#ggabcd6caa2b17581749f0e307ff7824258ad0a8c9035734d9aa44446556644f388c">SLAMTEC_AURORA_SDK_POSE_AUGMENTATION_MODE_IMU_VISION_MIXED</a>,</div>
 <div class="line">            config)) {</div>
 <div class="line">        std::cerr &lt;&lt; <span class="stringliteral">&quot;Failed to start pose augmentation!&quot;</span> &lt;&lt; std::endl;</div>
@@ -372,27 +372,27 @@ Complete Example</h1>
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// Stop and cleanup</span></div>
-<div class="line">    sdk-&gt;dataProvider.stopPoseAugmentation();</div>
+<div class="line">    sdk-&gt;<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a3e8f1471eefd0414c84ced62b4fe8897">dataProvider</a>.<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a506b99286325d0dd0416ef1a5109a0d4">stopPoseAugmentation</a>();</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;\nTotal poses received: &quot;</span> &lt;&lt; g_pose_count.load() &lt;&lt; std::endl;</div>
-<div class="line">    sdk-&gt;controller.disconnect();</div>
+<div class="line">    sdk-&gt;<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a24d22d4958d4a4d45d3190dfff0c4e7b">controller</a>.<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#a40e3d28e8ab9af5c81b413b10311d622">disconnect</a>();</div>
 <div class="line"> </div>
 <div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md43"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md140"></a>
 Polling vs Callback</h1>
 <p>In addition to receiving pose updates via callback, you can also poll for the latest augmented pose:</p>
 <div class="fragment"><div class="line"><span class="comment">// Poll for current augmented pose</span></div>
 <div class="line"><a class="code" href="struct__slamtec__aurora__sdk__pose__se3__t.html">slamtec_aurora_sdk_pose_se3_t</a> pose;</div>
 <div class="line">uint64_t timestamp;</div>
-<div class="line"><span class="keywordflow">if</span> (sdk-&gt;dataProvider.getAugmentedPose(pose, &amp;timestamp)) {</div>
+<div class="line"><span class="keywordflow">if</span> (sdk-&gt;<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a3e8f1471eefd0414c84ced62b4fe8897">dataProvider</a>.<a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#ad25f53a44bb8ededce3c8e42ce9880d4">getAugmentedPose</a>(pose, &amp;timestamp)) {</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;Current pose: (&quot;</span> &lt;&lt; pose.<a class="code" href="struct__slamtec__aurora__sdk__pose__se3__t.html#a38fca3c0d3b6e2e7e5957aa03f14f91d">translation</a>.<a class="code" href="struct__slamtec__aurora__sdk__position3d__t.html#af5cdbed2cc397d2419f3de2f0b77115d">x</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
 <div class="line">              &lt;&lt; pose.<a class="code" href="struct__slamtec__aurora__sdk__pose__se3__t.html#a38fca3c0d3b6e2e7e5957aa03f14f91d">translation</a>.<a class="code" href="struct__slamtec__aurora__sdk__position3d__t.html#a0d1122cf7866e5010ee5722efb7f572f">y</a> &lt;&lt; <span class="stringliteral">&quot;, &quot;</span> &lt;&lt; pose.<a class="code" href="struct__slamtec__aurora__sdk__pose__se3__t.html#a38fca3c0d3b6e2e7e5957aa03f14f91d">translation</a>.<a class="code" href="struct__slamtec__aurora__sdk__position3d__t.html#ad39c0e23f6622b4aad9164c4bbe98c62">z</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span></div>
 <div class="line">              &lt;&lt; std::endl;</div>
 <div class="line">}</div>
 </div><!-- fragment --><p><b>Note:</b> Polling returns the most recently computed pose. For continuous high-frequency updates, use the callback approach.</p>
-<h1><a class="anchor" id="autotoc_md44"></a>
+<h1><a class="anchor" id="autotoc_md141"></a>
 Troubleshooting</h1>
-<h2><a class="anchor" id="autotoc_md45"></a>
+<h2><a class="anchor" id="autotoc_md142"></a>
 No Pose Updates Received</h2>
 <p><b>Problem:</b> Callback is not being invoked</p>
 <p><b>Solutions:</b></p><ol type="1">
@@ -401,7 +401,7 @@ No Pose Updates Received</h2>
 <li>Check that visual tracking is working (device must be initialized)</li>
 <li>Ensure the callback is registered before starting pose augmentation</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md46"></a>
+<h2><a class="anchor" id="autotoc_md143"></a>
 Noisy or Jittery Poses</h2>
 <p><b>Problem:</b> Pose output has high-frequency jitter</p>
 <p><b>Solutions:</b></p><ol type="1">
@@ -410,7 +410,7 @@ Noisy or Jittery Poses</h2>
 <li>Reduce output frequency to 100Hz or 50Hz</li>
 <li>Check for vibrations affecting the IMU sensor</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md47"></a>
+<h2><a class="anchor" id="autotoc_md144"></a>
 High CPU Usage</h2>
 <p><b>Problem:</b> Pose augmentation uses too much CPU</p>
 <p><b>Solutions:</b></p><ol type="1">
@@ -418,7 +418,7 @@ High CPU Usage</h2>
 <li>Use <code>VISUAL_ONLY</code> mode if high frequency is not needed</li>
 <li>Disable smoothing to reduce computational overhead</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md48"></a>
+<h2><a class="anchor" id="autotoc_md145"></a>
 Pose Drift</h2>
 <p><b>Problem:</b> Augmented pose drifts away from actual position</p>
 <p><b>Solutions:</b></p><ol type="1">
@@ -427,16 +427,16 @@ Pose Drift</h2>
 <li>Verify device firmware is up to date</li>
 <li>This is expected behavior during brief visual tracking loss; drift is corrected when visual tracking resumes</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md49"></a>
+<h1><a class="anchor" id="autotoc_md146"></a>
 API Reference</h1>
-<h2><a class="anchor" id="autotoc_md50"></a>
+<h2><a class="anchor" id="autotoc_md147"></a>
 Configuration Structure</h2>
 <div class="fragment"><div class="line"><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html">_slamtec_aurora_sdk_pose_augmentation_config_t</a> {</div>
 <div class="line">    <a class="code" href="group__SDK__Basic__Data__Types.html#gaaedf854072f1ab3a5a25e8727b4354ab">slamtec_aurora_sdk_pose_output_frequency_t</a> <a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a2a55a895a0656424b608dbc1520e594a">output_frequency</a>;</div>
 <div class="line">    <span class="keywordtype">int</span> <a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a7155733d61c4bf2e91674179e6d94257">enable_smoothing</a>;      <span class="comment">// 0: disabled, non-zero: enabled</span></div>
 <div class="line">    <span class="keywordtype">float</span> <a class="code" href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#ac9e803c66569362b76685b7191471f80">smoothing_factor</a>;    <span class="comment">// 0.0 - 1.0 (default: 0.3)</span></div>
 <div class="line">} <a class="code" href="group__SDK__Basic__Data__Types.html#gae27d2715646304120bbf574e859982ef">slamtec_aurora_sdk_pose_augmentation_config_t</a>;</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md51"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md148"></a>
 Functions</h2>
 <p><b>Start Pose Augmentation:</b> </p><div class="fragment"><div class="line"><span class="comment">// C++ API</span></div>
 <div class="line"><span class="keywordtype">bool</span> startPoseAugmentation(</div>
@@ -465,7 +465,7 @@ Functions</h2>
 <div class="line">    <a class="code" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle,</div>
 <div class="line">    <a class="code" href="struct__slamtec__aurora__sdk__pose__se3__t.html">slamtec_aurora_sdk_pose_se3_t</a>* pose_out,</div>
 <div class="line">    uint64_t* timestamp_ns);</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md52"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md149"></a>
 Best Practices</h1>
 <ol type="1">
 <li><b>Start pose augmentation after the device is initialized</b> and visual tracking has started</li>
@@ -475,7 +475,7 @@ Best Practices</h1>
 <li><b>Stop pose augmentation</b> when not needed to save CPU resources</li>
 <li><b>Handle connection loss</b>: Stop and restart pose augmentation if the device disconnects</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md53"></a>
+<h1><a class="anchor" id="autotoc_md150"></a>
 See Also</h1>
 <ul>
 <li>Time Synchronization Tutorial - for accurate timestamp correlation</li>
@@ -488,35 +488,42 @@ See Also</h1>
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
 <div class="ttc" id="agroup__DataProvider__Operations_html_ga656b85d08ece56f29b87fc9d6b0a3040"><div class="ttname"><a href="group__DataProvider__Operations.html#ga656b85d08ece56f29b87fc9d6b0a3040">slamtec_aurora_sdk_dataprovider_get_augmented_pose</a></div><div class="ttdeci">slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_get_augmented_pose(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_pose_se3_t *pose_out, uint64_t *timestamp_ns)</div><div class="ttdoc">Get the augmented pose.</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__position3d__t_html_af5cdbed2cc397d2419f3de2f0b77115d"><div class="ttname"><a href="struct__slamtec__aurora__sdk__position3d__t.html#af5cdbed2cc397d2419f3de2f0b77115d">_slamtec_aurora_sdk_position3d_t::x</a></div><div class="ttdeci">double x</div><div class="ttdoc">The x coordinate.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:382</div></div>
-<div class="ttc" id="agroup__SDK__Basic__Data__Types_html_gaaedf854072f1ab3a5a25e8727b4354ab"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#gaaedf854072f1ab3a5a25e8727b4354ab">slamtec_aurora_sdk_pose_output_frequency_t</a></div><div class="ttdeci">int slamtec_aurora_sdk_pose_output_frequency_t</div><div class="ttdoc">The pose output frequency value.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:587</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__position3d__t_html_af5cdbed2cc397d2419f3de2f0b77115d"><div class="ttname"><a href="struct__slamtec__aurora__sdk__position3d__t.html#af5cdbed2cc397d2419f3de2f0b77115d">_slamtec_aurora_sdk_position3d_t::x</a></div><div class="ttdeci">double x</div><div class="ttdoc">The x coordinate.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:490</div></div>
+<div class="ttc" id="agroup__SDK__Basic__Data__Types_html_gaaedf854072f1ab3a5a25e8727b4354ab"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#gaaedf854072f1ab3a5a25e8727b4354ab">slamtec_aurora_sdk_pose_output_frequency_t</a></div><div class="ttdeci">int slamtec_aurora_sdk_pose_output_frequency_t</div><div class="ttdoc">The pose output frequency value.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:914</div></div>
 <div class="ttc" id="agroup__DataProvider__Operations_html_ga75faf0f69a02fe4d311987196b27bab2"><div class="ttname"><a href="group__DataProvider__Operations.html#ga75faf0f69a02fe4d311987196b27bab2">slamtec_aurora_sdk_dataprovider_stop_pose_augmentation</a></div><div class="ttdeci">slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_stop_pose_augmentation(slamtec_aurora_sdk_session_handle_t handle)</div><div class="ttdoc">Stop pose augmentation.</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__se3__t_html_a38fca3c0d3b6e2e7e5957aa03f14f91d"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__se3__t.html#a38fca3c0d3b6e2e7e5957aa03f14f91d">_slamtec_aurora_sdk_pose_se3_t::translation</a></div><div class="ttdeci">slamtec_aurora_sdk_position3d_t translation</div><div class="ttdoc">The translation of the SE3 pose.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:456</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__se3__t_html"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__se3__t.html">_slamtec_aurora_sdk_pose_se3_t</a></div><div class="ttdoc">The SE3 pose structure.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:451</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__connection__info__t_html_a4913a458be0cfc5241f7c153ee865c5d"><div class="ttname"><a href="struct__slamtec__aurora__sdk__connection__info__t.html#a4913a458be0cfc5241f7c153ee865c5d">_slamtec_aurora_sdk_connection_info_t::protocol_type</a></div><div class="ttdeci">char protocol_type[16]</div><div class="ttdoc">The protocol type.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:230</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__server__connection__info__t_html_a1c82e3f0cc9f85cd78d900db06a91679"><div class="ttname"><a href="struct__slamtec__aurora__sdk__server__connection__info__t.html#a1c82e3f0cc9f85cd78d900db06a91679">_slamtec_aurora_sdk_server_connection_info_t::connection_count</a></div><div class="ttdeci">uint32_t connection_count</div><div class="ttdoc">The number of connection methods.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:273</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__connection__info__t_html_a129401172362ecec36d23ed451341b64"><div class="ttname"><a href="struct__slamtec__aurora__sdk__connection__info__t.html#a129401172362ecec36d23ed451341b64">_slamtec_aurora_sdk_connection_info_t::port</a></div><div class="ttdeci">uint16_t port</div><div class="ttdoc">The port.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:244</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__connection__info__t_html_a4594a7a043bc67a63bd6e7e6ceaecf4a"><div class="ttname"><a href="struct__slamtec__aurora__sdk__connection__info__t.html#a4594a7a043bc67a63bd6e7e6ceaecf4a">_slamtec_aurora_sdk_connection_info_t::address</a></div><div class="ttdeci">char address[64]</div><div class="ttdoc">The address.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:237</div></div>
-<div class="ttc" id="agroup__SDK__Basic__Data__Types_html_ga972808a748f55869f8e85bbb49cdd5ca"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#ga972808a748f55869f8e85bbb49cdd5ca">slamtec_aurora_sdk_pose_augmentation_mode_t</a></div><div class="ttdeci">int slamtec_aurora_sdk_pose_augmentation_mode_t</div><div class="ttdoc">The pose augmentation mode value.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:553</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__augmentation__config__t_html_ac9e803c66569362b76685b7191471f80"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#ac9e803c66569362b76685b7191471f80">_slamtec_aurora_sdk_pose_augmentation_config_t::smoothing_factor</a></div><div class="ttdeci">float smoothing_factor</div><div class="ttdoc">Smoothing factor (alpha) for exponential moving average.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:614</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__server__connection__info__t_html_af3668609eadf8e9e38d38d9864650e74"><div class="ttname"><a href="struct__slamtec__aurora__sdk__server__connection__info__t.html#af3668609eadf8e9e38d38d9864650e74">_slamtec_aurora_sdk_server_connection_info_t::connection_info</a></div><div class="ttdeci">slamtec_aurora_sdk_connection_info_t connection_info[8]</div><div class="ttdoc">The connection methods.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:267</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__augmentation__config__t_html"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html">_slamtec_aurora_sdk_pose_augmentation_config_t</a></div><div class="ttdoc">The pose augmentation configuration.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:594</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__position3d__t_html_a0d1122cf7866e5010ee5722efb7f572f"><div class="ttname"><a href="struct__slamtec__aurora__sdk__position3d__t.html#a0d1122cf7866e5010ee5722efb7f572f">_slamtec_aurora_sdk_position3d_t::y</a></div><div class="ttdeci">double y</div><div class="ttdoc">The y coordinate.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:387</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__augmentation__config__t_html_a7155733d61c4bf2e91674179e6d94257"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a7155733d61c4bf2e91674179e6d94257">_slamtec_aurora_sdk_pose_augmentation_config_t::enable_smoothing</a></div><div class="ttdeci">int enable_smoothing</div><div class="ttdoc">Enable pose smoothing using exponential moving average.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:605</div></div>
-<div class="ttc" id="agroup__SDK__Basic__Data__Types_html_gga2de58ac0738ba200a676ea7ea81e8382a9acf81bab9232e15210f77c086e678e5"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#gga2de58ac0738ba200a676ea7ea81e8382a9acf81bab9232e15210f77c086e678e5">SLAMTEC_AURORA_SDK_POSE_OUTPUT_FREQ_200HZ</a></div><div class="ttdeci">@ SLAMTEC_AURORA_SDK_POSE_OUTPUT_FREQ_200HZ</div><div class="ttdoc">Output at 200 Hz.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:570</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__position3d__t_html_ad39c0e23f6622b4aad9164c4bbe98c62"><div class="ttname"><a href="struct__slamtec__aurora__sdk__position3d__t.html#ad39c0e23f6622b4aad9164c4bbe98c62">_slamtec_aurora_sdk_position3d_t::z</a></div><div class="ttdeci">double z</div><div class="ttdoc">The z coordinate.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:392</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__server__connection__info__t_html"><div class="ttname"><a href="struct__slamtec__aurora__sdk__server__connection__info__t.html">_slamtec_aurora_sdk_server_connection_info_t</a></div><div class="ttdoc">The server connection info structure.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:253</div></div>
-<div class="ttc" id="agroup__SDK__Basic__Data__Types_html_ggabcd6caa2b17581749f0e307ff7824258ad0a8c9035734d9aa44446556644f388c"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#ggabcd6caa2b17581749f0e307ff7824258ad0a8c9035734d9aa44446556644f388c">SLAMTEC_AURORA_SDK_POSE_AUGMENTATION_MODE_IMU_VISION_MIXED</a></div><div class="ttdeci">@ SLAMTEC_AURORA_SDK_POSE_AUGMENTATION_MODE_IMU_VISION_MIXED</div><div class="ttdoc">IMU-Vision mixed mode.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:546</div></div>
-<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteSDKListener_html"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteSDKListener.html">rp::standalone::aurora::RemoteSDKListener</a></div><div class="ttdoc">The listener base class for receiving the data stream from the remote device.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:113</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__augmentation__config__t_html_a2a55a895a0656424b608dbc1520e594a"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a2a55a895a0656424b608dbc1520e594a">_slamtec_aurora_sdk_pose_augmentation_config_t::output_frequency</a></div><div class="ttdeci">slamtec_aurora_sdk_pose_output_frequency_t output_frequency</div><div class="ttdoc">Desired pose output frequency.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:598</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__se3__t_html_a38fca3c0d3b6e2e7e5957aa03f14f91d"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__se3__t.html#a38fca3c0d3b6e2e7e5957aa03f14f91d">_slamtec_aurora_sdk_pose_se3_t::translation</a></div><div class="ttdeci">slamtec_aurora_sdk_position3d_t translation</div><div class="ttdoc">The translation of the SE3 pose.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:568</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__se3__t_html"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__se3__t.html">_slamtec_aurora_sdk_pose_se3_t</a></div><div class="ttdoc">The SE3 pose structure.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:562</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__connection__info__t_html_a4913a458be0cfc5241f7c153ee865c5d"><div class="ttname"><a href="struct__slamtec__aurora__sdk__connection__info__t.html#a4913a458be0cfc5241f7c153ee865c5d">_slamtec_aurora_sdk_connection_info_t::protocol_type</a></div><div class="ttdeci">char protocol_type[16]</div><div class="ttdoc">The protocol type.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:337</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__server__connection__info__t_html_a1c82e3f0cc9f85cd78d900db06a91679"><div class="ttname"><a href="struct__slamtec__aurora__sdk__server__connection__info__t.html#a1c82e3f0cc9f85cd78d900db06a91679">_slamtec_aurora_sdk_server_connection_info_t::connection_count</a></div><div class="ttdeci">uint32_t connection_count</div><div class="ttdoc">The number of connection methods.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:379</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__connection__info__t_html_a129401172362ecec36d23ed451341b64"><div class="ttname"><a href="struct__slamtec__aurora__sdk__connection__info__t.html#a129401172362ecec36d23ed451341b64">_slamtec_aurora_sdk_connection_info_t::port</a></div><div class="ttdeci">uint16_t port</div><div class="ttdoc">The port.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:351</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__connection__info__t_html_a4594a7a043bc67a63bd6e7e6ceaecf4a"><div class="ttname"><a href="struct__slamtec__aurora__sdk__connection__info__t.html#a4594a7a043bc67a63bd6e7e6ceaecf4a">_slamtec_aurora_sdk_connection_info_t::address</a></div><div class="ttdeci">char address[64]</div><div class="ttdoc">The address.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:344</div></div>
+<div class="ttc" id="agroup__SDK__Basic__Data__Types_html_ga972808a748f55869f8e85bbb49cdd5ca"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#ga972808a748f55869f8e85bbb49cdd5ca">slamtec_aurora_sdk_pose_augmentation_mode_t</a></div><div class="ttdeci">int slamtec_aurora_sdk_pose_augmentation_mode_t</div><div class="ttdoc">The pose augmentation mode value.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:879</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteDataProvider_html_ad25f53a44bb8ededce3c8e42ce9880d4"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#ad25f53a44bb8ededce3c8e42ce9880d4">rp::standalone::aurora::RemoteDataProvider::getAugmentedPose</a></div><div class="ttdeci">bool getAugmentedPose(slamtec_aurora_sdk_pose_se3_t &amp;poseOut, uint64_t *timestamp_ns=nullptr, slamtec_aurora_sdk_errorcode_t *errcode=nullptr)</div><div class="ttdoc">Get the augmented pose.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:1451</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__augmentation__config__t_html_ac9e803c66569362b76685b7191471f80"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#ac9e803c66569362b76685b7191471f80">_slamtec_aurora_sdk_pose_augmentation_config_t::smoothing_factor</a></div><div class="ttdeci">float smoothing_factor</div><div class="ttdoc">Smoothing factor (alpha) for exponential moving average.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:942</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__server__connection__info__t_html_af3668609eadf8e9e38d38d9864650e74"><div class="ttname"><a href="struct__slamtec__aurora__sdk__server__connection__info__t.html#af3668609eadf8e9e38d38d9864650e74">_slamtec_aurora_sdk_server_connection_info_t::connection_info</a></div><div class="ttdeci">slamtec_aurora_sdk_connection_info_t connection_info[8]</div><div class="ttdoc">The connection methods.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:373</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__augmentation__config__t_html"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html">_slamtec_aurora_sdk_pose_augmentation_config_t</a></div><div class="ttdoc">The pose augmentation configuration.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:921</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteController_html_a40e3d28e8ab9af5c81b413b10311d622"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#a40e3d28e8ab9af5c81b413b10311d622">rp::standalone::aurora::RemoteController::disconnect</a></div><div class="ttdeci">void disconnect()</div><div class="ttdoc">Disconnect from the remote device.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:495</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__position3d__t_html_a0d1122cf7866e5010ee5722efb7f572f"><div class="ttname"><a href="struct__slamtec__aurora__sdk__position3d__t.html#a0d1122cf7866e5010ee5722efb7f572f">_slamtec_aurora_sdk_position3d_t::y</a></div><div class="ttdeci">double y</div><div class="ttdoc">The y coordinate.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:495</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteSDK_html_a24d22d4958d4a4d45d3190dfff0c4e7b"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a24d22d4958d4a4d45d3190dfff0c4e7b">rp::standalone::aurora::RemoteSDK::controller</a></div><div class="ttdeci">RemoteController controller</div><div class="ttdoc">The controller class object.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:3006</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteSDK_html_a3e8f1471eefd0414c84ced62b4fe8897"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#a3e8f1471eefd0414c84ced62b4fe8897">rp::standalone::aurora::RemoteSDK::dataProvider</a></div><div class="ttdeci">RemoteDataProvider dataProvider</div><div class="ttdoc">The data provider class object.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:3002</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__augmentation__config__t_html_a7155733d61c4bf2e91674179e6d94257"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a7155733d61c4bf2e91674179e6d94257">_slamtec_aurora_sdk_pose_augmentation_config_t::enable_smoothing</a></div><div class="ttdeci">int enable_smoothing</div><div class="ttdoc">Enable pose smoothing using exponential moving average.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:933</div></div>
+<div class="ttc" id="agroup__SDK__Basic__Data__Types_html_gga2de58ac0738ba200a676ea7ea81e8382a9acf81bab9232e15210f77c086e678e5"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#gga2de58ac0738ba200a676ea7ea81e8382a9acf81bab9232e15210f77c086e678e5">SLAMTEC_AURORA_SDK_POSE_OUTPUT_FREQ_200HZ</a></div><div class="ttdeci">@ SLAMTEC_AURORA_SDK_POSE_OUTPUT_FREQ_200HZ</div><div class="ttdoc">Output at 200 Hz.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:897</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__position3d__t_html_ad39c0e23f6622b4aad9164c4bbe98c62"><div class="ttname"><a href="struct__slamtec__aurora__sdk__position3d__t.html#ad39c0e23f6622b4aad9164c4bbe98c62">_slamtec_aurora_sdk_position3d_t::z</a></div><div class="ttdeci">double z</div><div class="ttdoc">The z coordinate.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:500</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__server__connection__info__t_html"><div class="ttname"><a href="struct__slamtec__aurora__sdk__server__connection__info__t.html">_slamtec_aurora_sdk_server_connection_info_t</a></div><div class="ttdoc">The server connection info structure.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:359</div></div>
+<div class="ttc" id="agroup__SDK__Basic__Data__Types_html_ggabcd6caa2b17581749f0e307ff7824258ad0a8c9035734d9aa44446556644f388c"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#ggabcd6caa2b17581749f0e307ff7824258ad0a8c9035734d9aa44446556644f388c">SLAMTEC_AURORA_SDK_POSE_AUGMENTATION_MODE_IMU_VISION_MIXED</a></div><div class="ttdeci">@ SLAMTEC_AURORA_SDK_POSE_AUGMENTATION_MODE_IMU_VISION_MIXED</div><div class="ttdoc">IMU-Vision mixed mode.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:872</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteSDKListener_html"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteSDKListener.html">rp::standalone::aurora::RemoteSDKListener</a></div><div class="ttdoc">The listener base class for receiving the data stream from the remote device.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:118</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__pose__augmentation__config__t_html_a2a55a895a0656424b608dbc1520e594a"><div class="ttname"><a href="struct__slamtec__aurora__sdk__pose__augmentation__config__t.html#a2a55a895a0656424b608dbc1520e594a">_slamtec_aurora_sdk_pose_augmentation_config_t::output_frequency</a></div><div class="ttdeci">slamtec_aurora_sdk_pose_output_frequency_t output_frequency</div><div class="ttdoc">Desired pose output frequency.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:926</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteDataProvider_html_a506b99286325d0dd0416ef1a5109a0d4"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a506b99286325d0dd0416ef1a5109a0d4">rp::standalone::aurora::RemoteDataProvider::stopPoseAugmentation</a></div><div class="ttdeci">bool stopPoseAugmentation(slamtec_aurora_sdk_errorcode_t *errcode=nullptr)</div><div class="ttdoc">Stop pose augmentation.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:1403</div></div>
 <div class="ttc" id="agroup__SDK__Basic__Data__Types_html_gae27d2715646304120bbf574e859982ef"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#gae27d2715646304120bbf574e859982ef">slamtec_aurora_sdk_pose_augmentation_config_t</a></div><div class="ttdeci">struct _slamtec_aurora_sdk_pose_augmentation_config_t slamtec_aurora_sdk_pose_augmentation_config_t</div><div class="ttdoc">The pose augmentation configuration.</div></div>
-<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteSDK_html_add24b49259dbd7cdd966123a6aaf6612"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#add24b49259dbd7cdd966123a6aaf6612">rp::standalone::aurora::RemoteSDK::CreateSession</a></div><div class="ttdeci">static RemoteSDK * CreateSession(const RemoteSDKListener *listener=nullptr, const SDKConfig &amp;config=SDKConfig(), slamtec_aurora_sdk_errorcode_t *error_code=nullptr)</div><div class="ttdoc">Create a session.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:2437</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteDataProvider_html_a73872c957f5a7ad538a5e99c373fc5c7"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a73872c957f5a7ad538a5e99c373fc5c7">rp::standalone::aurora::RemoteDataProvider::startPoseAugmentation</a></div><div class="ttdeci">bool startPoseAugmentation(slamtec_aurora_sdk_pose_augmentation_mode_t mode, const slamtec_aurora_sdk_pose_augmentation_config_t &amp;config, slamtec_aurora_sdk_errorcode_t *errcode=nullptr)</div><div class="ttdoc">Start pose augmentation.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:1389</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteSDK_html_add24b49259dbd7cdd966123a6aaf6612"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteSDK.html#add24b49259dbd7cdd966123a6aaf6612">rp::standalone::aurora::RemoteSDK::CreateSession</a></div><div class="ttdeci">static RemoteSDK * CreateSession(const RemoteSDKListener *listener=nullptr, const SDKConfig &amp;config=SDKConfig(), slamtec_aurora_sdk_errorcode_t *error_code=nullptr)</div><div class="ttdoc">Create a session.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:2891</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteController_html_aa3edab7c8d8c1b449b8e2e7c2a587a01"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#aa3edab7c8d8c1b449b8e2e7c2a587a01">rp::standalone::aurora::RemoteController::connect</a></div><div class="ttdeci">bool connect(const SDKServerConnectionDesc &amp;serverDesc, slamtec_aurora_sdk_errorcode_t *errCode=nullptr)</div><div class="ttdoc">Connect to the remote device.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_public.hxx:484</div></div>
 <div class="ttc" id="agroup__SDK__Basic__Data__Types_html_ga594824a6dfa667c6bdd6c8f95b3a37a3"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a></div><div class="ttdeci">uint32_t slamtec_aurora_sdk_errorcode_t</div><div class="ttdoc">The error code value type.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_common_def.h:68</div></div>
 <div class="ttc" id="agroup__Session__Management_html_ga18b5d85d673637250e0cece78fb5bdcb"><div class="ttname"><a href="group__Session__Management.html#ga18b5d85d673637250e0cece78fb5bdcb">slamtec_aurora_sdk_create_session</a></div><div class="ttdeci">slamtec_aurora_sdk_session_handle_t AURORA_SDK_API slamtec_aurora_sdk_create_session(const slamtec_aurora_sdk_session_config_t *config, size_t config_size, const slamtec_aurora_sdk_listener_t *listener, slamtec_aurora_sdk_errorcode_t *error_code)</div><div class="ttdoc">Create a SDK session.</div></div>
 <div class="ttc" id="agroup__Controller__Operations_html_gaeba582236a01f871e6eb821b51a0182c"><div class="ttname"><a href="group__Controller__Operations.html#gaeba582236a01f871e6eb821b51a0182c">slamtec_aurora_sdk_controller_connect</a></div><div class="ttdeci">slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_connect(slamtec_aurora_sdk_session_handle_t handle, const slamtec_aurora_sdk_server_connection_info_t *server_conn_info)</div><div class="ttdoc">Connect to a server.</div></div>
 <div class="ttc" id="agroup__SDK__Basic__Data__Types_html_ga28b02b17902e8c35063bba0df20bd715"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a></div><div class="ttdeci">void * slamtec_aurora_sdk_session_handle_t</div><div class="ttdoc">The session handle type.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:27</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__listener__t_html"><div class="ttname"><a href="struct__slamtec__aurora__sdk__listener__t.html">_slamtec_aurora_sdk_listener_t</a></div><div class="ttdoc">The listener structure.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:1936</div></div>
-<div class="ttc" id="astruct__slamtec__aurora__sdk__listener__t_html_aad7033e9543311bea92eedd5ad94aa5e"><div class="ttname"><a href="struct__slamtec__aurora__sdk__listener__t.html#aad7033e9543311bea92eedd5ad94aa5e">_slamtec_aurora_sdk_listener_t::on_pose_augmentation_result</a></div><div class="ttdeci">slamtec_aurora_sdk_on_pose_augmentation_result_callback_t on_pose_augmentation_result</div><div class="ttdoc">The callback for the pose augmentation result, set to NULL to ignore this callback.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:1953</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__listener__t_html"><div class="ttname"><a href="struct__slamtec__aurora__sdk__listener__t.html">_slamtec_aurora_sdk_listener_t</a></div><div class="ttdoc">The listener structure.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:2507</div></div>
+<div class="ttc" id="astruct__slamtec__aurora__sdk__listener__t_html_aad7033e9543311bea92eedd5ad94aa5e"><div class="ttname"><a href="struct__slamtec__aurora__sdk__listener__t.html#aad7033e9543311bea92eedd5ad94aa5e">_slamtec_aurora_sdk_listener_t::on_pose_augmentation_result</a></div><div class="ttdeci">slamtec_aurora_sdk_on_pose_augmentation_result_callback_t on_pose_augmentation_result</div><div class="ttdoc">The callback for the pose augmentation result, set to NULL to ignore this callback.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_objects.h:2525</div></div>
 <div class="ttc" id="agroup__DataProvider__Operations_html_ga3e8fb16426de0f671d4b42379dd49f8e"><div class="ttname"><a href="group__DataProvider__Operations.html#ga3e8fb16426de0f671d4b42379dd49f8e">slamtec_aurora_sdk_dataprovider_start_pose_augmentation</a></div><div class="ttdeci">slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_start_pose_augmentation(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_pose_augmentation_mode_t mode, const slamtec_aurora_sdk_pose_augmentation_config_t *config)</div><div class="ttdoc">Start pose augmentation.</div></div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->

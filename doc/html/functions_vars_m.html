@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -106,9 +106,12 @@ $(document).ready(function(){initNavTree('functions_vars_m.html',''); initResiza
 : <a class="el" href="struct__slamtec__aurora__sdk__map__desc__t.html#a9e0878b5d6dff13c905d1590c69d73f8">_slamtec_aurora_sdk_map_desc_t</a>
 </li>
 <li>map_id
-: <a class="el" href="struct__slamtec__aurora__sdk__keyframe__desc__t.html#a90593a997c4098f73145c5232e68133a">_slamtec_aurora_sdk_keyframe_desc_t</a>
+: <a class="el" href="struct__slamtec__aurora__sdk__force__pose__request.html#a7469a8fc643d85b21b9fe52ed7479c4e">_slamtec_aurora_sdk_force_pose_request</a>
+, <a class="el" href="struct__slamtec__aurora__sdk__keyframe__desc__t.html#a90593a997c4098f73145c5232e68133a">_slamtec_aurora_sdk_keyframe_desc_t</a>
 , <a class="el" href="struct__slamtec__aurora__sdk__map__desc__t.html#a5891d80ba89738ee156ccf372075cfe9">_slamtec_aurora_sdk_map_desc_t</a>
 , <a class="el" href="struct__slamtec__aurora__sdk__map__point__desc__t.html#a60c2e873a0ddef8b4013801cea971abd">_slamtec_aurora_sdk_map_point_desc_t</a>
+, <a class="el" href="struct__slamtec__aurora__sdk__poi__info__t.html#a14017b9c07b4e386dd466f6df444c159">_slamtec_aurora_sdk_poi_info_t</a>
+, <a class="el" href="struct__slamtec__aurora__sdk__resume__options.html#a3c3e47356826cba91447c3944c12a3f3">_slamtec_aurora_sdk_resume_options</a>
 </li>
 <li>map_point_count
 : <a class="el" href="struct__slamtec__aurora__sdk__map__desc__t.html#a9b05db3dea81806c7cbbde4503bfd3bb">_slamtec_aurora_sdk_map_desc_t</a>
@@ -125,17 +128,21 @@ $(document).ready(function(){initNavTree('functions_vars_m.html',''); initResiza
 <li>mappingFlags
 : <a class="el" href="struct__slamtec__aurora__sdk__global__map__desc__t.html#a794f57bb55c66e19854e2b5a8333a206">_slamtec_aurora_sdk_global_map_desc_t</a>
 </li>
+<li>max_candidates
+: <a class="el" href="struct__slamtec__aurora__sdk__force__pose__request.html#af4b7592031f11ebae5087dfefdfb23a1">_slamtec_aurora_sdk_force_pose_request</a>
+, <a class="el" href="struct__slamtec__aurora__sdk__resume__options.html#a49024b09a1b02cbd05065c394b2b0f9d">_slamtec_aurora_sdk_resume_options</a>
+</li>
 <li>max_error_ms
-: <a class="el" href="structslamtec__aurora__sdk__timesync__quality__t.html#a8893060e7bab32cb52e14fac9ee0f6a9">slamtec_aurora_sdk_timesync_quality_t</a>
-, <a class="el" href="structTimeSyncQuality.html#a40fabc9e8698f035d530c1883816fda6">TimeSyncQuality</a>
+: <a class="el" href="structrp_1_1standalone_1_1aurora_1_1TimeSyncQuality.html#a724a0921c9e64de7a7dd7b6b83bfd479">rp::standalone::aurora::TimeSyncQuality</a>
+, <a class="el" href="structslamtec__aurora__sdk__timesync__quality__t.html#a8893060e7bab32cb52e14fac9ee0f6a9">slamtec_aurora_sdk_timesync_quality_t</a>
 </li>
 <li>max_height
 : <a class="el" href="struct__slamtec__aurora__sdk__2d__gridmap__generation__options__t.html#a77af6dcb42c83026766788e26c2c7fa7">_slamtec_aurora_sdk_2d_gridmap_generation_options_t</a>
 , <a class="el" href="struct__slamtec__aurora__sdk__floor__detection__desc__t.html#a225854787156a55db1d5e574e54eecc1">_slamtec_aurora_sdk_floor_detection_desc_t</a>
 </li>
 <li>max_rtt_ms
-: <a class="el" href="structslamtec__aurora__sdk__timesync__options__t.html#a36d56757fd4260bf0445014a33d1696b">slamtec_aurora_sdk_timesync_options_t</a>
-, <a class="el" href="structTimeSyncOptions.html#ac082709ec394901dbb557f31e954b4a8">TimeSyncOptions</a>
+: <a class="el" href="structrp_1_1standalone_1_1aurora_1_1TimeSyncOptions.html#a2fdab22db7933e96cb1937a2f1b4a0c7">rp::standalone::aurora::TimeSyncOptions</a>
+, <a class="el" href="structslamtec__aurora__sdk__timesync__options__t.html#a36d56757fd4260bf0445014a33d1696b">slamtec_aurora_sdk_timesync_options_t</a>
 </li>
 <li>max_x
 : <a class="el" href="struct__slamtec__aurora__sdk__2d__gridmap__dimension__t.html#a328a2d8ee8ac7c4faea9796bdf87e2ce">_slamtec_aurora_sdk_2d_gridmap_dimension_t</a>
@@ -143,19 +150,25 @@ $(document).ready(function(){initNavTree('functions_vars_m.html',''); initResiza
 <li>max_y
 : <a class="el" href="struct__slamtec__aurora__sdk__2d__gridmap__dimension__t.html#a0b23e248bfc01796271b5b50bdf597ff">_slamtec_aurora_sdk_2d_gridmap_dimension_t</a>
 </li>
+<li>message
+: <a class="el" href="struct__slamtec__aurora__sdk__persistence__map__op__response__t.html#a13c02278986f4998cb4b35264a66d05c">_slamtec_aurora_sdk_persistence_map_op_response_t</a>
+</li>
 <li>min_height
 : <a class="el" href="struct__slamtec__aurora__sdk__2d__gridmap__generation__options__t.html#a148658e88e5bbfe7fbd94ded956f7be6">_slamtec_aurora_sdk_2d_gridmap_generation_options_t</a>
 , <a class="el" href="struct__slamtec__aurora__sdk__floor__detection__desc__t.html#a11b1b4de668b437042a25eae65ed2d4d">_slamtec_aurora_sdk_floor_detection_desc_t</a>
 </li>
 <li>min_samples_for_sync
-: <a class="el" href="structslamtec__aurora__sdk__timesync__options__t.html#ad3bdfc14821bf55d298f049ee9f877d7">slamtec_aurora_sdk_timesync_options_t</a>
-, <a class="el" href="structTimeSyncOptions.html#a6e79498b9436d62384dcdb589630759d">TimeSyncOptions</a>
+: <a class="el" href="structrp_1_1standalone_1_1aurora_1_1TimeSyncOptions.html#a52dc63144fa74392f9a4fbf1620ea175">rp::standalone::aurora::TimeSyncOptions</a>
+, <a class="el" href="structslamtec__aurora__sdk__timesync__options__t.html#ad3bdfc14821bf55d298f049ee9f877d7">slamtec_aurora_sdk_timesync_options_t</a>
 </li>
 <li>min_x
 : <a class="el" href="struct__slamtec__aurora__sdk__2d__gridmap__dimension__t.html#a9f26bb7f8609f59f4cb267d98e380d82">_slamtec_aurora_sdk_2d_gridmap_dimension_t</a>
 </li>
 <li>min_y
 : <a class="el" href="struct__slamtec__aurora__sdk__2d__gridmap__dimension__t.html#acd09407914f64b6f99e61b68725f13d2">_slamtec_aurora_sdk_2d_gridmap_dimension_t</a>
+</li>
+<li>modified_time
+: <a class="el" href="struct__slamtec__aurora__sdk__persistence__map__file__info__t.html#aabdf9d65df50e3b9f5cd5839a27da9c8">_slamtec_aurora_sdk_persistence_map_file_info_t</a>
 </li>
 </ul>
 </div><!-- contents -->

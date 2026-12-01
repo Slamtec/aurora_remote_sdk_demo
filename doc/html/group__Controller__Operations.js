@@ -1,5 +1,10 @@
 var group__Controller__Operations =
 [
+    [ "slamtec_aurora_sdk_resume_recovery_t", "group__Controller__Operations.html#gaf0ede9d6659014987f0484a780b03e5e", [
+      [ "SLAMTEC_AURORA_SDK_RESUME_RECOVERY_LAST_POSE", "group__Controller__Operations.html#ggaf0ede9d6659014987f0484a780b03e5eab4970d6c15a5e7aaab5d1f8d733a4350", null ],
+      [ "SLAMTEC_AURORA_SDK_RESUME_RECOVERY_FORCE_POSE", "group__Controller__Operations.html#ggaf0ede9d6659014987f0484a780b03e5eabf5bcdcbd20915d028e818e8b0c65bac", null ],
+      [ "SLAMTEC_AURORA_SDK_RESUME_RECOVERY_RELOCALIZE", "group__Controller__Operations.html#ggaf0ede9d6659014987f0484a780b03e5ea0da11baa84f39de549fe8dcaac366af0", null ]
+    ] ],
     [ "slamtec_aurora_sdk_controller_cancel_relocalization", "group__Controller__Operations.html#ga5b844a511e4e67bb487778ec3d53ff01", null ],
     [ "slamtec_aurora_sdk_controller_connect", "group__Controller__Operations.html#gaeba582236a01f871e6eb821b51a0182c", null ],
     [ "slamtec_aurora_sdk_controller_disconnect", "group__Controller__Operations.html#gaf8d50c871bf3c21ad8e01867bd5d3680", null ],
@@ -9,10 +14,13 @@ var group__Controller__Operations =
     [ "slamtec_aurora_sdk_controller_get_last_relocalization_status", "group__Controller__Operations.html#ga46dfe79e7f5c9bedd616d91d8b51532e", null ],
     [ "slamtec_aurora_sdk_controller_get_map_point_fetch_flags", "group__Controller__Operations.html#ga610b9de405aa515611b98750bcdbc10c", null ],
     [ "slamtec_aurora_sdk_controller_get_system_config", "group__Controller__Operations.html#ga8a7ac5be777ec1225576e78d4d119512", null ],
+    [ "slamtec_aurora_sdk_controller_get_tracking_status", "group__Controller__Operations.html#gaa26eb6b7ca3a28841f8f1ea4ecc6cf6d", null ],
     [ "slamtec_aurora_sdk_controller_is_connected", "group__Controller__Operations.html#ga4e0bca5f102374737483880cd573da08", null ],
     [ "slamtec_aurora_sdk_controller_is_device_connection_alive", "group__Controller__Operations.html#ga41d77061c7f95bea5149fe266543c3c2", null ],
     [ "slamtec_aurora_sdk_controller_is_enhanced_imaging_subscribed", "group__Controller__Operations.html#gacf6930fee2037ac56bc49383ee10ef11", null ],
     [ "slamtec_aurora_sdk_controller_is_raw_data_subscribed", "group__Controller__Operations.html#gad67b6edee6b1cb4f6a1adc2836638738", null ],
+    [ "slamtec_aurora_sdk_controller_request_freeze_localization", "group__Controller__Operations.html#ga4d9d8b857ae497a7d1b7783bc9b42e44", null ],
+    [ "slamtec_aurora_sdk_controller_require_force_pose", "group__Controller__Operations.html#ga421dd0e907cf5824adf048b1b3bcd73d", null ],
     [ "slamtec_aurora_sdk_controller_require_local_map_merge", "group__Controller__Operations.html#ga865597e5a3f1363baf23027c45326951", null ],
     [ "slamtec_aurora_sdk_controller_require_local_relocalization", "group__Controller__Operations.html#ga0916490b1ecfeaaa4fa089b8f3d2f2fe", null ],
     [ "slamtec_aurora_sdk_controller_require_map_reset", "group__Controller__Operations.html#ga71f4f3d78e8866f34ce66cb2b7e31560", null ],
@@ -20,9 +28,12 @@ var group__Controller__Operations =
     [ "slamtec_aurora_sdk_controller_require_pure_localization_mode", "group__Controller__Operations.html#gafe325655c94990bcef143f30ff5eeca1", null ],
     [ "slamtec_aurora_sdk_controller_require_relocalization", "group__Controller__Operations.html#ga61ea00d589db44bfbe53b4fcae0dd302", null ],
     [ "slamtec_aurora_sdk_controller_require_semantic_segmentation_alternative_model", "group__Controller__Operations.html#ga1fcdcaa5bca648a90dbf3c8af58d046e", null ],
+    [ "slamtec_aurora_sdk_controller_resume_localization", "group__Controller__Operations.html#ga5d0f9d564707af76560ca2fe4371c4f1", null ],
+    [ "slamtec_aurora_sdk_controller_resume_localization_with_pose", "group__Controller__Operations.html#ga57eab38f9cdaf4942e7750862cda84d7", null ],
     [ "slamtec_aurora_sdk_controller_resync_map_data", "group__Controller__Operations.html#ga69a3c91798961f6e050abc8aaf030a7f", null ],
     [ "slamtec_aurora_sdk_controller_send_custom_command", "group__Controller__Operations.html#gae6d24f8cd3314b95a834a0390c7d751b", null ],
     [ "slamtec_aurora_sdk_controller_set_enhanced_imaging_subscription", "group__Controller__Operations.html#gae1d855a36041ff748ba9892196c8acdb", null ],
+    [ "slamtec_aurora_sdk_controller_set_fullres_image_subscription", "group__Controller__Operations.html#ga753ba1c5ae9406e93b8a48806307046c", null ],
     [ "slamtec_aurora_sdk_controller_set_keyframe_fetch_flags", "group__Controller__Operations.html#ga63a526cbd4eb338d0cee9b630865f5fb", null ],
     [ "slamtec_aurora_sdk_controller_set_loop_closure", "group__Controller__Operations.html#ga3d9129f8886dfa143af3474342bed5aa", null ],
     [ "slamtec_aurora_sdk_controller_set_low_rate_mode", "group__Controller__Operations.html#gaba9925238fd9ad0a7d509291e30e9dc9", null ],

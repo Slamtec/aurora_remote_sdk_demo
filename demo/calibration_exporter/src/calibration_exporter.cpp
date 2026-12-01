@@ -1,9 +1,10 @@
-/* 
+/*
  *  SLAMTEC AURORA DEMO
  *  This demo shows how to retrieve and export camera calibration and transform calibration parameters
  *  Features include:
  *  - Retrieve camera lens calibration parameters from device
- *  - Retrieve transform calibration parameters from device  
+ *  - Retrieve transform calibration parameters from device
+ *  - Retrieve the rectified stereo depth camera calibration (R1/P1/Q) from device (SDK 2.2)
  *  - Export calibration data to OpenCV XML/YAML files
  *  - Command-line interface with usage instructions
  */
@@ -220,6 +221,51 @@ static bool exportTransformCalibration(const slamtec_aurora_sdk_transform_calibr
     return true;
 }
 
+static bool exportStereoDepthCalibration(const slamtec_aurora_sdk_stereo_depth_calib_t& depthCalib,
+                                         const std::string& outputDir, const std::string& format) {
+    std::string extension = (format == "yml") ? ".yml" : ".xml";
+    std::string depthCalibFile = outputDir + "/stereo_depth_calibration" + extension;
+
+    cv::FileStorage fs(depthCalibFile, cv::FileStorage::WRITE);
+    if (!fs.isOpened()) {
+        std::cerr << "Failed to open " << depthCalibFile << " for writing" << std::endl;
+        return false;
+    }
+
+    // R1: 3x3 rectification matrix, P1: 3x4 projection matrix, Q: 4x4 disparity-to-depth matrix
+    cv::Mat R1(3, 3, CV_64F, (void*)depthCalib.matrix_r1);
+    cv::Mat P1(3, 4, CV_64F, (void*)depthCalib.matrix_p1);
+    cv::Mat Q(4, 4, CV_64F, (void*)depthCalib.matrix_q);
+
+    fs << "disparity_width" << (int)depthCalib.disparity_width;
+    fs << "disparity_height" << (int)depthCalib.disparity_height;
+    fs << "max_disparity" << (int)depthCalib.max_disparity;
+    fs << "rectification_matrix_R1" << R1;
+    fs << "projection_matrix_P1" << P1;
+    fs << "disparity_to_depth_matrix_Q" << Q;
+    fs.release();
+
+    std::cout << "Stereo depth calibration exported to: " << depthCalibFile << std::endl;
+
+    return true;
+}
+
+static void printStereoDepthCalibrationSummary(const slamtec_aurora_sdk_stereo_depth_calib_t& depthCalib) {
+    std::cout << "\n=== Stereo Depth Calibration Summary ===" << std::endl;
+    std::cout << "Disparity Size: " << depthCalib.disparity_width << "x" << depthCalib.disparity_height << std::endl;
+    std::cout << "Max Disparity: " << depthCalib.max_disparity << std::endl;
+    std::cout << "P1 (3x4 projection matrix):" << std::endl;
+    for (int r = 0; r < 3; r++) {
+        std::cout << "  [";
+        for (int c = 0; c < 4; c++) {
+            std::cout << std::fixed << std::setprecision(4) << depthCalib.matrix_p1[r * 4 + c]
+                      << (c < 3 ? ", " : "");
+        }
+        std::cout << "]" << std::endl;
+    }
+    std::cout << "========================================" << std::endl;
+}
+
 static void printCalibrationSummary(const slamtec_aurora_sdk_camera_calibration_t& cameraCalib,
                                    const slamtec_aurora_sdk_transform_calibration_t& transformCalib) {
     std::cout << "\n=== Camera Calibration Summary ===" << std::endl;
@@ -380,15 +426,32 @@ int main(int argc, const char* argv[]) {
     }
     std::cout << "Transform calibration retrieved successfully" << std::endl;
 
+    // Retrieve the rectified stereo depth camera calibration (SDK 2.2)
+    // Not all devices provide a stereo depth camera, so a failure here is not fatal
+    std::cout << "Retrieving stereo depth calibration..." << std::endl;
+    slamtec_aurora_sdk_stereo_depth_calib_t stereoDepthCalibration;
+    bool hasStereoDepthCalibration = sdk->dataProvider.getStereoDepthCalibration(stereoDepthCalibration);
+    if (hasStereoDepthCalibration) {
+        std::cout << "Stereo depth calibration retrieved successfully" << std::endl;
+    } else {
+        std::cout << "Stereo depth calibration is not available on this device, skipping" << std::endl;
+    }
+
     // Print calibration summary
     printCalibrationSummary(cameraCalibration, transformCalibration);
+    if (hasStereoDepthCalibration) {
+        printStereoDepthCalibrationSummary(stereoDepthCalibration);
+    }
 
     // Export calibration data
     std::cout << "\nExporting calibration data..." << std::endl;
-    
+
     bool cameraExportSuccess = exportCameraCalibration(cameraCalibration, outputDir, format);
     bool transformExportSuccess = exportTransformCalibration(transformCalibration, outputDir, format);
-    
+    if (hasStereoDepthCalibration) {
+        exportStereoDepthCalibration(stereoDepthCalibration, outputDir, format);
+    }
+
     if (cameraExportSuccess && transformExportSuccess) {
         std::cout << "\nCalibration export completed successfully!" << std::endl;
         std::cout << "Files saved to: " << outputDir << std::endl;

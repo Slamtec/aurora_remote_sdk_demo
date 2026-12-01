@@ -249,7 +249,7 @@ void onPoseAugmentationResult(uint64_t timestamp_ns,
 ## API Reference
 
 For detailed API documentation, refer to:
-- [Pose Augmentation Tutorial](../../doc/PoseAugmentation_Tutorial_EN.md)
+- [Pose Augmentation Tutorial](../../tutorials/PoseAugmentation_Tutorial_EN.md)
 - [API Reference](../../doc/html/index.html)
 
 ## Related Demos

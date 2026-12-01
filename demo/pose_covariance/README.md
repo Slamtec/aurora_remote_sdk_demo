@@ -321,7 +321,7 @@ void fuseSensors(const PoseCovariance& aurora_cov,
 ## API Reference
 
 For detailed API documentation, refer to:
-- [Pose Covariance Tutorial](../../doc/PoseCovariance_Tutorial_EN.md)
+- [Pose Covariance Tutorial](../../tutorials/PoseCovariance_Tutorial_EN.md)
 - [API Reference](../../doc/html/index.html)
 
 ## Related Demos
