@@ -81,6 +81,14 @@ enum slamtec_aurora_sdk_errorcode_types {
     SLAMTEC_AURORA_SDK_ERRORCODE_IO_ERROR = -6,
     SLAMTEC_AURORA_SDK_ERRORCODE_NOT_READY = -7,
     SLAMTEC_AURORA_SDK_ERRORCODE_INSUFFICIENT_BUFFER = -8,
+    /**
+     * @brief The requested object does not exist, e.g. no POI carries the given name or id
+     */
+    SLAMTEC_AURORA_SDK_ERRORCODE_NOT_FOUND = -9,
+    /**
+     * @brief An object with the same identity already exists, e.g. the POI name is already in use
+     */
+    SLAMTEC_AURORA_SDK_ERRORCODE_ALREADY_EXIST = -10,
 };
 
 /**

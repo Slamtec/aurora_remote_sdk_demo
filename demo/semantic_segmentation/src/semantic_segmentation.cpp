@@ -1,8 +1,9 @@
-/* 
+/*
  *  SLAMTEC AURORA DEMO
  *  This demo shows how to capture and visualize semantic segmentation data using Enhanced Imaging API
  *  Features include:
  *  - Real-time segmentation map display with colorization
+ *  - Per-instance detection bounding boxes with confidence display (SDK 2.2)
  *  - Mouse hover object contour detection and label display
  *  - Model switching between default and alternative models
  *  - Camera image overlay functionality
@@ -18,6 +19,7 @@
 #include <thread>
 #include <signal.h>
 #include <iomanip>
+#include <sstream>
 
 #include "aurora_pubsdk_inc.h"
 #include <opencv2/opencv.hpp>
@@ -45,6 +47,10 @@ static slamtec_aurora_sdk_semantic_segmentation_label_info_t labelInfo;
 static std::string labelSetName;
 static std::vector<cv::Vec3b> classColors;
 static bool isUsingAlternativeModel = false;
+
+// Bounding box state (SDK 2.2): bbox output is a per-model capability
+static bool isBBoxSupported = false;
+static bool showBoundingBoxes = true;
 
 // Mouse interaction
 static cv::Point lastMousePos(-1, -1);
@@ -160,17 +166,52 @@ cv::Mat createCameraOverlay(const cv::Mat& cameraImage, const cv::Mat& colorized
     }
     
     cv::Mat overlay = cameraImage.clone();
-    
+
     // Optimized blending using OpenCV vectorized operations
     cv::Mat mask;
     cv::inRange(colorizedSegMap, cv::Scalar(1, 1, 1), cv::Scalar(255, 255, 255), mask);
-    
+
     // Blend only non-black pixels
     cv::Mat blendedSeg;
     cv::addWeighted(cameraImage, 0.6, colorizedSegMap, 0.4, 0, blendedSeg);
     blendedSeg.copyTo(overlay, mask);
-    
+
     return overlay;
+}
+
+// Draw per-instance detection bounding boxes (SDK 2.2)
+// The box coordinates are in the same pixel coordinate frame as the segmentation mask
+void drawBoundingBoxes(cv::Mat& canvas, const slamtec_aurora_sdk_semantic_segmentation_bounding_box_info_t& bboxInfo) {
+    for (size_t i = 0; i < bboxInfo.bounding_box_count; i++) {
+        const auto& box = bboxInfo.bounding_boxes[i];
+
+        // class_id is 0-based; the mask pixel value (and label index) for the class is class_id + 1
+        uint32_t labelIndex = box.class_id + 1;
+
+        cv::Scalar color(255, 255, 255);
+        if (labelIndex < classColors.size()) {
+            const auto& c = classColors[labelIndex];
+            color = cv::Scalar(c[0], c[1], c[2]);
+        }
+
+        cv::Point p1(cvRound(box.x1), cvRound(box.y1));
+        cv::Point p2(cvRound(box.x2), cvRound(box.y2));
+        cv::rectangle(canvas, p1, p2, color, 2);
+
+        std::string labelName = "Unknown";
+        if (labelIndex < (uint32_t)labelInfo.label_count) {
+            labelName = std::string(labelInfo.label_names[labelIndex].name);
+        }
+
+        std::ostringstream caption;
+        caption << labelName << " " << std::fixed << std::setprecision(0) << (box.confidence * 100.0f) << "%";
+
+        int baseline = 0;
+        cv::Size textSize = cv::getTextSize(caption.str(), cv::FONT_HERSHEY_SIMPLEX, 0.45, 1, &baseline);
+        cv::Point textOrg(p1.x, std::max(p1.y - 4, textSize.height + 2));
+        cv::rectangle(canvas, textOrg + cv::Point(0, baseline), textOrg + cv::Point(textSize.width, -textSize.height - 2), color, cv::FILLED);
+        cv::putText(canvas, caption.str(), textOrg, cv::FONT_HERSHEY_SIMPLEX, 0.45, cv::Scalar(0, 0, 0), 1);
+    }
 }
 
 // Mouse callback function with immediate display update
@@ -323,6 +364,11 @@ int main(int argc, const char* argv[]) {
     isUsingAlternativeModel = sdk->enhancedImaging.isSemanticSegmentationAlternativeModel();
     std::cout << "Current model: " << (isUsingAlternativeModel ? "Alternative" : "Default") << std::endl;
 
+    // Check whether the current model outputs per-instance bounding boxes (SDK 2.2)
+    // This is a per-model capability, so it is re-queried after each model switch
+    isBBoxSupported = sdk->enhancedImaging.isCurrentSemanticSegmentationModelBoundingBoxSupported();
+    std::cout << "Per-instance bounding boxes supported by current model: " << (isBBoxSupported ? "yes" : "no") << std::endl;
+
     // Create windows
     cv::namedWindow("Segmentation & Camera Overlay", cv::WINDOW_AUTOSIZE);
     cv::namedWindow("Depth Aligned Segmentation", cv::WINDOW_AUTOSIZE);
@@ -333,6 +379,7 @@ int main(int argc, const char* argv[]) {
     std::cout << "\nControls:" << std::endl;
     std::cout << "  ESC - Exit" << std::endl;
     std::cout << "  'm' - Switch between default and alternative model" << std::endl;
+    std::cout << "  'b' - Toggle detection bounding box display (if supported by the current model)" << std::endl;
     std::cout << "  Mouse hover - Show object contours and labels (in merged segmentation & camera overlay)" << std::endl;
 
     size_t frameCount = 0;
@@ -380,7 +427,11 @@ int main(int argc, const char* argv[]) {
                     printLabelInfo(labelSetName, labelInfo);
                     generateClassColors(labelInfo.label_count);
                 }
-                
+
+                // The bbox capability tracks the active model, so re-query it after the switch
+                isBBoxSupported = sdk->enhancedImaging.isCurrentSemanticSegmentationModelBoundingBoxSupported();
+                std::cout << "Per-instance bounding boxes supported by current model: " << (isBBoxSupported ? "yes" : "no") << std::endl;
+
                 // Show success message briefly
                 modelSwitchStatus = "Model switch completed successfully!";
                 if (hasValidFrames) {
@@ -409,15 +460,33 @@ int main(int argc, const char* argv[]) {
             modelSwitchStatus = "";
         }
 
+        // Handle bounding box display toggle
+        if (key == 'b' || key == 'B') {
+            showBoundingBoxes = !showBoundingBoxes;
+            std::cout << "Bounding box display: " << (showBoundingBoxes ? "ON" : "OFF") << std::endl;
+        }
+
         // Wait for next frame
         if (!sdk->enhancedImaging.waitSemanticSegmentationNextFrame(1000)) {
             continue;
         }
 
         // Peek segmentation frame
+        // When the current model outputs bounding boxes, fetch the frame and the boxes in one atomic
+        // call so both are guaranteed to come from the SAME frame (two separate peeks could mix frames)
         RemoteEnhancedImagingFrame segFrame;
+        slamtec_aurora_sdk_semantic_segmentation_bounding_box_info_t bboxInfo;
+        bboxInfo.bounding_box_count = 0;
         slamtec_aurora_sdk_errorcode_t errorCode;
-        if (!sdk->enhancedImaging.peekSemanticSegmentationFrame(segFrame, &errorCode)) {
+
+        bool peekOK;
+        if (isBBoxSupported) {
+            peekOK = sdk->enhancedImaging.peekSemanticSegmentationFrameWithBoundingBoxes(segFrame, bboxInfo, &errorCode);
+        } else {
+            peekOK = sdk->enhancedImaging.peekSemanticSegmentationFrame(segFrame, &errorCode);
+        }
+
+        if (!peekOK) {
             if (errorCode != SLAMTEC_AURORA_SDK_ERRORCODE_NOT_READY) {
                 std::cerr << "Failed to peek segmentation frame, error code: " << errorCode << std::endl;
             }
@@ -447,16 +516,27 @@ int main(int argc, const char* argv[]) {
             
             // Create optimized camera overlay (pre-computed base)
             currentOverlayBase = createCameraOverlay(currentCameraImage, currentColorizedSegMap);
-            
+
+            // Draw the per-instance detection bounding boxes of this frame
+            if (isBBoxSupported && showBoundingBoxes) {
+                drawBoundingBoxes(currentOverlayBase, bboxInfo);
+            }
+
             // Add frame info to base overlay
-            std::string frameInfo = "Frame: " + std::to_string(frameCount) + 
+            std::string frameInfo = "Frame: " + std::to_string(frameCount) +
                                   " | Model: " + (isUsingAlternativeModel ? "Alt" : "Default");
-            cv::putText(currentOverlayBase, frameInfo, cv::Point(10, currentOverlayBase.rows - 10), 
+            if (isBBoxSupported) {
+                frameInfo += " | Boxes: " + std::to_string(bboxInfo.bounding_box_count);
+            }
+            cv::putText(currentOverlayBase, frameInfo, cv::Point(10, currentOverlayBase.rows - 10),
                        cv::FONT_HERSHEY_SIMPLEX, 0.5, cv::Scalar(255, 255, 255), 1);
-            
+
             // Add control instructions
-            std::string controlText = "'m' - Switch between default and alternative model";
-            cv::putText(currentOverlayBase, controlText, cv::Point(10, currentOverlayBase.rows - 30), 
+            std::string controlText = "'m' - switch model";
+            if (isBBoxSupported) {
+                controlText += " | 'b' - toggle boxes";
+            }
+            cv::putText(currentOverlayBase, controlText, cv::Point(10, currentOverlayBase.rows - 30),
                        cv::FONT_HERSHEY_SIMPLEX, 0.5, cv::Scalar(255, 255, 255), 1);
 
             // Initial display (mouse callback will handle updates)

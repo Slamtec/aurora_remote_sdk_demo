@@ -1,9 +1,11 @@
-/* 
+/*
  *  SLAMTEC AURORA DEMO
  *  This demo shows how to continuously monitor device basic information
  *  Features include:
  *  - Retrieve device name, serial number, firmware/hardware versions
  *  - Monitor device model, feature set, and uptime
+ *  - Decode the device feature bitmaps into human readable capability list
+ *  - Monitor device status events (loop closure, tracking, mapping/localization mode changes, ...)
  *  - Continuous real-time updates in console
  *  - Clean formatted output with timestamps
  */
@@ -16,6 +18,9 @@
 #include <iomanip>
 #include <sstream>
 #include <cstring>
+#include <deque>
+#include <mutex>
+#include <vector>
 
 #include "aurora_pubsdk_inc.h"
 
@@ -65,6 +70,59 @@ static std::string getCurrentTimestamp() {
     return ss.str();
 }
 
+static std::string deviceStatusToString(slamtec_aurora_sdk_device_status_t status) {
+    switch (status) {
+        case SLAMTEC_AURORA_SDK_DEVICE_INITED: return "DEVICE_INITED";
+        case SLAMTEC_AURORA_SDK_DEVICE_INIT_FAILED: return "DEVICE_INIT_FAILED";
+        case SLAMTEC_AURORA_SDK_DEVICE_LOOP_CLOSURE: return "LOOP_CLOSURE";
+        case SLAMTEC_AURORA_SDK_DEVICE_OPTIMIZATION_COMPLETED: return "OPTIMIZATION_COMPLETED";
+        case SLAMTEC_AURORA_SDK_DEVICE_TRACKING_LOST: return "TRACKING_LOST";
+        case SLAMTEC_AURORA_SDK_DEVICE_TRACKING_RECOVERED: return "TRACKING_RECOVERED";
+        case SLAMTEC_AURORA_SDK_DEVICE_MAP_UPDATED: return "MAP_UPDATED";
+        case SLAMTEC_AURORA_SDK_DEVICE_MAP_CLEARED: return "MAP_CLEARED";
+        case SLAMTEC_AURORA_SDK_DEVICE_MAP_SWITCHED: return "MAP_SWITCHED";
+        case SLAMTEC_AURORA_SDK_DEVICE_MAP_LOADING_STARTED: return "MAP_LOADING_STARTED";
+        case SLAMTEC_AURORA_SDK_DEVICE_MAP_SAVING_STARTED: return "MAP_SAVING_STARTED";
+        case SLAMTEC_AURORA_SDK_DEVICE_MAP_LOADING_COMPLETED: return "MAP_LOADING_COMPLETED";
+        case SLAMTEC_AURORA_SDK_DEVICE_MAP_SAVING_COMPLETED: return "MAP_SAVING_COMPLETED";
+        case SLAMTEC_AURORA_SDK_DEVICE_RELOCALIZATION_SUCCESS: return "RELOCALIZATION_SUCCESS";
+        case SLAMTEC_AURORA_SDK_DEVICE_RELOCALIZATION_FAILED: return "RELOCALIZATION_FAILED";
+        case SLAMTEC_AURORA_SDK_DEVICE_RELOCALIZATION_CANCELLED: return "RELOCALIZATION_CANCELLED";
+        case SLAMTEC_AURORA_SDK_DEVICE_RELOCALIZATION_STARTED: return "RELOCALIZATION_STARTED";
+        // new device status events since SDK 2.2
+        case SLAMTEC_AURORA_SDK_DEVICE_TRACKING_ON_TRACKED_MAP: return "TRACKING_ON_TRACKED_MAP";
+        case SLAMTEC_AURORA_SDK_DEVICE_MAPPING_MODE_ENTERED: return "MAPPING_MODE_ENTERED";
+        case SLAMTEC_AURORA_SDK_DEVICE_LOCALIZATION_MODE_ENTERED: return "LOCALIZATION_MODE_ENTERED";
+        // the POI set changed on the device: clients caching POI data should refresh
+        case SLAMTEC_AURORA_SDK_DEVICE_POI_UPDATED: return "POI_UPDATED";
+        // the device brought a newly optimized configuration online: clients caching the
+        // device configuration should re-read it
+        case SLAMTEC_AURORA_SDK_DEVICE_CONFIGURATION_OPTIMIZED: return "CONFIGURATION_OPTIMIZED";
+        default: return "UNKNOWN(" + std::to_string(status) + ")";
+    }
+}
+
+// Recent device status events reported via the listener callback
+struct DeviceStatusEvent {
+    std::string wallTime;
+    slamtec_aurora_sdk_device_status_t status;
+};
+
+static std::mutex gEventMutex;
+static std::deque<DeviceStatusEvent> gRecentEvents;
+static const size_t MAX_RECENT_EVENTS = 8;
+
+class DeviceEventListener : public RemoteSDKListener {
+public:
+    virtual void onDeviceStatusChanged(uint64_t timestamp_ns, slamtec_aurora_sdk_device_status_t status) override {
+        std::lock_guard<std::mutex> lock(gEventMutex);
+        gRecentEvents.push_back(DeviceStatusEvent{ getCurrentTimestamp(), status });
+        while (gRecentEvents.size() > MAX_RECENT_EVENTS) {
+            gRecentEvents.pop_front();
+        }
+    }
+};
+
 static std::string formatUptime(uint64_t uptimeUs) {
     uint64_t seconds = uptimeUs / 1000000;  // Convert microseconds to seconds
     uint64_t minutes = seconds / 60;
@@ -93,41 +151,94 @@ static std::string formatUptime(uint64_t uptimeUs) {
 
 
 
+static std::string joinFeatureNames(const std::vector<std::string>& names) {
+    if (names.empty()) {
+        return "(none)";
+    }
+    std::string result;
+    for (size_t i = 0; i < names.size(); ++i) {
+        if (i) result += ", ";
+        result += names[i];
+    }
+    return result;
+}
+
+static std::string formatBitmap(uint64_t bitmap, const std::vector<std::string>& names) {
+    std::stringstream ss;
+    ss << "0x" << std::hex << bitmap << std::dec << " (" << joinFeatureNames(names) << ")";
+    return ss.str();
+}
+
 static void printDeviceInfo(const rp::standalone::aurora::RemoteDeviceBasicInfo& deviceInfo, int updateCount) {
     // Clear screen for clean output (works on most terminals)
     std::cout << "\033[2J\033[H";
-    
+
     std::cout << "==================== AURORA DEVICE MONITOR ====================" << std::endl;
     std::cout << "Timestamp: " << getCurrentTimestamp() << " | Update #" << updateCount << std::endl;
     std::cout << "=================================================================" << std::endl;
-    
-    std::cout << std::left << std::setw(20) << "Device Name:" 
+
+    std::cout << std::left << std::setw(20) << "Device Name:"
               << std::string(deviceInfo.device_name) << std::endl;
-    
-    std::cout << std::left << std::setw(20) << "Serial Number:" 
+
+    std::cout << std::left << std::setw(20) << "Serial Number:"
               << deviceInfo.getDeviceSerialNumberString() << std::endl;
-    
-    std::cout << std::left << std::setw(20) << "Device Model:" 
+
+    std::cout << std::left << std::setw(20) << "Device Model:"
               << deviceInfo.getDeviceModelString() << std::endl;
-    
-    std::cout << std::left << std::setw(20) << "Firmware Version:" 
+
+    std::cout << std::left << std::setw(20) << "Firmware Version:"
               << std::string(deviceInfo.firmware_version_string) << std::endl;
-    
-    std::cout << std::left << std::setw(20) << "Firmware Build:" 
+
+    std::cout << std::left << std::setw(20) << "Firmware Build:"
               << std::string(deviceInfo.firmware_build_date) << " " << std::string(deviceInfo.firmware_build_time) << std::endl;
-    
-    std::cout << std::left << std::setw(20) << "HW Features:" 
-              << deviceInfo.hwfeature_bitmaps << std::endl;
-    
-    std::cout << std::left << std::setw(20) << "Sensing Features:" 
-              << deviceInfo.sensing_feature_bitmaps << std::endl;
-    
-    std::cout << std::left << std::setw(20) << "SW Features:" 
-              << deviceInfo.swfeature_bitmaps << std::endl;
-    
-    std::cout << std::left << std::setw(20) << "Device Uptime:" 
+
+    // Decode the feature bitmaps into human readable capability names
+    std::vector<std::string> hwFeatures;
+    if (deviceInfo.hwfeature_bitmaps & SLAMTEC_AURORA_SDK_HW_FEATURE_BIT_2D_LIDAR) hwFeatures.push_back("2D LIDAR");
+    if (deviceInfo.hwfeature_bitmaps & SLAMTEC_AURORA_SDK_HW_FEATURE_BIT_IMU) hwFeatures.push_back("IMU");
+    if (deviceInfo.hwfeature_bitmaps & SLAMTEC_AURORA_SDK_HW_FEATURE_BIT_CAMERA_COLOR_MODE) hwFeatures.push_back("Color Camera");
+    if (slamtec_aurora_sdk_device_is_high_resolution_supported(&deviceInfo)) hwFeatures.push_back("High-Res Camera Stream");
+
+    std::vector<std::string> sensingFeatures;
+    if (deviceInfo.sensing_feature_bitmaps & SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_VIO) sensingFeatures.push_back("VIO");
+    if (deviceInfo.sensing_feature_bitmaps & SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_SPARSE_MAPPING) sensingFeatures.push_back("Sparse Mapping");
+    if (deviceInfo.sensing_feature_bitmaps & SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_LOOP_CLOSURE) sensingFeatures.push_back("Loop Closure");
+    if (deviceInfo.sensing_feature_bitmaps & SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_LOCALIZATION) sensingFeatures.push_back("Localization");
+    if (deviceInfo.sensing_feature_bitmaps & SLAMTEC_AURORA_SDK_SENSING_FEATURE_BIT_VSLAM_GLOBAL_LOCALIZATION) sensingFeatures.push_back("Global Localization");
+    if (deviceInfo.isSupportDepthCamera()) sensingFeatures.push_back("Depth Camera");
+    if (deviceInfo.isSupportSemanticSegmentation()) sensingFeatures.push_back("Semantic Segmentation");
+
+    std::vector<std::string> swFeatures;
+    if (deviceInfo.isSupportCameraPreviewStream()) swFeatures.push_back("Camera Preview Stream");
+    if (deviceInfo.isSupportPersistenceMap()) swFeatures.push_back("Persistence Map");
+    if (deviceInfo.isSupportDashCam()) swFeatures.push_back("DashCam");
+
+    std::cout << std::left << std::setw(20) << "HW Features:"
+              << formatBitmap(deviceInfo.hwfeature_bitmaps, hwFeatures) << std::endl;
+
+    std::cout << std::left << std::setw(20) << "Sensing Features:"
+              << formatBitmap(deviceInfo.sensing_feature_bitmaps, sensingFeatures) << std::endl;
+
+    std::cout << std::left << std::setw(20) << "SW Features:"
+              << formatBitmap(deviceInfo.swfeature_bitmaps, swFeatures) << std::endl;
+
+    std::cout << std::left << std::setw(20) << "Device Uptime:"
               << formatUptime(deviceInfo.device_uptime_us) << std::endl;
-    
+
+    // Show recent device status events received via the listener callback
+    std::cout << "=================================================================" << std::endl;
+    std::cout << "Recent Device Status Events:" << std::endl;
+    {
+        std::lock_guard<std::mutex> lock(gEventMutex);
+        if (gRecentEvents.empty()) {
+            std::cout << "  (no events received yet)" << std::endl;
+        } else {
+            for (const auto& event : gRecentEvents) {
+                std::cout << "  [" << event.wallTime << "] " << deviceStatusToString(event.status) << std::endl;
+            }
+        }
+    }
+
     std::cout << "=================================================================" << std::endl;
     std::cout << "Press Ctrl+C to exit..." << std::endl;
 }
@@ -173,7 +284,9 @@ int main(int argc, const char* argv[]) {
     std::cout << "Aurora Device Info Monitor" << std::endl;
     std::cout << "==========================" << std::endl;
 
-    RemoteSDK * sdk = RemoteSDK::CreateSession();
+    // Create the session with a listener to receive device status events
+    DeviceEventListener listener;
+    RemoteSDK * sdk = RemoteSDK::CreateSession(&listener);
     if (sdk == nullptr) {
         std::cerr << "Failed to create session" << std::endl;
         return 1;

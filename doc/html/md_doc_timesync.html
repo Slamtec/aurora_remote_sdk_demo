@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -97,12 +97,12 @@ $(document).ready(function(){initNavTree('md_doc_timesync.html',''); initResizab
 <div class="title">Time Synchronization Tutorial </div>  </div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1><a class="anchor" id="autotoc_md56"></a>
+<div class="textblock"><h1><a class="anchor" id="autotoc_md174"></a>
 Overview</h1>
 <p>The Aurora Remote SDK provides a time synchronization feature that allows your application to accurately translate timestamps from the Aurora device's time domain to your local machine's time domain. This is essential for applications that need to correlate Aurora sensor data (like camera frames, IMU data) with local system events or timestamps.</p>
-<h1><a class="anchor" id="autotoc_md57"></a>
+<h1><a class="anchor" id="autotoc_md175"></a>
 How It Works</h1>
-<h2><a class="anchor" id="autotoc_md58"></a>
+<h2><a class="anchor" id="autotoc_md176"></a>
 Basic Principle</h2>
 <p>The time synchronization uses a <b>Network Time Protocol (NTP)</b>-like approach:</p>
 <ol type="1">
@@ -112,7 +112,7 @@ Basic Principle</h2>
 <li><b>Outlier Rejection</b>: Statistical outlier detection ensures that network jitter doesn't affect accuracy.</li>
 <li><b>Continuous Synchronization</b>: The client continuously updates the synchronization in the background to maintain accuracy even with clock drift.</li>
 </ol>
-<h2><a class="anchor" id="autotoc_md59"></a>
+<h2><a class="anchor" id="autotoc_md177"></a>
 Key Features</h2>
 <ul>
 <li><b>Automatic Configuration</b>: Default settings work well for most use cases</li>
@@ -120,19 +120,19 @@ Key Features</h2>
 <li><b>Background Synchronization</b>: Once initialized, synchronization continues automatically</li>
 <li><b>Multiple Time Domains</b>: Supports both steady clock (monotonic) and wall clock (system time)</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md60"></a>
+<h1><a class="anchor" id="autotoc_md178"></a>
 Quick Start Guide</h1>
-<h2><a class="anchor" id="autotoc_md61"></a>
+<h2><a class="anchor" id="autotoc_md179"></a>
 Step 1: Include the Header</h2>
 <p>For C++ applications: </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;aurora_pubsdk_inc.h&quot;</span></div>
 <div class="line"><span class="keyword">using namespace </span>rp::standalone::aurora;</div>
 </div><!-- fragment --><p>For C applications: </p><div class="fragment"><div class="line"><span class="preprocessor">#include &quot;aurora_pubsdk_inc.h&quot;</span></div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md62"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md180"></a>
 Step 2: Create and Configure Client</h2>
-<h3><a class="anchor" id="autotoc_md63"></a>
+<h3><a class="anchor" id="autotoc_md181"></a>
 C++ API (Recommended)</h3>
 <div class="fragment"><div class="line"><span class="comment">// Create time sync client (using steady clock)</span></div>
-<div class="line"><a class="code" href="classRemoteTimeSyncClient.html">RemoteTimeSyncClient</a> client(<a class="code" href="group__Cxx__TimeSyncUtility__Operations.html#gga22f1d2779692142d6e3ad695e65892dfa7ed37f043985790299f6be09092bbdf7">TimeSyncDomain::STEADY_CLOCK</a>);</div>
+<div class="line">RemoteTimeSyncClient client(TimeSyncDomain::STEADY_CLOCK);</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Connect to Aurora device</span></div>
 <div class="line"><span class="keywordflow">if</span> (!client.connect(<span class="stringliteral">&quot;192.168.1.100&quot;</span>, 9527)) {</div>
@@ -141,7 +141,7 @@ C++ API (Recommended)</h3>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Get default options (already optimized for most use cases)</span></div>
-<div class="line"><span class="keyword">auto</span> options = <a class="code" href="structTimeSyncOptions.html#ad473da34d56c7e867fc1ea76b0f8635c">TimeSyncOptions::getDefaults</a>();</div>
+<div class="line"><span class="keyword">auto</span> options = TimeSyncOptions::getDefaults();</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Optional: Customize specific parameters if needed</span></div>
 <div class="line"><span class="comment">// options.synchronization_interval_ms = 500;  // Sample interval</span></div>
@@ -162,7 +162,7 @@ C++ API (Recommended)</h3>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line">std::cout &lt;&lt; <span class="stringliteral">&quot;Time synchronization established!&quot;</span> &lt;&lt; std::endl;</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md64"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md182"></a>
 C API</h3>
 <div class="fragment"><div class="line"><a class="code" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> err;</div>
 <div class="line"> </div>
@@ -190,10 +190,10 @@ C API</h3>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line">printf(<span class="stringliteral">&quot;Time synchronization established!\n&quot;</span>);</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md65"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md183"></a>
 Step 3: Translate Timestamps</h2>
 <p>Once synchronized, you can translate Aurora timestamps to your local time domain:</p>
-<h3><a class="anchor" id="autotoc_md66"></a>
+<h3><a class="anchor" id="autotoc_md184"></a>
 C++ API</h3>
 <div class="fragment"><div class="line"><span class="comment">// Aurora timestamp from sensor data (in nanoseconds)</span></div>
 <div class="line">uint64_t aurora_timestamp_ns = 123456789000000ULL;</div>
@@ -206,7 +206,7 @@ C++ API</h3>
 <div class="line">} <span class="keywordflow">else</span> {</div>
 <div class="line">    std::cerr &lt;&lt; <span class="stringliteral">&quot;Translation failed - not synchronized&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md67"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md185"></a>
 C API</h3>
 <div class="fragment"><div class="line">uint64_t aurora_timestamp_ns = 123456789000000ULL;</div>
 <div class="line">uint64_t client_timestamp_ns;</div>
@@ -218,19 +218,19 @@ C API</h3>
 <div class="line">    printf(<span class="stringliteral">&quot;Aurora time: %llu ns\n&quot;</span>, aurora_timestamp_ns);</div>
 <div class="line">    printf(<span class="stringliteral">&quot;Client time: %llu ns\n&quot;</span>, client_timestamp_ns);</div>
 <div class="line">}</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md68"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md186"></a>
 Step 4: Monitor Quality (Optional)</h2>
 <p>You can check the synchronization quality:</p>
-<h3><a class="anchor" id="autotoc_md69"></a>
+<h3><a class="anchor" id="autotoc_md187"></a>
 C++ API</h3>
-<div class="fragment"><div class="line"><a class="code" href="structTimeSyncQuality.html">TimeSyncQuality</a> quality;</div>
+<div class="fragment"><div class="line">TimeSyncQuality quality;</div>
 <div class="line"><span class="keywordflow">if</span> (client.getQuality(&amp;quality)) {</div>
 <div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;Synchronization Quality:&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;  RMSE: &quot;</span> &lt;&lt; quality.<a class="code" href="structTimeSyncQuality.html#ad6b809f2fc8582206cb6754582975417">rmse_ms</a> &lt;&lt; <span class="stringliteral">&quot; ms&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;  Max Error: &quot;</span> &lt;&lt; quality.<a class="code" href="structTimeSyncQuality.html#a40fabc9e8698f035d530c1883816fda6">max_error_ms</a> &lt;&lt; <span class="stringliteral">&quot; ms&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;  Samples: &quot;</span> &lt;&lt; quality.<a class="code" href="structTimeSyncQuality.html#ae3c7b912babcb569cc3bfdcf6afb7371">sample_count</a> &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;  RMSE: &quot;</span> &lt;&lt; quality.rmse_ms &lt;&lt; <span class="stringliteral">&quot; ms&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;  Max Error: &quot;</span> &lt;&lt; quality.max_error_ms &lt;&lt; <span class="stringliteral">&quot; ms&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;  Samples: &quot;</span> &lt;&lt; quality.sample_count &lt;&lt; std::endl;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md70"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md188"></a>
 C API</h3>
 <div class="fragment"><div class="line"><a class="code" href="structslamtec__aurora__sdk__timesync__quality__t.html">slamtec_aurora_sdk_timesync_quality_t</a> quality;</div>
 <div class="line">err = <a class="code" href="group__Utility__Functions.html#gad1889e7a8d06e2c31f0275389ecb1ada">slamtec_aurora_sdk_timesync_get_quality</a>(client, &amp;quality);</div>
@@ -238,18 +238,18 @@ C API</h3>
 <div class="line">    printf(<span class="stringliteral">&quot;RMSE: %.3f ms\n&quot;</span>, quality.<a class="code" href="structslamtec__aurora__sdk__timesync__quality__t.html#a606e3c3ac9fa649220d4935b26ba33f4">rmse_ms</a>);</div>
 <div class="line">    printf(<span class="stringliteral">&quot;Max Error: %.3f ms\n&quot;</span>, quality.<a class="code" href="structslamtec__aurora__sdk__timesync__quality__t.html#a8893060e7bab32cb52e14fac9ee0f6a9">max_error_ms</a>);</div>
 <div class="line">}</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md71"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md189"></a>
 Step 5: Cleanup</h2>
-<h3><a class="anchor" id="autotoc_md72"></a>
+<h3><a class="anchor" id="autotoc_md190"></a>
 C++ API</h3>
 <div class="fragment"><div class="line"><span class="comment">// Stop synchronization (optional - destructor handles this)</span></div>
 <div class="line">client.stop();</div>
 <div class="line"><span class="comment">// Client automatically destroyed when going out of scope</span></div>
-</div><!-- fragment --><h3><a class="anchor" id="autotoc_md73"></a>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md191"></a>
 C API</h3>
 <div class="fragment"><div class="line"><span class="comment">// Destroy client</span></div>
 <div class="line"><a class="code" href="group__Utility__Functions.html#gabae2c5ec1d7e47f9751a77d05de022fa">slamtec_aurora_sdk_timesync_destroy_instance</a>(client);</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md74"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md192"></a>
 Complete Example</h1>
 <p>Here's a complete working example:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;aurora_pubsdk_inc.h&quot;</span></div>
@@ -262,7 +262,7 @@ Complete Example</h1>
 <div class="line"><span class="keywordtype">int</span> main() {</div>
 <div class="line">    <span class="keywordflow">try</span> {</div>
 <div class="line">        <span class="comment">// Create and connect</span></div>
-<div class="line">        <a class="code" href="classRemoteTimeSyncClient.html">RemoteTimeSyncClient</a> client(<a class="code" href="group__Cxx__TimeSyncUtility__Operations.html#gga22f1d2779692142d6e3ad695e65892dfa7ed37f043985790299f6be09092bbdf7">TimeSyncDomain::STEADY_CLOCK</a>);</div>
+<div class="line">        <a class="code" href="classrp_1_1standalone_1_1aurora_1_1RemoteTimeSyncClient.html">RemoteTimeSyncClient</a> client(<a class="code" href="group__Cxx__TimeSyncUtility__Operations.html#gga7f2b63b95e9e0e80018bb457a6e87eb5a7ed37f043985790299f6be09092bbdf7">TimeSyncDomain::STEADY_CLOCK</a>);</div>
 <div class="line"> </div>
 <div class="line">        <span class="keywordflow">if</span> (!client.connect(<span class="stringliteral">&quot;192.168.1.100&quot;</span>, 9527)) {</div>
 <div class="line">            std::cerr &lt;&lt; <span class="stringliteral">&quot;Connection failed&quot;</span> &lt;&lt; std::endl;</div>
@@ -272,7 +272,7 @@ Complete Example</h1>
 <div class="line">        std::cout &lt;&lt; <span class="stringliteral">&quot;Connected to Aurora device&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line"> </div>
 <div class="line">        <span class="comment">// Use default options (no manual configuration needed!)</span></div>
-<div class="line">        <span class="keyword">auto</span> options = <a class="code" href="structTimeSyncOptions.html#ad473da34d56c7e867fc1ea76b0f8635c">TimeSyncOptions::getDefaults</a>();</div>
+<div class="line">        <span class="keyword">auto</span> options = <a class="code" href="structrp_1_1standalone_1_1aurora_1_1TimeSyncOptions.html#a79cf681375c8bec29df7be001cbbe638">TimeSyncOptions::getDefaults</a>();</div>
 <div class="line">        client.setOptions(options);</div>
 <div class="line"> </div>
 <div class="line">        <span class="comment">// Initialize</span></div>
@@ -289,10 +289,10 @@ Complete Example</h1>
 <div class="line">        std::cout &lt;&lt; <span class="stringliteral">&quot;Synchronized!&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line"> </div>
 <div class="line">        <span class="comment">// Check quality</span></div>
-<div class="line">        <a class="code" href="structTimeSyncQuality.html">TimeSyncQuality</a> quality;</div>
+<div class="line">        <a class="code" href="structrp_1_1standalone_1_1aurora_1_1TimeSyncQuality.html">TimeSyncQuality</a> quality;</div>
 <div class="line">        <span class="keywordflow">if</span> (client.getQuality(&amp;quality)) {</div>
-<div class="line">            std::cout &lt;&lt; <span class="stringliteral">&quot;Quality - RMSE: &quot;</span> &lt;&lt; quality.<a class="code" href="structTimeSyncQuality.html#ad6b809f2fc8582206cb6754582975417">rmse_ms</a></div>
-<div class="line">                      &lt;&lt; <span class="stringliteral">&quot; ms, Samples: &quot;</span> &lt;&lt; quality.<a class="code" href="structTimeSyncQuality.html#ae3c7b912babcb569cc3bfdcf6afb7371">sample_count</a> &lt;&lt; std::endl;</div>
+<div class="line">            std::cout &lt;&lt; <span class="stringliteral">&quot;Quality - RMSE: &quot;</span> &lt;&lt; quality.<a class="code" href="structrp_1_1standalone_1_1aurora_1_1TimeSyncQuality.html#a34c4585f11ea692bf10dccb1ea44cd4d">rmse_ms</a></div>
+<div class="line">                      &lt;&lt; <span class="stringliteral">&quot; ms, Samples: &quot;</span> &lt;&lt; quality.<a class="code" href="structrp_1_1standalone_1_1aurora_1_1TimeSyncQuality.html#a29993e0afd210d915384fbd285c5ac16">sample_count</a> &lt;&lt; std::endl;</div>
 <div class="line">        }</div>
 <div class="line"> </div>
 <div class="line">        <span class="comment">// Example: Translate timestamp from Aurora sensor data</span></div>
@@ -314,7 +314,7 @@ Complete Example</h1>
 <div class="line"> </div>
 <div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md75"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md193"></a>
 Configuration Options</h1>
 <p>While the default options work well for most cases, you can customize if needed:</p>
 <table class="markdownTable">
@@ -333,7 +333,7 @@ Configuration Options</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>initialize_timeout_ms</code> </td><td class="markdownTableBodyNone">15000 </td><td class="markdownTableBodyNone">Timeout for initialization  </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md76"></a>
+<h1><a class="anchor" id="autotoc_md194"></a>
 Best Practices</h1>
 <ol type="1">
 <li><b>Use Default Options</b>: The defaults are optimized for typical network conditions. Only customize if you have specific requirements.</li>
@@ -346,52 +346,51 @@ Best Practices</h1>
 </ul>
 </li>
 </ol>
-<h1><a class="anchor" id="autotoc_md77"></a>
+<h1><a class="anchor" id="autotoc_md195"></a>
 Troubleshooting</h1>
-<h2><a class="anchor" id="autotoc_md78"></a>
+<h2><a class="anchor" id="autotoc_md196"></a>
 Initialization Fails</h2>
 <ul>
 <li>Verify the Aurora device is reachable at the specified IP and port</li>
 <li>Check that the time sync server is running on the Aurora device (default port: 9527)</li>
 <li>Ensure network latency is reasonable (&lt; 100ms RTT recommended)</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md79"></a>
+<h2><a class="anchor" id="autotoc_md197"></a>
 Poor Synchronization Quality</h2>
 <ul>
 <li>Check network stability - high jitter affects accuracy</li>
 <li>Verify the device and client clocks are not drifting excessively</li>
 <li>Consider increasing <code>sample_window_size</code> for more stable estimates</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md80"></a>
+<h2><a class="anchor" id="autotoc_md198"></a>
 Translation Returns Error</h2>
 <ul>
 <li>Ensure <code>isSynchronized()</code> returns true before translating</li>
 <li>Verify the Aurora timestamp is valid and in the expected range</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md81"></a>
+<h1><a class="anchor" id="autotoc_md199"></a>
 Support</h1>
 <p>For more information, refer to the Aurora Remote SDK documentation or contact SLAMTEC technical support. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
+<div class="ttc" id="astructrp_1_1standalone_1_1aurora_1_1TimeSyncQuality_html_a34c4585f11ea692bf10dccb1ea44cd4d"><div class="ttname"><a href="structrp_1_1standalone_1_1aurora_1_1TimeSyncQuality.html#a34c4585f11ea692bf10dccb1ea44cd4d">rp::standalone::aurora::TimeSyncQuality::rmse_ms</a></div><div class="ttdeci">double rmse_ms</div><div class="ttdoc">Root mean square error (milliseconds)</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:90</div></div>
+<div class="ttc" id="aclassrp_1_1standalone_1_1aurora_1_1RemoteTimeSyncClient_html"><div class="ttname"><a href="classrp_1_1standalone_1_1aurora_1_1RemoteTimeSyncClient.html">rp::standalone::aurora::RemoteTimeSyncClient</a></div><div class="ttdoc">Remote time synchronization client (C++ wrapper)</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:145</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_gadc352b7fe8a4c58f64369ef88345c902"><div class="ttname"><a href="group__Utility__Functions.html#gadc352b7fe8a4c58f64369ef88345c902">slamtec_aurora_sdk_timesync_get_default_options</a></div><div class="ttdeci">void AURORA_SDK_API slamtec_aurora_sdk_timesync_get_default_options(slamtec_aurora_sdk_timesync_options_t *options_out)</div><div class="ttdoc">Get default time synchronization options.</div></div>
-<div class="ttc" id="astructTimeSyncQuality_html"><div class="ttname"><a href="structTimeSyncQuality.html">TimeSyncQuality</a></div><div class="ttdoc">Time synchronization quality metrics (C++ struct)</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:90</div></div>
+<div class="ttc" id="astructrp_1_1standalone_1_1aurora_1_1TimeSyncQuality_html_a29993e0afd210d915384fbd285c5ac16"><div class="ttname"><a href="structrp_1_1standalone_1_1aurora_1_1TimeSyncQuality.html#a29993e0afd210d915384fbd285c5ac16">rp::standalone::aurora::TimeSyncQuality::sample_count</a></div><div class="ttdeci">uint32_t sample_count</div><div class="ttdoc">Number of samples used.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:96</div></div>
 <div class="ttc" id="astructslamtec__aurora__sdk__timesync__quality__t_html_a606e3c3ac9fa649220d4935b26ba33f4"><div class="ttname"><a href="structslamtec__aurora__sdk__timesync__quality__t.html#a606e3c3ac9fa649220d4935b26ba33f4">slamtec_aurora_sdk_timesync_quality_t::rmse_ms</a></div><div class="ttdeci">double rmse_ms</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_timesync.h:54</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_gad3f88ed43b84d444ae85b83661f24c35"><div class="ttname"><a href="group__Utility__Functions.html#gad3f88ed43b84d444ae85b83661f24c35">slamtec_aurora_sdk_timesync_handle_t</a></div><div class="ttdeci">void * slamtec_aurora_sdk_timesync_handle_t</div><div class="ttdoc">Handle to a time synchronization client instance.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_timesync.h:24</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_ga47fb48eea7fc45756c4ef2f1b164d8ab"><div class="ttname"><a href="group__Utility__Functions.html#ga47fb48eea7fc45756c4ef2f1b164d8ab">slamtec_aurora_sdk_timesync_is_synchronized</a></div><div class="ttdeci">int AURORA_SDK_API slamtec_aurora_sdk_timesync_is_synchronized(slamtec_aurora_sdk_timesync_handle_t handle)</div><div class="ttdoc">Check if time synchronization is established.</div></div>
-<div class="ttc" id="astructTimeSyncQuality_html_a40fabc9e8698f035d530c1883816fda6"><div class="ttname"><a href="structTimeSyncQuality.html#a40fabc9e8698f035d530c1883816fda6">TimeSyncQuality::max_error_ms</a></div><div class="ttdeci">double max_error_ms</div><div class="ttdoc">Maximum absolute error (milliseconds)</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:92</div></div>
 <div class="ttc" id="astructslamtec__aurora__sdk__timesync__quality__t_html_a8893060e7bab32cb52e14fac9ee0f6a9"><div class="ttname"><a href="structslamtec__aurora__sdk__timesync__quality__t.html#a8893060e7bab32cb52e14fac9ee0f6a9">slamtec_aurora_sdk_timesync_quality_t::max_error_ms</a></div><div class="ttdeci">double max_error_ms</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_timesync.h:55</div></div>
+<div class="ttc" id="agroup__Cxx__TimeSyncUtility__Operations_html_gga7f2b63b95e9e0e80018bb457a6e87eb5a7ed37f043985790299f6be09092bbdf7"><div class="ttname"><a href="group__Cxx__TimeSyncUtility__Operations.html#gga7f2b63b95e9e0e80018bb457a6e87eb5a7ed37f043985790299f6be09092bbdf7">rp::standalone::aurora::TimeSyncDomain::STEADY_CLOCK</a></div><div class="ttdeci">@ STEADY_CLOCK</div><div class="ttdoc">Monotonic steady clock.</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_gad1889e7a8d06e2c31f0275389ecb1ada"><div class="ttname"><a href="group__Utility__Functions.html#gad1889e7a8d06e2c31f0275389ecb1ada">slamtec_aurora_sdk_timesync_get_quality</a></div><div class="ttdeci">slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_timesync_get_quality(slamtec_aurora_sdk_timesync_handle_t handle, slamtec_aurora_sdk_timesync_quality_t *quality_out)</div><div class="ttdoc">Get current synchronization quality metrics.</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_gaa28e9d440e732960758152ba596c0b94"><div class="ttname"><a href="group__Utility__Functions.html#gaa28e9d440e732960758152ba596c0b94">slamtec_aurora_sdk_timesync_initialize</a></div><div class="ttdeci">slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_timesync_initialize(slamtec_aurora_sdk_timesync_handle_t handle)</div><div class="ttdoc">Initialize time synchronization with first sync request.</div></div>
+<div class="ttc" id="astructrp_1_1standalone_1_1aurora_1_1TimeSyncQuality_html"><div class="ttname"><a href="structrp_1_1standalone_1_1aurora_1_1TimeSyncQuality.html">rp::standalone::aurora::TimeSyncQuality</a></div><div class="ttdoc">Time synchronization quality metrics (C++ struct)</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:89</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_ggaf83b58c07624e3b3735f8d1d31bd1bdcaddfd0cddbda5ec1aa10b7ae79da3e64a"><div class="ttname"><a href="group__Utility__Functions.html#ggaf83b58c07624e3b3735f8d1d31bd1bdcaddfd0cddbda5ec1aa10b7ae79da3e64a">SLAMTEC_AURORA_SDK_TIMESYNC_DOMAIN_STEADY_CLOCK</a></div><div class="ttdeci">@ SLAMTEC_AURORA_SDK_TIMESYNC_DOMAIN_STEADY_CLOCK</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_timesync.h:31</div></div>
-<div class="ttc" id="astructTimeSyncQuality_html_ad6b809f2fc8582206cb6754582975417"><div class="ttname"><a href="structTimeSyncQuality.html#ad6b809f2fc8582206cb6754582975417">TimeSyncQuality::rmse_ms</a></div><div class="ttdeci">double rmse_ms</div><div class="ttdoc">Root mean square error (milliseconds)</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:91</div></div>
-<div class="ttc" id="astructTimeSyncOptions_html_ad473da34d56c7e867fc1ea76b0f8635c"><div class="ttname"><a href="structTimeSyncOptions.html#ad473da34d56c7e867fc1ea76b0f8635c">TimeSyncOptions::getDefaults</a></div><div class="ttdeci">static TimeSyncOptions getDefaults()</div><div class="ttdoc">Get default options with recommended values.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:49</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_gaf0c399925742068c65500984f78487cf"><div class="ttname"><a href="group__Utility__Functions.html#gaf0c399925742068c65500984f78487cf">slamtec_aurora_sdk_timesync_create_instance</a></div><div class="ttdeci">slamtec_aurora_sdk_timesync_handle_t AURORA_SDK_API slamtec_aurora_sdk_timesync_create_instance(slamtec_aurora_sdk_timesync_domain_t time_domain, slamtec_aurora_sdk_errorcode_t *error_code)</div><div class="ttdoc">Create a time synchronization client instance.</div></div>
-<div class="ttc" id="agroup__Cxx__TimeSyncUtility__Operations_html_gga22f1d2779692142d6e3ad695e65892dfa7ed37f043985790299f6be09092bbdf7"><div class="ttname"><a href="group__Cxx__TimeSyncUtility__Operations.html#gga22f1d2779692142d6e3ad695e65892dfa7ed37f043985790299f6be09092bbdf7">TimeSyncDomain::STEADY_CLOCK</a></div><div class="ttdeci">@ STEADY_CLOCK</div><div class="ttdoc">Monotonic steady clock.</div></div>
 <div class="ttc" id="astructslamtec__aurora__sdk__timesync__quality__t_html"><div class="ttname"><a href="structslamtec__aurora__sdk__timesync__quality__t.html">slamtec_aurora_sdk_timesync_quality_t</a></div><div class="ttdoc">Time synchronization quality metrics.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_timesync.h:53</div></div>
-<div class="ttc" id="aclassRemoteTimeSyncClient_html"><div class="ttname"><a href="classRemoteTimeSyncClient.html">RemoteTimeSyncClient</a></div><div class="ttdoc">Remote time synchronization client (C++ wrapper)</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:146</div></div>
+<div class="ttc" id="astructrp_1_1standalone_1_1aurora_1_1TimeSyncOptions_html_a79cf681375c8bec29df7be001cbbe638"><div class="ttname"><a href="structrp_1_1standalone_1_1aurora_1_1TimeSyncOptions.html#a79cf681375c8bec29df7be001cbbe638">rp::standalone::aurora::TimeSyncOptions::getDefaults</a></div><div class="ttdeci">static TimeSyncOptions getDefaults()</div><div class="ttdoc">Get default options with recommended values.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:48</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_ga317e0c1a7e1eca325bf9c943a948f123"><div class="ttname"><a href="group__Utility__Functions.html#ga317e0c1a7e1eca325bf9c943a948f123">slamtec_aurora_sdk_timesync_connect</a></div><div class="ttdeci">slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_timesync_connect(slamtec_aurora_sdk_timesync_handle_t handle, const char *server_address, uint16_t server_port)</div><div class="ttdoc">Connect to a time synchronization server.</div></div>
-<div class="ttc" id="astructTimeSyncQuality_html_ae3c7b912babcb569cc3bfdcf6afb7371"><div class="ttname"><a href="structTimeSyncQuality.html#ae3c7b912babcb569cc3bfdcf6afb7371">TimeSyncQuality::sample_count</a></div><div class="ttdeci">uint32_t sample_count</div><div class="ttdoc">Number of samples used.</div><div class="ttdef"><b>Definition:</b> slamtec_remote_timesync.hxx:97</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_gae8be34d913f2c24c96e60a3b0673bc5c"><div class="ttname"><a href="group__Utility__Functions.html#gae8be34d913f2c24c96e60a3b0673bc5c">slamtec_aurora_sdk_timesync_translate_timestamp</a></div><div class="ttdeci">slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_timesync_translate_timestamp(slamtec_aurora_sdk_timesync_handle_t handle, uint64_t aurora_timestamp_ns, uint64_t *client_timestamp_ns_out)</div><div class="ttdoc">Translate Aurora timestamp to client time domain.</div></div>
 <div class="ttc" id="agroup__SDK__Basic__Data__Types_html_ga594824a6dfa667c6bdd6c8f95b3a37a3"><div class="ttname"><a href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a></div><div class="ttdeci">uint32_t slamtec_aurora_sdk_errorcode_t</div><div class="ttdoc">The error code value type.</div><div class="ttdef"><b>Definition:</b> aurora_pubsdk_common_def.h:68</div></div>
 <div class="ttc" id="agroup__Utility__Functions_html_gabae2c5ec1d7e47f9751a77d05de022fa"><div class="ttname"><a href="group__Utility__Functions.html#gabae2c5ec1d7e47f9751a77d05de022fa">slamtec_aurora_sdk_timesync_destroy_instance</a></div><div class="ttdeci">void AURORA_SDK_API slamtec_aurora_sdk_timesync_destroy_instance(slamtec_aurora_sdk_timesync_handle_t handle)</div><div class="ttdoc">Destroy a time synchronization client instance.</div></div>

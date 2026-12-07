@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -138,6 +138,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4f0ea40bb0a6acf5a3cf9f8d7759a135"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a4f0ea40bb0a6acf5a3cf9f8d7759a135">getSemanticSegmentationConfig</a> (<a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__config__info.html">slamtec_aurora_sdk_semantic_segmentation_config_info_t</a> &amp;configOut)</td></tr>
 <tr class="memdesc:a4f0ea40bb0a6acf5a3cf9f8d7759a135"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the semantic segmentation config.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a4f0ea40bb0a6acf5a3cf9f8d7759a135">More...</a><br /></td></tr>
 <tr class="separator:a4f0ea40bb0a6acf5a3cf9f8d7759a135"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc38f25dc2434f35e608c72b58b65b3a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#abc38f25dc2434f35e608c72b58b65b3a">isCurrentSemanticSegmentationModelBoundingBoxSupported</a> ()</td></tr>
+<tr class="memdesc:abc38f25dc2434f35e608c72b58b65b3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether the currently-selected semantic segmentation model provides bounding boxes.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#abc38f25dc2434f35e608c72b58b65b3a">More...</a><br /></td></tr>
+<tr class="separator:abc38f25dc2434f35e608c72b58b65b3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a49f4a7cc89834cda9d7c91ba8e210f96"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a49f4a7cc89834cda9d7c91ba8e210f96">waitDepthCameraNextFrame</a> (uint64_t timeout_ms=(uint64_t) -1)</td></tr>
 <tr class="memdesc:a49f4a7cc89834cda9d7c91ba8e210f96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wait for the next depth camera frame.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a49f4a7cc89834cda9d7c91ba8e210f96">More...</a><br /></td></tr>
 <tr class="separator:a49f4a7cc89834cda9d7c91ba8e210f96"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -147,6 +150,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3d4df2af85ddb5e080af126572ed4cb9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a3d4df2af85ddb5e080af126572ed4cb9">peekDepthCameraFrame</a> (<a class="el" href="structrp_1_1standalone_1_1aurora_1_1RemoteEnhancedImagingFrame.html">RemoteEnhancedImagingFrame</a> &amp;frameOut, slamtec_aurora_sdk_depthcam_frame_type_t frame_type=SLAMTEC_AURORA_SDK_DEPTHCAM_FRAME_TYPE_POINT3D, <a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *errcode=nullptr)</td></tr>
 <tr class="memdesc:a3d4df2af85ddb5e080af126572ed4cb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek the next depth camera frame.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a3d4df2af85ddb5e080af126572ed4cb9">More...</a><br /></td></tr>
 <tr class="separator:a3d4df2af85ddb5e080af126572ed4cb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af58371f80eb894fd934712c711a80b55"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#af58371f80eb894fd934712c711a80b55">peekDepthCameraFrameWithConfidence</a> (<a class="el" href="structrp_1_1standalone_1_1aurora_1_1RemoteEnhancedImagingFrame.html">RemoteEnhancedImagingFrame</a> &amp;frameOut, <a class="el" href="structrp_1_1standalone_1_1aurora_1_1RemoteEnhancedImagingFrame.html">RemoteEnhancedImagingFrame</a> &amp;confidenceOut, slamtec_aurora_sdk_depthcam_frame_type_t frame_type=SLAMTEC_AURORA_SDK_DEPTHCAM_FRAME_TYPE_DEPTH_MAP, <a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *errcode=nullptr)</td></tr>
+<tr class="memdesc:af58371f80eb894fd934712c711a80b55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek a depth camera frame together with its per-pixel confidence map, atomically.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#af58371f80eb894fd934712c711a80b55">More...</a><br /></td></tr>
+<tr class="separator:af58371f80eb894fd934712c711a80b55"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0d18b406f19011cba350612d06352455"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a0d18b406f19011cba350612d06352455">peekDepthCameraRelatedRectifiedImage</a> (<a class="el" href="structrp_1_1standalone_1_1aurora_1_1RemoteEnhancedImagingFrame.html">RemoteEnhancedImagingFrame</a> &amp;frameOut, uint64_t timestamp, <a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *errcode=nullptr)</td></tr>
 <tr class="memdesc:a0d18b406f19011cba350612d06352455"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek the related rectified image.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a0d18b406f19011cba350612d06352455">More...</a><br /></td></tr>
 <tr class="separator:a0d18b406f19011cba350612d06352455"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -159,6 +165,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a828d6fd045a9826719dbd2af8ed8571e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a828d6fd045a9826719dbd2af8ed8571e">isSemanticSegmentationAlternativeModel</a> ()</td></tr>
 <tr class="memdesc:a828d6fd045a9826719dbd2af8ed8571e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the semantic segmentation is using alternative model.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a828d6fd045a9826719dbd2af8ed8571e">More...</a><br /></td></tr>
 <tr class="separator:a828d6fd045a9826719dbd2af8ed8571e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8aa4c6f8d4a5d603d394627b285a965b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a8aa4c6f8d4a5d603d394627b285a965b">isDepthCameraPrecisionModeEnabled</a> ()</td></tr>
+<tr class="memdesc:a8aa4c6f8d4a5d603d394627b285a965b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the stereo-depth high-accuracy ("precision") mode is currently enabled.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a8aa4c6f8d4a5d603d394627b285a965b">More...</a><br /></td></tr>
+<tr class="separator:a8aa4c6f8d4a5d603d394627b285a965b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a157b775db2889af0a45aefd5e67a5932"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a157b775db2889af0a45aefd5e67a5932">isDepthCameraConfidenceMapSupported</a> ()</td></tr>
+<tr class="memdesc:a157b775db2889af0a45aefd5e67a5932"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether the connected device's stereo model provides a per-pixel confidence map.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a157b775db2889af0a45aefd5e67a5932">More...</a><br /></td></tr>
+<tr class="separator:a157b775db2889af0a45aefd5e67a5932"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae02fb7426126f0f1c9abc510fa00e5c6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#ae02fb7426126f0f1c9abc510fa00e5c6">getDepthCameraConfidenceThreshold</a> ()</td></tr>
+<tr class="memdesc:ae02fb7426126f0f1c9abc510fa00e5c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the stereo-depth confidence threshold the device is currently applying.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#ae02fb7426126f0f1c9abc510fa00e5c6">More...</a><br /></td></tr>
+<tr class="separator:ae02fb7426126f0f1c9abc510fa00e5c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afc97a9286fe4edc6cebfdc2f4c51332d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#afc97a9286fe4edc6cebfdc2f4c51332d">getSemanticSegmentationLabelSetName</a> (std::string &amp;labelSetName)</td></tr>
 <tr class="memdesc:afc97a9286fe4edc6cebfdc2f4c51332d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the semantic segmentation label set name.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#afc97a9286fe4edc6cebfdc2f4c51332d">More...</a><br /></td></tr>
 <tr class="separator:afc97a9286fe4edc6cebfdc2f4c51332d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -168,6 +183,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af8bab5da5833c2c9aab0f67056e81336"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#af8bab5da5833c2c9aab0f67056e81336">peekSemanticSegmentationFrame</a> (<a class="el" href="structrp_1_1standalone_1_1aurora_1_1RemoteEnhancedImagingFrame.html">RemoteEnhancedImagingFrame</a> &amp;frameOut, <a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *errcode=nullptr)</td></tr>
 <tr class="memdesc:af8bab5da5833c2c9aab0f67056e81336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek the next semantic segmentation frame.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#af8bab5da5833c2c9aab0f67056e81336">More...</a><br /></td></tr>
 <tr class="separator:af8bab5da5833c2c9aab0f67056e81336"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7165cf13c06d0249719306381a205251"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a7165cf13c06d0249719306381a205251">peekSemanticSegmentationFrameWithBoundingBoxes</a> (<a class="el" href="structrp_1_1standalone_1_1aurora_1_1RemoteEnhancedImagingFrame.html">RemoteEnhancedImagingFrame</a> &amp;frameOut, <a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__bounding__box__info.html">slamtec_aurora_sdk_semantic_segmentation_bounding_box_info_t</a> &amp;boundingBoxInfoOut, <a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *errcode=nullptr)</td></tr>
+<tr class="memdesc:a7165cf13c06d0249719306381a205251"><td class="mdescLeft">&#160;</td><td class="mdescRight">Peek the current semantic segmentation frame AND its bounding boxes atomically.  <a href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a7165cf13c06d0249719306381a205251">More...</a><br /></td></tr>
+<tr class="separator:a7165cf13c06d0249719306381a205251"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -254,6 +272,34 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>RemoteSDK</b></td></
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the aligned segmentation map is calculated successfully, false otherwise </dd></dl>
+
+</div>
+</div>
+<a id="ae02fb7426126f0f1c9abc510fa00e5c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae02fb7426126f0f1c9abc510fa00e5c6">&#9670;&nbsp;</a></span>getDepthCameraConfidenceThreshold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int rp::standalone::aurora::EnhancedImaging::getDepthCameraConfidenceThreshold </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the stereo-depth confidence threshold the device is currently applying. </p>
+<dl class="section return"><dt>Returns</dt><dd>The current threshold, 0..255 (the default 1 on devices without confidence support) </dd></dl>
 
 </div>
 </div>
@@ -394,6 +440,90 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>RemoteSDK</b></td></
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the label set name is retrieved successfully, false otherwise </dd></dl>
+
+</div>
+</div>
+<a id="abc38f25dc2434f35e608c72b58b65b3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc38f25dc2434f35e608c72b58b65b3a">&#9670;&nbsp;</a></span>isCurrentSemanticSegmentationModelBoundingBoxSupported()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rp::standalone::aurora::EnhancedImaging::isCurrentSemanticSegmentationModelBoundingBoxSupported </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Check whether the currently-selected semantic segmentation model provides bounding boxes. </p>
+<p>bbox output is a per-model capability: switching the segmentation model (see <a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#a219453b60fdaa1f1653759042a00afe0">RemoteController::requireSemanticSegmentationAlternativeModel</a>) may change the result. </p><dl class="section return"><dt>Returns</dt><dd>True if the current segmentation model outputs per-instance bounding boxes + confidence </dd></dl>
+
+</div>
+</div>
+<a id="a157b775db2889af0a45aefd5e67a5932"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a157b775db2889af0a45aefd5e67a5932">&#9670;&nbsp;</a></span>isDepthCameraConfidenceMapSupported()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rp::standalone::aurora::EnhancedImaging::isDepthCameraConfidenceMapSupported </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Check whether the connected device's stereo model provides a per-pixel confidence map. </p>
+<p>When true, <a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#af58371f80eb894fd934712c711a80b55" title="Peek a depth camera frame together with its per-pixel confidence map, atomically.">peekDepthCameraFrameWithConfidence()</a> can return the map (enable its streaming first via setEnhancedImagingSubscription with SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_DEPTH_CONFIDENCE) and <a class="el" href="classrp_1_1standalone_1_1aurora_1_1RemoteController.html#ae967f35f4dbb0c81e8bc6f0fb41d1349" title="Set the stereo-depth confidence threshold on the remote device.">RemoteController::setStereoDepthConfidenceThreshold()</a> is honoured. </p><dl class="section return"><dt>Returns</dt><dd>True if the confidence map is supported, false otherwise </dd></dl>
+
+</div>
+</div>
+<a id="a8aa4c6f8d4a5d603d394627b285a965b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8aa4c6f8d4a5d603d394627b285a965b">&#9670;&nbsp;</a></span>isDepthCameraPrecisionModeEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rp::standalone::aurora::EnhancedImaging::isDepthCameraPrecisionModeEnabled </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Check if the stereo-depth high-accuracy ("precision") mode is currently enabled. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if the high-accuracy mode is enabled, false otherwise </dd></dl>
 
 </div>
 </div>
@@ -590,6 +720,67 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>RemoteSDK</b></td></
 
 </div>
 </div>
+<a id="af58371f80eb894fd934712c711a80b55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af58371f80eb894fd934712c711a80b55">&#9670;&nbsp;</a></span>peekDepthCameraFrameWithConfidence()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rp::standalone::aurora::EnhancedImaging::peekDepthCameraFrameWithConfidence </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structrp_1_1standalone_1_1aurora_1_1RemoteEnhancedImagingFrame.html">RemoteEnhancedImagingFrame</a> &amp;&#160;</td>
+          <td class="paramname"><em>frameOut</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structrp_1_1standalone_1_1aurora_1_1RemoteEnhancedImagingFrame.html">RemoteEnhancedImagingFrame</a> &amp;&#160;</td>
+          <td class="paramname"><em>confidenceOut</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">slamtec_aurora_sdk_depthcam_frame_type_t&#160;</td>
+          <td class="paramname"><em>frame_type</em> = <code>SLAMTEC_AURORA_SDK_DEPTHCAM_FRAME_TYPE_DEPTH_MAP</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *&#160;</td>
+          <td class="paramname"><em>errcode</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Peek a depth camera frame together with its per-pixel confidence map, atomically. </p>
+<p>The frame and the confidence map are guaranteed to describe the SAME capture &ndash; fetching them with two separate peeks can pair data from different frames.</p>
+<p>confidenceOut comes back empty (image data_size 0) when the device/model publishes no confidence map; check <a class="el" href="classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a157b775db2889af0a45aefd5e67a5932" title="Check whether the connected device&#39;s stereo model provides a per-pixel confidence map.">isDepthCameraConfidenceMapSupported()</a> to know in advance. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">frameOut</td><td>The requested depth camera frame </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">confidenceOut</td><td>The confidence map of the same frame (one uint8 per pixel, gray) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">frame_type</td><td>The frame type, default depth map </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">errcode</td><td>The error code, set to nullptr if not interested </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the frame is retrieved successfully, false otherwise </dd></dl>
+
+</div>
+</div>
 <a id="a0d18b406f19011cba350612d06352455"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0d18b406f19011cba350612d06352455">&#9670;&nbsp;</a></span>peekDepthCameraRelatedRectifiedImage()</h2>
 
@@ -686,6 +877,59 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>RemoteSDK</b></td></
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the next semantic segmentation frame is retrieved successfully, false otherwise </dd></dl>
+
+</div>
+</div>
+<a id="a7165cf13c06d0249719306381a205251"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7165cf13c06d0249719306381a205251">&#9670;&nbsp;</a></span>peekSemanticSegmentationFrameWithBoundingBoxes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rp::standalone::aurora::EnhancedImaging::peekSemanticSegmentationFrameWithBoundingBoxes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structrp_1_1standalone_1_1aurora_1_1RemoteEnhancedImagingFrame.html">RemoteEnhancedImagingFrame</a> &amp;&#160;</td>
+          <td class="paramname"><em>frameOut</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct__slamtec__aurora__sdk__semantic__segmentation__bounding__box__info.html">slamtec_aurora_sdk_semantic_segmentation_bounding_box_info_t</a> &amp;&#160;</td>
+          <td class="paramname"><em>boundingBoxInfoOut</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> *&#160;</td>
+          <td class="paramname"><em>errcode</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Peek the current semantic segmentation frame AND its bounding boxes atomically. </p>
+<p>Both come from the SAME frame — prefer this over peeking the frame and boxes with two separate calls (which can race and mix frames). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">frameOut</td><td>The segmentation frame (class map) </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">boundingBoxInfoOut</td><td>The per-instance bounding boxes of the same frame </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">errcode</td><td>The error code, set to nullptr if not interested </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if a frame is available (box list may be empty), false otherwise </dd></dl>
 
 </div>
 </div>

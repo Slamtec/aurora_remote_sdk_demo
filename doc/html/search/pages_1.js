@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['pose_20augmentation_20tutorial_1736',['Pose Augmentation Tutorial',['../md_doc_pose_augmentation.html',1,'']]]
+  ['high_2dresolution_20image_20streaming_20tutorial_2273',['High-Resolution Image Streaming Tutorial',['../md_doc_highres_image_streaming.html',1,'']]]
 ];

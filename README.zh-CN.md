@@ -19,7 +19,7 @@
 
 ## 用于ROS
 - SLAMTEC官方提供Aurora的ROS包装节点，支持[ROS](https://github.com/Slamtec/aurora_ros) 和 [ROS2](https://github.com/Slamtec/aurora_ros/tree/ros2)。
-- 您可以在SLAMTEC Aurora网站上找到这些包装节点。([ROS Wrapper Nodes](https://developer.slamtec.com/docs/slamware/aurora-ros2-sdk/))
+- 您可以在SLAMTEC Aurora网站上找到这些包装节点。([ROS Wrapper Nodes](https://developer.slamtec.com/docs/slamware/aurora_ros2_sdk/))
 - 一些Aurora特有的功能在ROS包装节点中不受支持，例如自动楼层检测。
 - 如果您想使用Aurora特有的功能，您需要使用Remote SDK。
 
@@ -76,7 +76,20 @@
 
 #### relocalization  
 - 演示如何触发重定位以在已知地图中建立设备位置。
+- 展示位姿更新策略（`ON_TRACK_ONLY`）、建图/定位模式事件以及跟踪工作状态监控（SDK 2.2）。
+- 将逐帧数据流状态与按需跟踪状态快照并排打印（SDK 2.2）。
 - [📖 详细说明](demo/relocalization/README.zh-CN.md)
+
+#### localization_control（SDK 2.2）
+- 原地暂停定位而不丢失地图，并在恢复时选择位姿的重建方式。
+- 将设备位姿强制设置到某个 POI 或字面位姿，并完整观察恢复阶梯的全过程——包括位姿给错的情形。
+- 配置开机自动加载地图后设备所处的启动位姿。
+- [📖 详细说明](demo/localization_control/README.zh-CN.md)
+
+#### poi_manager（SDK 2.2）
+- 管理设备端兴趣点的交互式控制台：新增、查询、改名、移动、删除、批量操作。
+- 客户端缓存控制，以及无需轮询即可上报变化的 POI 更新监视器。
+- [📖 详细说明](demo/poi_manager/README.zh-CN.md)
 
 #### pure_c_demo
 - 不使用 C++ 包装器依赖的纯 C 实现。
@@ -87,12 +100,15 @@
 
 #### depthcam_view
 - 深度相机可视化，具有 3D 点云导出功能。
+- 运行时切换双目深度精度（高精度）模式（SDK 2.2）。
+- 逐像素双目置信度图，与深度帧原子地一并获取，并可实时调整置信度阈值（SDK 2.2）。
 - 需要 OpenCV。
 - [📖 详细说明](demo/depthcam_view/README.zh-CN.md)
 
 #### semantic_segmentation
 ![Semantic Segmentation Demo](res/demo_sematic_seg.gif)
 - 实时语义分割，具有交互式可视化和模型切换。
+- 实例级检测边界框，含类别标签与置信度（SDK 2.2）。
 - 需要 OpenCV。
 - [📖 详细说明](demo/semantic_segmentation/README.zh-CN.md)
 
@@ -106,8 +122,15 @@
 #### frame_preview
 ![frame_preview](res/demo_tracking_prev_full.png)
 - 捕获和显示跟踪帧和原始立体相机图像。
+- 显示跟踪工作状态和当前跟踪地图 ID（SDK 2.2）。
 - 需要 OpenCV。
 - [📖 详细说明](demo/frame_preview/README.zh-CN.md)
+
+#### fullres_preview
+- 流式传输并显示完整传感器分辨率（高分辨率）相机图像（SDK 2.2）。
+- 将跟踪关键点映射到全分辨率图像，并演示高分辨率与标准图像之间的变换 API。
+- 需要 OpenCV 和支持高分辨率图像流的设备。
+- [📖 详细说明](demo/fullres_preview/README.zh-CN.md)
 
 #### lidar_scan_plot
 ![lidar_scan_plot](res/demo.lidar.scan.rendering.gif)  
@@ -131,18 +154,28 @@
 
 #### vslam_map_saveload
 - 用于下载/上传 VSLAM 地图到/从设备的命令行工具。
+- 上传会话选项：加载期间冻结定位，并在指定位姿处恢复跟踪（SDK 2.2）。
 - [📖 详细说明](demo/vslam_map_saveload/README.zh-CN.md)
+
+#### persistence_map（SDK 2.2）
+- 用于管理设备端持久化地图的交互式控制台：列表、保存、加载、删除、重命名。
+- 可配置设备开机时自动加载的地图，以及设备启动后所处的启动位姿。
+- 加载地图时可同时指定跟踪器应在其中恢复的位姿。
+- 通过设备功能位图检测功能可用性。
+- [📖 详细说明](demo/persistence_map/README.zh-CN.md)
 
 
 ### 校准和设备信息演示（SDK 2.0）
 
 #### calibration_exporter
 - 用于导出相机和变换校准数据的命令行工具。
+- 同时导出矫正后双目深度相机标定（R1/P1/Q）（SDK 2.2）。
 - 需要 OpenCV。
 - [📖 详细说明](demo/calibration_exporter/README.zh-CN.md)
 
 #### device_info_monitor
 - 设备基本信息和状态的实时监控。
+- 解码功能位图（持久化地图、行车记录仪、高分辨率相机等），并记录设备状态事件，包括新增的建图/定位模式、POI 变更和配置优化完成事件（SDK 2.2）。
 - [📖 详细说明](demo/device_info_monitor/README.zh-CN.md)
 
 ### 数据集记录演示（SDK 2.0）

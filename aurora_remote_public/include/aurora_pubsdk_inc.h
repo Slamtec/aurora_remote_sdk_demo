@@ -405,8 +405,14 @@ uint64_t AURORA_SDK_API slamtec_aurora_sdk_controller_get_map_point_fetch_flags(
  * @brief Set the raw data subscription
  * @details Ask the controller to subscribe the raw camera image data from the server.
  * @details As the raw image data is not compressed, it may cost a lot of network bandwidth.
+ * @details The raw image stream carries the very frames the device encodes the preview stream
+ *          from, so while it is enabled it also acts as the preview image source: the redundant
+ *          preview stream is suppressed (and restored once the raw subscription is disabled), and
+ *          the raw frames feed slamtec_aurora_sdk_dataprovider_peek_camera_preview_image() and the
+ *          preview image callback. Preview images therefore stay available even for sessions
+ *          created with SLAMTEC_AURORA_SDK_SESSION_FLAG_NO_PREVIEW_IMAGE_SUBSCRIPTION.
  * @ingroup Controller_Operations Controller Operations
- * 
+ *
  * @param handle - the session handle
  * @param enable - non-zero to enable, zero to disable
  */
@@ -421,6 +427,18 @@ slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_set_
  */
 int AURORA_SDK_API slamtec_aurora_sdk_controller_is_raw_data_subscribed(slamtec_aurora_sdk_session_handle_t handle);
 
+/**
+ * @brief Set the full resolution camera image subscription
+ * @details Enable or disable the full resolution camera image stream.
+ * @details When enabled, the device will stream full sensor resolution images (JPEG compressed).
+ * @details Use slamtec_aurora_sdk_dataprovider_peek_camera_fullres_image() to retrieve the images.
+ * @ingroup Controller_Operations Controller Operations
+ *
+ * @param handle - the session handle
+ * @param enable - non-zero to enable, zero to disable
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_set_fullres_image_subscription(slamtec_aurora_sdk_session_handle_t handle, int enable);
 
 /**
  * @brief Set the enhanced imaging subscription
@@ -455,6 +473,32 @@ int AURORA_SDK_API slamtec_aurora_sdk_controller_is_enhanced_imaging_subscribed(
  * @return the error code
  */
 slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_require_semantic_segmentation_alternative_model(slamtec_aurora_sdk_session_handle_t handle, int enable, uint64_t timeout_ms);
+
+/**
+ * @brief Switch the stereo-depth high-accuracy ("precision") mode on the remote device
+ * @details Only takes effect when the device model supports it (see support_precision_mode in
+ *          slamtec_aurora_sdk_depthcam_config_info_t).
+ * @param handle - the session handle
+ * @param enable - non-zero to enable the high-accuracy mode, zero for the standard mode
+ * @param timeout_ms - the timeout in milliseconds
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_set_stereo_depth_precision_mode(slamtec_aurora_sdk_session_handle_t handle, int enable, uint64_t timeout_ms);
+
+/**
+ * @brief Set the stereo-depth confidence threshold on the remote device
+ * @details The device's stereo model masks disparity to 0 wherever the per-pixel confidence is
+ *          below this value. 1 masks only the pixels the model itself rejects, which is the
+ *          historical behaviour; 0 disables masking entirely; higher values keep only confident
+ *          matches. Takes effect on the next frame.
+ * @details Only available when the device model supports it (see support_confidence_map in
+ *          slamtec_aurora_sdk_depthcam_config_info_t); otherwise the call fails.
+ * @param handle - the session handle
+ * @param threshold - the confidence threshold, 0..255
+ * @param timeout_ms - the timeout in milliseconds
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_set_stereo_depth_confidence_threshold(slamtec_aurora_sdk_session_handle_t handle, int threshold, uint64_t timeout_ms);
 
 
 /**
@@ -525,14 +569,110 @@ slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_requ
 /**
  * @brief Require the remote Device to perform local map merge within a specified area
  * @ingroup Controller_Operations Controller Operations
- * 
+ *
  * @param handle - the session handle
  * @param center_pose - the center pose for the search area in SE3 format  
  * @param search_radius - the search radius in meters
  * @param timeout_ms - the timeout in milliseconds
  * @return the error code
  */
+// NOTE: the device-local default-map load (require_local_map_load) is no longer part of the
+// public surface - it is on its way out. Load a map through a storage session started with
+// slamtec_aurora_sdk_mapmanager_start_storage_session_ex, which also carries the session
+// options (freeze during loading, startup pose).
+
 slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_require_local_map_merge(slamtec_aurora_sdk_session_handle_t handle, const slamtec_aurora_sdk_pose_se3_t* center_pose, float search_radius, uint64_t timeout_ms);
+
+/**
+ * @brief Require the remote Device to perform force pose with a pose hint
+ * @ingroup Controller_Operations Controller Operations
+ * @details A force pose is a resume carrying the force-pose recovery: the pose is asserted, then
+ *          verified against the frames that follow. If it does not hold up, the device falls
+ *          through to relocalization and, failing that, reports tracking lost.
+ *
+ * @param handle - the session handle
+ * @param request - the force pose request; zero the structure, then set at least the pose
+ * @param timeout_ms - the timeout in milliseconds
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_require_force_pose(
+    slamtec_aurora_sdk_session_handle_t handle,
+    const slamtec_aurora_sdk_force_pose_request_t* request,
+    uint64_t timeout_ms);
+
+/**
+ * @brief Get the full on-demand tracking status
+ * @ingroup Controller_Operations Controller Operations
+ * @details One query returns the tracking state, the working state (which reports paused
+ *          while localization is frozen or a map load is in progress), the pose recovery
+ *          (force pose) progress and the current map id. Unlike the per-frame tracking info
+ *          stream this stays available while the device is paused, since no frames flow then.
+ * @param handle - the session handle
+ * @param status_out - the tracking status snapshot will be stored in this pointer
+ * @param timeout_ms - the timeout in milliseconds
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_get_tracking_status(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_tracking_status_desc_t* status_out, uint64_t timeout_ms);
+
+/**
+ * @brief Request the remote Device to toggle freeze localization/mapping processing
+ * @ingroup Controller_Operations Controller Operations
+ * @details Resuming through this call uses SLAMTEC_AURORA_SDK_RESUME_RECOVERY_LAST_POSE: it
+ *          resumes at the last pose and seeds nothing. If the device moved while paused,
+ *          expect tracking lost followed by relocalization. Use
+ *          slamtec_aurora_sdk_controller_resume_localization() to choose another recovery.
+ *
+ * @param handle - the session handle
+ * @param freeze - non-zero to freeze, zero to resume
+ * @param timeout_ms - the timeout in milliseconds
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_request_freeze_localization(
+    slamtec_aurora_sdk_session_handle_t handle,
+    int freeze,
+    uint64_t timeout_ms);
+
+/**
+ * @brief Resume (unfreeze) localization, choosing how the pose is re-established
+ * @ingroup Controller_Operations Controller Operations
+ * @details The general form of the resume request. See slamtec_aurora_sdk_resume_recovery_t for
+ *          what each option does. A pose is required for
+ *          SLAMTEC_AURORA_SDK_RESUME_RECOVERY_FORCE_POSE (where it is asserted) and optional for
+ *          SLAMTEC_AURORA_SDK_RESUME_RECOVERY_RELOCALIZE (where it only narrows the first search
+ *          stage); it is ignored for SLAMTEC_AURORA_SDK_RESUME_RECOVERY_LAST_POSE.
+ * @param handle - the session handle
+ * @param options - the resume options; zero the structure, then set the recovery and, when the
+ *                  recovery needs one, the pose together with the HAS_POSE flag
+ * @param timeout_ms - the timeout in milliseconds
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_resume_localization(
+    slamtec_aurora_sdk_session_handle_t handle,
+    const slamtec_aurora_sdk_resume_options_t* options,
+    uint64_t timeout_ms);
+
+/**
+ * @brief Resume (unfreeze) localization with an explicit recovery pose
+ * @ingroup Controller_Operations Controller Operations
+ * @details Leaves the freeze-localization state like requesting freeze=0, but supplies the pose
+ *          (base in world, Twb) the tracker should recover at, overriding the auto-saved
+ *          pre-freeze pose. Use after loading a different map while frozen, when the saved pose
+ *          would be meaningless. On firmware without this extension the pose is ignored and the
+ *          resume behaves like a plain unfreeze.
+ *
+ *          Shorthand for slamtec_aurora_sdk_controller_resume_localization() with
+ *          SLAMTEC_AURORA_SDK_RESUME_RECOVERY_FORCE_POSE. Note the pose is asserted, not
+ *          verified: if it is wrong the device reports tracking lost at it and then
+ *          relocalizes.
+ * @param handle - the session handle
+ * @param resume_pose_twb - the recovery pose (base to world); must not be NULL
+ * @param timeout_ms - the timeout in milliseconds
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_resume_localization_with_pose(
+    slamtec_aurora_sdk_session_handle_t handle,
+    const slamtec_aurora_sdk_pose_se3_t* resume_pose_twb,
+    uint64_t timeout_ms);
 
 
 /**
@@ -664,6 +804,24 @@ slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_controller_requ
  */
 slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_mapmanager_start_storage_session(slamtec_aurora_sdk_session_handle_t handle, const char* map_file_name, slamtec_aurora_sdk_mapstorage_session_type_t session_type, slamtec_aurora_sdk_mapstorage_session_result_callback_t  callback, void * user_data);
 
+/**
+ * @brief Start a map storage session with per-session options
+ * @details Same as slamtec_aurora_sdk_mapmanager_start_storage_session, plus options for
+ * @details UPLOAD (device map load) sessions: freeze localization during the load and/or a
+ * @details recovery pose applied after a successful load. On firmware without the
+ * @details map_load_session_options feature the options are silently ignored.
+ * @ingroup Map_Management Map Management
+ *
+ * @param handle - the session handle
+ * @param map_file_name - the name of the map file to be stored or to be loaded
+ * @param session_type - the type of the map storage session, e.g. Load or Store
+ * @param options - optional session options; NULL behaves like the plain variant
+ * @param callback - the callback function to be called when the map storage session is completed
+ * @param user_data - the user data to be passed to the callback function
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_mapmanager_start_storage_session_ex(slamtec_aurora_sdk_session_handle_t handle, const char* map_file_name, slamtec_aurora_sdk_mapstorage_session_type_t session_type, const slamtec_aurora_sdk_mapstorage_session_options_t* options, slamtec_aurora_sdk_mapstorage_session_result_callback_t  callback, void * user_data);
+
 
 /**
  * @brief Abort the current map storage session
@@ -715,7 +873,15 @@ slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_mapmanager_quer
  */
 slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_get_camera_calibration(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_camera_calibration_t* calibration_out);
 
-
+/**
+ * @brief Get the stereo depth calibration
+ * @details Caller can use this function to get the stereo depth calibration (R1/P1/Q, disparity size, max disparity).
+ * @ingroup DataProvider_Operations Data Provider Operations
+ *
+ * @param handle - the session handle
+ * @param calibration_out - the stereo depth calibration will be stored in this pointer
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_get_stereo_depth_calibration(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_stereo_depth_calib_t* calibration_out);
 
 /**
  * @brief Get the transform calibration
@@ -876,6 +1042,28 @@ slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_ge
  */
 slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_get_augmented_pose(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_pose_se3_t* pose_out, uint64_t* timestamp_ns);
 
+/**
+ * @brief Set the pose update policy
+ * @details Control when pose data is updated. In ON_TRACK_ONLY mode, poses during tracking recovery
+ * @details in localization mode are filtered out.
+ * @ingroup DataProvider_Operations Data Provider Operations
+ *
+ * @param handle - the session handle
+ * @param policy - the pose update policy to set
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_set_pose_update_policy(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_pose_update_policy_t policy);
+
+/**
+ * @brief Get the current pose update policy
+ * @ingroup DataProvider_Operations Data Provider Operations
+ *
+ * @param handle - the session handle
+ * @param policy_out - the current policy will be stored in this pointer
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_get_pose_update_policy(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_pose_update_policy_t* policy_out);
+
 
 /**
  * @brief Get the current mapping flags
@@ -960,6 +1148,71 @@ slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_pe
  * @return the error code
  */
 slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_peek_camera_preview_image(slamtec_aurora_sdk_session_handle_t handle, uint64_t timestamp_ns, slamtec_aurora_sdk_stereo_image_pair_desc_t* desc_out, const slamtec_aurora_sdk_stereo_image_pair_buffer_t* provided_buffer_info, int allow_nearest_frame);
+
+/**
+ * @brief Peek the full resolution camera image
+ * @details Caller can use this function to peek the full resolution camera image.
+ * @details The full resolution image is the raw sensor resolution image, compressed with JPEG.
+ * @ingroup DataProvider_Operations Data Provider Operations
+ *
+ * @param handle - the session handle
+ * @param timestamp_ns - the timestamp in nanoseconds, if set to 0, the function will return the latest image
+ * @param desc_out - the description of the image
+ * @param provided_buffer_info - the buffer information
+ * @param allow_nearest_frame - if true, the function will return the nearest frame if the requested frame is not available
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_peek_camera_fullres_image(slamtec_aurora_sdk_session_handle_t handle, uint64_t timestamp_ns, slamtec_aurora_sdk_stereo_image_pair_desc_t* desc_out, const slamtec_aurora_sdk_stereo_image_pair_buffer_t* provided_buffer_info, int allow_nearest_frame);
+
+/**
+ * @brief Transform keypoints from the standard/preview image space to the full-resolution image space
+ * @details Use this to overlay tracking keypoints (which are reported in the standard/preview image
+ *          space) onto the full-resolution camera image. The transform uses the device's internal
+ *          high-res mapping; the mapping parameters themselves are not exposed.
+ * @details Returns SLAMTEC_AURORA_SDK_ERRORCODE_NOT_READY if the connected device has no valid
+ *          high-resolution mapping (e.g. it does not support high-resolution image output).
+ * @ingroup DataProvider_Operations Data Provider Operations
+ *
+ * @param handle - the session handle
+ * @param preview_keypoints - input keypoints in standard/preview image coordinates
+ * @param fullres_keypoints_out - output buffer (at least keypoint_count entries) for the mapped keypoints; the flags field is preserved
+ * @param keypoint_count - the number of keypoints
+ * @param fullres_image_width - width of the full-resolution image (used by the scale-safeguard path)
+ * @param fullres_image_height - height of the full-resolution image (used by the scale-safeguard path)
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_transform_keypoints_to_fullres(slamtec_aurora_sdk_session_handle_t handle, const slamtec_aurora_sdk_keypoint_t* preview_keypoints, slamtec_aurora_sdk_keypoint_t* fullres_keypoints_out, size_t keypoint_count, uint32_t fullres_image_width, uint32_t fullres_image_height);
+
+/**
+ * @brief Get the high-resolution <-> standard image transform parameters
+ * @details highres = standard*scale + offset ;  standard = (highres - offset)/scale. Describes the
+ *          geometric relation between the standard/preview image and the full-resolution image.
+ *          Returns SLAMTEC_AURORA_SDK_ERRORCODE_NOT_READY if the connected device has no valid mapping.
+ * @ingroup DataProvider_Operations Data Provider Operations
+ *
+ * @param handle - the session handle
+ * @param transform_out - receives the transform parameters
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_get_highres_transform(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_highres_transform_t* transform_out);
+
+/**
+ * @brief Scale a full-resolution camera image down to the standard/preview-resolution image
+ * @details Produces the standard/preview-sized image from a full-resolution image using the device's
+ *          high-resolution mapping (crop + resize). Call once with dst_buffer == NULL to obtain the
+ *          output description (dst_desc_out), then again with a buffer of dst_desc_out->data_size bytes.
+ *          Returns SLAMTEC_AURORA_SDK_ERRORCODE_NOT_READY if the device has no valid mapping.
+ * @ingroup DataProvider_Operations Data Provider Operations
+ *
+ * @param handle - the session handle
+ * @param src_desc - description of the source full-resolution image
+ * @param src_data - the source full-resolution image data
+ * @param dst_desc_out - receives the description of the produced standard-resolution image
+ * @param dst_buffer - caller-provided output buffer, or NULL to query the output description only
+ * @param dst_buffer_size - size of dst_buffer in bytes
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_scale_fullres_image_to_standard(slamtec_aurora_sdk_session_handle_t handle, const slamtec_aurora_sdk_image_desc_t* src_desc, const void* src_data, slamtec_aurora_sdk_image_desc_t* dst_desc_out, void* dst_buffer, size_t dst_buffer_size);
 
 /**
  * @brief Peek the most recent single layer LiDAR scan data and its pose
@@ -1350,6 +1603,29 @@ slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_de
  */
 slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_depthcam_peek_frame(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_depthcam_frame_type_t frame_type, slamtec_aurora_sdk_enhanced_imaging_frame_desc_t* frame_desc_out, const slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t* frame_buffer);
 
+/**
+ * @brief Peek a depth camera frame together with its per-pixel confidence map, atomically
+ * @details Returns the requested frame AND the confidence map of the SAME capture, read under one
+ *          lock on the SDK side -- fetching them with two separate peek calls can straddle a frame
+ *          arrival and pair an image with another frame's confidence.
+ * @details Uses the same two-call idiom as slamtec_aurora_sdk_dataprovider_depthcam_peek_frame:
+ *          call once with NULL frame_data pointers to learn both buffer sizes, then again with
+ *          allocated buffers.
+ * @details On devices/models without confidence support (see support_confidence_map in
+ *          slamtec_aurora_sdk_depthcam_config_info_t), or for a frame that carries no map, the
+ *          call still succeeds and conf_desc_out->image_desc.data_size is 0.
+ * @ingroup EnhancedImaging_Operations Enhanced Imaging Operations
+ * @param handle - the session handle
+ * @param frame_type - the frame type to retrieve (typically DEPTH_MAP or POINT3D)
+ * @param frame_desc_out - the frame descriptor to be filled
+ * @param frame_buffer - the caller-allocated buffer for the frame data
+ * @param conf_desc_out - the confidence map descriptor to be filled; may be NULL if not wanted
+ * @param conf_buffer - the caller-allocated buffer for the confidence data (one uint8 per pixel,
+ *                      image format gray); may be NULL to fetch the descriptor only
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_depthcam_peek_frame_with_confidence(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_depthcam_frame_type_t frame_type, slamtec_aurora_sdk_enhanced_imaging_frame_desc_t* frame_desc_out, const slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t* frame_buffer, slamtec_aurora_sdk_enhanced_imaging_frame_desc_t* conf_desc_out, const slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t* conf_buffer);
+
 
 /**
  * @brief Peek the related rectified image of the current depth camera frame
@@ -1420,6 +1696,47 @@ int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_semantic_segmentation_is_read
 int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_semantic_segmentation_is_using_alternative_model(slamtec_aurora_sdk_session_handle_t handle);
 
 /**
+ * @brief Check whether the currently-selected semantic segmentation model provides per-instance bounding boxes
+ * @details bbox output is a per-model capability, so the result tracks the active model selection and
+ * @details changes when the segmentation model is switched.
+ * @ingroup EnhancedImaging_Operations Enhanced Imaging Operations
+ * @param handle - the session handle
+ * @return non-zero if the current model outputs per-instance bounding boxes + confidence, zero otherwise
+ */
+int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_semantic_segmentation_is_current_model_bounding_box_supported(slamtec_aurora_sdk_session_handle_t handle);
+
+/**
+ * @brief Check whether the stereo-depth high-accuracy ("precision") mode is currently enabled
+ * @ingroup EnhancedImaging_Operations Enhanced Imaging Operations
+ * @param handle - the session handle
+ * @return non-zero if the high-accuracy mode is enabled, zero otherwise
+ */
+int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_depthcam_is_precision_mode_enabled(slamtec_aurora_sdk_session_handle_t handle);
+
+/**
+ * @brief Get the stereo-depth confidence threshold the device is currently applying
+ * @details Reflects the value the device last confirmed, so it stays correct even when another
+ *          client changes it.
+ * @ingroup EnhancedImaging_Operations Enhanced Imaging Operations
+ * @param handle - the session handle
+ * @return the current threshold, 0..255. Devices without confidence support report the default (1).
+ */
+int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_depthcam_get_confidence_threshold(slamtec_aurora_sdk_session_handle_t handle);
+
+/**
+ * @brief Check whether the connected device's stereo model provides the per-pixel confidence map
+ * @details When non-zero, slamtec_aurora_sdk_dataprovider_depthcam_peek_frame_with_confidence can
+ *          return the per-pixel map (enable its streaming first via
+ *          SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_DEPTH_CONFIDENCE) and
+ *          slamtec_aurora_sdk_controller_set_stereo_depth_confidence_threshold is honoured by the
+ *          device. Zero on older devices and on models without confidence output.
+ * @ingroup EnhancedImaging_Operations Enhanced Imaging Operations
+ * @param handle - the session handle
+ * @return non-zero if the confidence map is supported, zero otherwise
+ */
+int AURORA_SDK_API slamtec_aurora_sdk_dataprovider_depthcam_is_confidence_map_supported(slamtec_aurora_sdk_session_handle_t handle);
+
+/**
  * @brief Get the semantic segmentation config info
  * @details Caller can use this function to get the semantic segmentation config info.
  * @ingroup EnhancedImaging_Operations Enhanced Imaging Operations
@@ -1481,6 +1798,26 @@ slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_se
 slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_semantic_segmentation_peek_frame(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_enhanced_imaging_frame_desc_t* frame_desc_out, const slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t* frame_buffer);
 
 
+/**
+ * @brief Peek the current semantic segmentation frame AND its bounding boxes atomically
+ * @details Retrieves the class map (frame) and the per-instance detection boxes of the most recent
+ *          segmentation frame in a SINGLE call, so both are guaranteed to come from the SAME frame.
+ *          Prefer this over peeking the frame and boxes in two separate calls, which can race and
+ *          return a mask and boxes from different frames. `bounding_box_info_out` may be NULL if the
+ *          boxes are not wanted. The frame follows the same two-call (size then fill) idiom as
+ *          _peek_frame (call once with frame_buffer->frame_data == NULL to size, then again to fill).
+ * @ingroup EnhancedImaging_Operations Enhanced Imaging Operations
+ *
+ * @param handle - the session handle
+ * @param frame_desc_out - receives the frame description
+ * @param frame_buffer - the frame buffer (class map)
+ * @param bounding_box_info_out - receives the bounding boxes of the same frame (may be NULL)
+ * @return the error code
+ */
+slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_semantic_segmentation_peek_frame_with_bounding_boxes(slamtec_aurora_sdk_session_handle_t handle, slamtec_aurora_sdk_enhanced_imaging_frame_desc_t* frame_desc_out, const slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t* frame_buffer, slamtec_aurora_sdk_semantic_segmentation_bounding_box_info_t* bounding_box_info_out);
+
+
+
 
 
 // Configuration Handlers
@@ -1490,6 +1827,14 @@ slamtec_aurora_sdk_errorcode_t AURORA_SDK_API slamtec_aurora_sdk_dataprovider_se
 // Dashcam Recorder
 ////////////////////////////////////////////////////////////////////////////////////////
 #include "aurora_pubsdk_dashcam_recorder.h"
+
+// Persistence Map Manager
+////////////////////////////////////////////////////////////////////////////////////////
+#include "aurora_pubsdk_persistence_map.h"
+
+// POI (point of interest) Operations
+////////////////////////////////////////////////////////////////////////////////////////
+#include "aurora_pubsdk_poi.h"
 
 // Time Synchronization Utility
 ////////////////////////////////////////////////////////////////////////////////////////

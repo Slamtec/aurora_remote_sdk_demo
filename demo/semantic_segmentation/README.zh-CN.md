@@ -7,6 +7,7 @@
 ## 功能特性
 
 - **实时语义分割**：显示具有不同对象类别彩色可视化的分割图
+- **实例级检测边界框** *(SDK 2.2)*：绘制支持边界框的分割模型输出的检测框（含类别标签和置信度），并与类别图在同一原子调用中获取
 - **交互式对象检测**：鼠标悬停显示对象轮廓和类别标签
 - **模型切换**：在默认模型（80类）和候选模型（18类）之间切换
 - **相机图像叠加**：在相机图像上叠加分割结果以提供空间上下文
@@ -54,6 +55,7 @@ make semantic_segmentation
 
 - **ESC**：退出应用程序
 - **'m'**：在默认模型和替代模型之间切换
+- **'b'**：切换检测边界框显示（仅当当前模型输出边界框时可用）
 - **鼠标悬停**：在分割图中显示对象轮廓和类别标签
 - **Ctrl+C**：优雅关闭
 
@@ -128,6 +130,19 @@ Aurora 设备支持两种语义分割模型：
 - 模型切换可能需要几秒钟
 - 新标签信息会自动检索和显示
 - 为新模型的类别重新生成颜色
+
+### 实例级检测边界框（SDK 2.2）
+
+带检测头的分割模型除类别图外，还会为每个检测到的对象实例输出一个 2D 边界框和置信度。演示程序使用以下 API：
+
+- `EnhancedImaging::isCurrentSemanticSegmentationModelBoundingBoxSupported()` — 边界框输出是**模型级能力**，每次模型切换后演示程序会重新查询
+- `EnhancedImaging::peekSemanticSegmentationFrameWithBoundingBoxes()` — 在**一次原子调用中**获取同一帧的类别图和边界框；如果分两次调用获取，可能会混合不同帧的数据
+
+说明：
+
+- 边界框坐标与分割掩码使用相同的像素坐标系
+- 边界框的 `class_id` 从 0 开始；对应的掩码像素值（以及标签索引）为 `class_id + 1`
+- 边界框使用类别颜色绘制，并标注类别名称和置信度百分比；当前帧的边界框数量显示在窗口底部
 
 ### 数据处理
 
@@ -212,10 +227,12 @@ Classes:
 ================================================
 
 Current model: Default
+Per-instance bounding boxes supported by current model: yes
 
 Controls:
   ESC - Exit
   'm' - Switch between default and alternative model
+  'b' - Toggle detection bounding box display (if supported by the current model)
   Mouse hover - Show object contours and labels (in merged segmentation & camera overlay)
 Segmentation FPS: 7.46269 | Frame: 30
 Segmentation FPS: 7.51691 | Frame: 60

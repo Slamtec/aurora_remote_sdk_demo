@@ -7,6 +7,7 @@ This demo showcases the Enhanced Imaging capabilities of Aurora SDK 2.0, specifi
 ## Features
 
 - **Real-time Semantic Segmentation**: Displays segmentation maps with colorized visualization for different object classes
+- **Per-Instance Bounding Boxes** *(SDK 2.2)*: Draws the detection bounding boxes (with class label and confidence) reported by bbox-capable segmentation models, fetched atomically with the class map
 - **Interactive Object Detection**: Mouse hover shows object contours and class labels
 - **Model Switching**: Toggle between default (80 classes) and alternative (18 classes) models
 - **Camera Image Overlay**: Overlay segmentation results on camera images for spatial context
@@ -54,6 +55,7 @@ Replace the IP address with your Aurora device's IP address.
 
 - **ESC**: Exit the application
 - **'m'**: Switch between default and alternative models
+- **'b'**: Toggle detection bounding box display (only when the current model outputs boxes)
 - **Mouse hover**: Show object contours and class labels in segmentation map
 - **Ctrl+C**: Graceful shutdown
 
@@ -128,6 +130,19 @@ Class information is retrieved dynamically from the device:
 - Model switching may take several seconds
 - New label information is automatically retrieved and displayed
 - Colors are regenerated for the new model's classes
+
+### Per-Instance Bounding Boxes (SDK 2.2)
+
+Segmentation models with detection heads report a 2D bounding box and a confidence value for every detected object instance, alongside the class map. The demo uses the following APIs:
+
+- `EnhancedImaging::isCurrentSemanticSegmentationModelBoundingBoxSupported()` — bbox output is a **per-model capability**; the demo re-queries it after every model switch
+- `EnhancedImaging::peekSemanticSegmentationFrameWithBoundingBoxes()` — fetches the class map and the boxes of the **same frame in one atomic call**; peeking them with two separate calls could mix data from different frames
+
+Notes:
+
+- Box coordinates are in the same pixel coordinate frame as the segmentation mask
+- `class_id` of a box is 0-based; the corresponding mask pixel value (and label index) is `class_id + 1`
+- Boxes are drawn with the class color, the class label, and the confidence percentage; the number of boxes in the current frame is shown at the bottom of the window
 
 ### Data Processing
 
@@ -212,10 +227,12 @@ Classes:
 ================================================
 
 Current model: Default
+Per-instance bounding boxes supported by current model: yes
 
 Controls:
   ESC - Exit
   'm' - Switch between default and alternative model
+  'b' - Toggle detection bounding box display (if supported by the current model)
   Mouse hover - Show object contours and labels (in merged segmentation & camera overlay)
 Segmentation FPS: 7.46269 | Frame: 30
 Segmentation FPS: 7.51691 | Frame: 60

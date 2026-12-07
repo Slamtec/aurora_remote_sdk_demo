@@ -351,7 +351,15 @@ public:
     bool isSupportCameraPreviewStream() const {
         return swfeature_bitmaps & SLAMTEC_AURORA_SDK_SW_FEATURE_BIT_CAMREA_PREVIEW_STREAM;
     }
-    
+
+    bool isSupportPersistenceMap() const {
+        return swfeature_bitmaps & SLAMTEC_AURORA_SDK_SW_FEATURE_BIT_PERSISTENCE_MAP;
+    }
+
+    bool isSupportDashCam() const {
+        return swfeature_bitmaps & SLAMTEC_AURORA_SDK_SW_FEATURE_BIT_DASHCAM;
+    }
+
 };
 
 
@@ -582,6 +590,22 @@ public:
      */
     size_t getKeypointsRightCount() const {
         return trackingInfo.keypoints_right_count;
+    }
+
+    /**
+     * @brief Get the current working state
+     * @return The working state value from slamtec_aurora_sdk_working_state_types
+     */
+    slamtec_aurora_sdk_working_state_t getWorkingState() const {
+        return trackingInfo.working_state;
+    }
+
+    /**
+     * @brief Get the current tracking map ID
+     * @return The map ID
+     */
+    uint32_t getCurrentMapId() const {
+        return trackingInfo.current_map_id;
     }
 
     void reset() {

@@ -6,8 +6,8 @@
  *
  *  Aurora Remote SDK
  *  C++ Wrapper Header of the SDK
- *  
- *  At lease C++ 14 is required
+ *
+ *  C++ 14 or above is required
  */
 
 
@@ -25,10 +25,12 @@
 #include "slamtec_remote_objects.hxx"
 #include "config_handlers.hxx"
 #include "dashcam_recorder.hxx"
-
+#include "persistence_map.hxx"
+#include "poi.hxx"
 
 // Include time synchronization utility wrapper
 #include "slamtec_remote_timesync.hxx"
+
 
 /**
  * @defgroup SDK_Cxx_Wrapper Aurora Remote SDK C++ Interface
@@ -581,7 +583,12 @@ public:
 
     /**
      * @brief Set the raw data subscription mode
-     * @details Once the raw data subscription is enabled, the SDK will subscribe the raw image data 
+     * @details Once the raw data subscription is enabled, the SDK will subscribe the raw image data
+     * @details The raw image stream carries the very frames the device encodes the preview stream
+     *          from, so it also acts as the preview image source while enabled: the redundant
+     *          preview stream is suppressed (and restored on disable) and the raw frames feed
+     *          peekPreviewImage() / the preview image callback - even for sessions created with
+     *          SLAMTEC_AURORA_SDK_SESSION_FLAG_NO_PREVIEW_IMAGE_SUBSCRIPTION
      * @param[in] enable True to enable the raw data subscription, false to disable
      */
     void setRawDataSubscription(bool enable) {
@@ -625,6 +632,40 @@ public:
      */
      bool requireSemanticSegmentationAlternativeModel(bool useAlternativeModel, uint64_t timeout_ms = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_TIMEOUT, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
         auto result = slamtec_aurora_sdk_controller_require_semantic_segmentation_alternative_model(_sdk, useAlternativeModel ? 1 : 0, timeout_ms);
+        if (errcode) {
+            *errcode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Switch the stereo-depth high-accuracy ("precision") mode on the remote device
+     * @param[in] enable True to enable the high-accuracy mode, false for the standard mode
+     * @param[in] timeout_ms The timeout in milliseconds, default is 5000ms
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if the request is sent and performed successfully, false otherwise
+     */
+     bool setStereoDepthPrecisionMode(bool enable, uint64_t timeout_ms = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_TIMEOUT, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_controller_set_stereo_depth_precision_mode(_sdk, enable ? 1 : 0, timeout_ms);
+        if (errcode) {
+            *errcode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Set the stereo-depth confidence threshold on the remote device
+     * @details The device masks disparity to 0 wherever the per-pixel confidence is below this.
+     *          1 masks only what the model itself rejects (the historical behaviour), 0 disables
+     *          masking, higher values keep only confident matches. Takes effect on the next frame.
+     *          Only available when the device reports support_confidence_map.
+     * @param[in] threshold The confidence threshold, 0..255
+     * @param[in] timeout_ms The timeout in milliseconds, default is 5000ms
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if the request is sent and performed successfully, false otherwise
+     */
+    bool setStereoDepthConfidenceThreshold(int threshold, uint64_t timeout_ms = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_TIMEOUT, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_controller_set_stereo_depth_confidence_threshold(_sdk, threshold, timeout_ms);
         if (errcode) {
             *errcode = result;
         }
@@ -721,6 +762,24 @@ public:
     }
 
     /**
+     * @brief Require the remote device to perform force pose with a pose hint
+     * @details A force pose is a resume carrying the force-pose recovery: the pose is asserted,
+     *          then verified against the frames that follow. If it does not hold up, the device
+     *          falls through to relocalization and, failing that, reports tracking lost.
+     * @param[in] request The force pose request; zero the structure, then set at least the pose
+     * @param[in] timeout_ms The timeout in milliseconds, default is 5000ms
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if the force pose request is sent successfully, false otherwise
+     */
+    bool requireForcePose(const slamtec_aurora_sdk_force_pose_request_t& request, uint64_t timeout_ms = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_TIMEOUT, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_controller_require_force_pose(_sdk, &request, timeout_ms);
+        if (errcode) {
+            *errcode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
     * @brief Cancel the relocalization
     * @param[in] timeout_ms The timeout in milliseconds, default is 5000ms
     * @param[out] errcode The error code, set to nullptr if not interested
@@ -743,6 +802,65 @@ public:
      */
     bool getLastRelocalizationStatus(slamtec_aurora_sdk_device_relocalization_status_t& status_out, uint64_t timeout_ms = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_TIMEOUT, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
         auto result = slamtec_aurora_sdk_controller_get_last_relocalization_status(_sdk, &status_out, timeout_ms);
+        if (errcode) {
+            *errcode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Get the full on-demand tracking status
+     * @details One query returns the tracking state, the working state (paused while frozen
+     *          or while a map load is in progress), the pose recovery (force pose) progress
+     *          and the current map id. Works while the device is paused, when the per-frame
+     *          tracking info stream carries no updates.
+     * @param[out] status_out The tracking status snapshot
+     * @param[in] timeout_ms The timeout in milliseconds, default is 5000ms
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if the tracking status is retrieved successfully, false otherwise
+     */
+    bool getTrackingStatus(slamtec_aurora_sdk_tracking_status_desc_t& status_out, uint64_t timeout_ms = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_TIMEOUT, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_controller_get_tracking_status(_sdk, &status_out, timeout_ms);
+        if (errcode) {
+            *errcode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Freeze localization, or resume it with a chosen recovery
+     * @details Freezing ignores resumeOptions. Resuming reads them: zero-initialised (the
+     *          default) comes back at the last pose and asserts nothing, which is what a
+     *          plain unfreeze means.
+     * @param[in] freeze True to freeze, false to resume
+     * @param[in] resumeOptions How to re-establish the pose when resuming
+     * @param[in] timeout_ms The timeout in milliseconds, default is 5000ms
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if the request is sent and acknowledged successfully, false otherwise
+     */
+    bool requestFreezeLocalization(bool freeze, const slamtec_aurora_sdk_resume_options_t& resumeOptions = slamtec_aurora_sdk_resume_options_t(), uint64_t timeout_ms = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_TIMEOUT, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = freeze
+            ? slamtec_aurora_sdk_controller_request_freeze_localization(_sdk, 1, timeout_ms)
+            : slamtec_aurora_sdk_controller_resume_localization(_sdk, &resumeOptions, timeout_ms);
+        if (errcode) {
+            *errcode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Resume (unfreeze) localization, choosing how the pose is re-established
+     * @details The same options structure requestFreezeLocalization takes, for callers that
+     *          only ever resume. Zero it before filling in the half you need: recovery
+     *          FORCE_POSE asserts the pose (set the HAS_POSE flag), RELOCALIZE uses it only
+     *          as the first search centre, LAST_POSE ignores it.
+     * @param[in] options How to recover, and what the recovery needs
+     * @param[in] timeout_ms The timeout in milliseconds, default is 5000ms
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if the request is accepted, false otherwise
+     */
+    bool resumeLocalization(const slamtec_aurora_sdk_resume_options_t& options, uint64_t timeout_ms = SLAMTEC_AURORA_SDK_REMOTE_SERVER_DEFAULT_TIMEOUT, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_controller_resume_localization(_sdk, &options, timeout_ms);
         if (errcode) {
             *errcode = result;
         }
@@ -911,6 +1029,8 @@ public:
         return setSystemConfig(filter_type, key, configData, timeout_ms, errcode);
     }
 
+    
+
 protected:
 
     RemoteController(slamtec_aurora_sdk_session_handle_t& sdk)
@@ -972,6 +1092,27 @@ public:
      */
     bool startSession(const char* mapfilePath, slamtec_aurora_sdk_mapstorage_session_type_t sessionType, slamtec_aurora_sdk_mapstorage_session_result_callback_t resultCallBack = nullptr, void* userData = nullptr, slamtec_aurora_sdk_errorcode_t* errCode = nullptr) {
         auto result = slamtec_aurora_sdk_mapmanager_start_storage_session(_sdk, mapfilePath, sessionType, resultCallBack, userData);
+        if (errCode) {
+            *errCode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Start a map streaming session with per-session options
+     * @details Options apply to UPLOAD (device map load) sessions: freeze localization
+     *          during the load and/or a recovery pose applied after a successful load.
+     *          Firmware without the map_load_session_options feature ignores them.
+     * @param[in] mapfilePath The path to the map file to stream
+     * @param[in] sessionType The type of the session to start
+     * @param[in] options The session options (see slamtec_aurora_sdk_mapstorage_session_options_t)
+     * @param[in] resultCallBack The callback function to receive the session result, set to nullptr if not interested
+     * @param[in] userData The user data to pass to the callback function, set to nullptr if not interested
+     * @param[out] errCode The error code, set to nullptr if not interested
+     * @return True if the map streaming session is started successfully, false otherwise
+     */
+    bool startSession(const char* mapfilePath, slamtec_aurora_sdk_mapstorage_session_type_t sessionType, const slamtec_aurora_sdk_mapstorage_session_options_t& options, slamtec_aurora_sdk_mapstorage_session_result_callback_t resultCallBack = nullptr, void* userData = nullptr, slamtec_aurora_sdk_errorcode_t* errCode = nullptr) {
+        auto result = slamtec_aurora_sdk_mapmanager_start_storage_session_ex(_sdk, mapfilePath, sessionType, &options, resultCallBack, userData);
         if (errCode) {
             *errCode = result;
         }
@@ -1131,6 +1272,20 @@ public:
         return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
     }
 
+    /**
+     * @brief Get the stereo depth calibration
+     * @details Caller can use this function to get the stereo depth calibration
+     * @param[out] calibrationOut The stereo depth calibration
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if the stereo depth calibration is retrieved successfully, false otherwise
+     */
+    bool getStereoDepthCalibration(slamtec_aurora_sdk_stereo_depth_calib_t& calibrationOut, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_dataprovider_get_stereo_depth_calibration(_sdk, &calibrationOut);
+        if (errcode) {
+            *errcode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
 
     /**
      * @brief Get the last device basic info
@@ -1302,6 +1457,35 @@ public:
     }
 
     /**
+     * @brief Set the pose update policy
+     * @details Control when pose data is updated. In ON_TRACK_ONLY mode, poses during recovery are filtered.
+     * @param policy The pose update policy
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if set successfully
+     */
+    bool setPoseUpdatePolicy(slamtec_aurora_sdk_pose_update_policy_t policy, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_dataprovider_set_pose_update_policy(_sdk, policy);
+        if (errcode) {
+            *errcode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Get the current pose update policy
+     * @param[out] policyOut The current policy
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if retrieved successfully
+     */
+    bool getPoseUpdatePolicy(slamtec_aurora_sdk_pose_update_policy_t& policyOut, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_dataprovider_get_pose_update_policy(_sdk, &policyOut);
+        if (errcode) {
+            *errcode = result;
+        }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
      * @brief Peek the tracking data
      * @details Caller can use this function to peek the tracking data
      * @details The tracking data is the cached data from previous fetched by the background data sync thread.
@@ -1415,6 +1599,120 @@ public:
         return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
     }
 
+
+    /**
+     * @brief Enable or disable full resolution camera image subscription
+     * @details When enabled, the device streams full sensor resolution images.
+     * @param enable True to enable, false to disable
+     */
+    void setFullresImageSubscription(bool enable) {
+        slamtec_aurora_sdk_controller_set_fullres_image_subscription(_sdk, enable ? 1 : 0);
+    }
+
+    /**
+     * @brief Peek the full resolution camera image
+     * @details The image is at the raw sensor resolution, larger than the preview image.
+     * @param[out] imgPair The full resolution camera image
+     * @param[in] timestamp_ns The timestamp in nanoseconds, if set to 0, the function will return the latest image
+     * @param[in] allowNearest If true, the function will return the nearest image
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if the image is retrieved successfully
+     */
+    bool peekCameraFullresImage(RemoteStereoImagePair& imgPair, uint64_t timestamp_ns = 0, bool allowNearest = true, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        slamtec_aurora_sdk_stereo_image_pair_desc_t desc;
+        slamtec_aurora_sdk_stereo_image_pair_buffer_t buffer;
+
+        std::vector<uint8_t> imgbufferLeft, imgbufferRight;
+
+        memset(&buffer, 0, sizeof(buffer));
+
+        auto result = slamtec_aurora_sdk_dataprovider_peek_camera_fullres_image(_sdk, timestamp_ns, &desc, &buffer, allowNearest ? 1 : 0);
+
+        if (result != SLAMTEC_AURORA_SDK_ERRORCODE_OK) {
+            if (errcode) { *errcode = result; }
+            return false;
+        }
+
+        imgbufferLeft.resize(desc.left_image_desc.data_size);
+        imgbufferRight.resize(desc.right_image_desc.data_size);
+
+        buffer.imgdata_left = imgbufferLeft.data();
+        buffer.imgdata_right = imgbufferRight.data();
+        buffer.imgdata_left_size = imgbufferLeft.size();
+        buffer.imgdata_right_size = imgbufferRight.size();
+
+        result = slamtec_aurora_sdk_dataprovider_peek_camera_fullres_image(_sdk, timestamp_ns, &desc, &buffer, allowNearest ? 1 : 0);
+
+        if (errcode) { *errcode = result; }
+
+        if (result == SLAMTEC_AURORA_SDK_ERRORCODE_OK) {
+            imgPair = std::move(RemoteStereoImagePair(desc, std::move(imgbufferLeft), std::move(imgbufferRight)));
+        }
+
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Get the high-resolution <-> standard image transform parameters
+     * @param[out] transformOut receives the transform parameters (highres = standard*scale + offset)
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if a valid transform was retrieved
+     */
+    bool getHighresTransform(slamtec_aurora_sdk_highres_transform_t& transformOut, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_dataprovider_get_highres_transform(_sdk, &transformOut);
+        if (errcode) { *errcode = result; }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Transform keypoints from standard/preview image space to the full-resolution image space
+     * @param[in] previewKeypoints input keypoints in standard/preview coordinates
+     * @param[out] fullresKeypointsOut output buffer (at least count entries); the flags field is preserved
+     * @param[in] count number of keypoints
+     * @param[in] fullresWidth width of the full-resolution image
+     * @param[in] fullresHeight height of the full-resolution image
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True on success (false if the device has no valid high-resolution mapping)
+     */
+    bool transformKeypointsToFullres(const slamtec_aurora_sdk_keypoint_t* previewKeypoints, slamtec_aurora_sdk_keypoint_t* fullresKeypointsOut, size_t count, uint32_t fullresWidth, uint32_t fullresHeight, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_dataprovider_transform_keypoints_to_fullres(_sdk, previewKeypoints, fullresKeypointsOut, count, fullresWidth, fullresHeight);
+        if (errcode) { *errcode = result; }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Transform keypoints from standard/preview image space to the full-resolution image space (std::vector overload)
+     * @param[in] previewKeypoints input keypoints in standard/preview coordinates
+     * @param[out] fullresKeypointsOut output keypoints (resized to match the input)
+     * @param[in] fullresWidth width of the full-resolution image
+     * @param[in] fullresHeight height of the full-resolution image
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True on success
+     */
+    bool transformKeypointsToFullres(const std::vector<slamtec_aurora_sdk_keypoint_t>& previewKeypoints, std::vector<slamtec_aurora_sdk_keypoint_t>& fullresKeypointsOut, uint32_t fullresWidth, uint32_t fullresHeight, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        fullresKeypointsOut.resize(previewKeypoints.size());
+        return transformKeypointsToFullres(previewKeypoints.data(), fullresKeypointsOut.data(), previewKeypoints.size(), fullresWidth, fullresHeight, errcode);
+    }
+
+    /**
+     * @brief Scale a full-resolution image down to the standard/preview-resolution image
+     * @param[in] fullresImage the source full-resolution image
+     * @param[out] standardBufferOut receives the produced standard-resolution image data
+     * @param[out] standardDescOut receives the description of the produced image
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True on success (false if the device has no valid high-resolution mapping)
+     */
+    bool scaleFullresImageToStandard(const RemoteImageRef& fullresImage, std::vector<uint8_t>& standardBufferOut, slamtec_aurora_sdk_image_desc_t& standardDescOut, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        auto result = slamtec_aurora_sdk_dataprovider_scale_fullres_image_to_standard(_sdk, &fullresImage._desc, fullresImage._data, &standardDescOut, nullptr, 0);
+        if (result != SLAMTEC_AURORA_SDK_ERRORCODE_OK) {
+            if (errcode) { *errcode = result; }
+            return false;
+        }
+        standardBufferOut.resize(standardDescOut.data_size);
+        result = slamtec_aurora_sdk_dataprovider_scale_fullres_image_to_standard(_sdk, &fullresImage._desc, fullresImage._data, &standardDescOut, standardBufferOut.data(), standardBufferOut.size());
+        if (errcode) { *errcode = result; }
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
 
     /**
      * @brief Peek the VSLAM system status
@@ -1717,6 +2015,16 @@ public:
     }
 
     /**
+     * @brief Check whether the currently-selected semantic segmentation model provides bounding boxes
+     * @details bbox output is a per-model capability: switching the segmentation model (see
+     *          @ref RemoteController::requireSemanticSegmentationAlternativeModel) may change the result.
+     * @return True if the current segmentation model outputs per-instance bounding boxes + confidence
+     */
+    bool isCurrentSemanticSegmentationModelBoundingBoxSupported() {
+        return slamtec_aurora_sdk_dataprovider_semantic_segmentation_is_current_model_bounding_box_supported(_sdk) != 0;
+    }
+
+    /**
      * @brief Wait for the next depth camera frame
      * @param[in] timeout_us The timeout in microseconds, set to -1 to wait indefinitely
      * @return True if the next depth camera frame is retrieved successfully, false otherwise
@@ -1772,6 +2080,59 @@ public:
 
         if (result == SLAMTEC_AURORA_SDK_ERRORCODE_OK) {
             frameOut = std::move(RemoteEnhancedImagingFrame(desc, std::move(imgBuffer)));
+        }
+
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Peek a depth camera frame together with its per-pixel confidence map, atomically
+     * @details The frame and the confidence map are guaranteed to describe the SAME capture --
+     *          fetching them with two separate peeks can pair data from different frames.
+     * @details confidenceOut comes back empty (image data_size 0) when the device/model publishes
+     *          no confidence map; check isDepthCameraConfidenceMapSupported() to know in advance.
+     * @param[out] frameOut The requested depth camera frame
+     * @param[out] confidenceOut The confidence map of the same frame (one uint8 per pixel, gray)
+     * @param[in] frame_type The frame type, default depth map
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if the frame is retrieved successfully, false otherwise
+     */
+    bool peekDepthCameraFrameWithConfidence(RemoteEnhancedImagingFrame& frameOut, RemoteEnhancedImagingFrame& confidenceOut, slamtec_aurora_sdk_depthcam_frame_type_t frame_type = SLAMTEC_AURORA_SDK_DEPTHCAM_FRAME_TYPE_DEPTH_MAP, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        slamtec_aurora_sdk_enhanced_imaging_frame_desc_t desc, confDesc;
+        slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t buffer, confBuffer;
+
+        std::vector<uint8_t> imgBuffer, confImgBuffer;
+
+        // first pass with empty buffers: learn both sizes
+        memset(&buffer, 0, sizeof(buffer));
+        memset(&confBuffer, 0, sizeof(confBuffer));
+
+        auto result = slamtec_aurora_sdk_dataprovider_depthcam_peek_frame_with_confidence(_sdk, frame_type, &desc, &buffer, &confDesc, &confBuffer);
+
+        if (result != SLAMTEC_AURORA_SDK_ERRORCODE_OK) {
+            if (errcode) {
+                *errcode = result;
+            }
+            return false;
+        }
+
+        imgBuffer.resize(desc.image_desc.data_size);
+        buffer.frame_data = imgBuffer.data();
+        buffer.frame_data_size = imgBuffer.size();
+
+        confImgBuffer.resize(confDesc.image_desc.data_size);
+        confBuffer.frame_data = confImgBuffer.empty() ? nullptr : confImgBuffer.data();
+        confBuffer.frame_data_size = confImgBuffer.size();
+
+        result = slamtec_aurora_sdk_dataprovider_depthcam_peek_frame_with_confidence(_sdk, frame_type, &desc, &buffer, &confDesc, &confBuffer);
+
+        if (errcode) {
+            *errcode = result;
+        }
+
+        if (result == SLAMTEC_AURORA_SDK_ERRORCODE_OK) {
+            frameOut = std::move(RemoteEnhancedImagingFrame(desc, std::move(imgBuffer)));
+            confidenceOut = std::move(RemoteEnhancedImagingFrame(confDesc, std::move(confImgBuffer)));
         }
 
         return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
@@ -1873,6 +2234,34 @@ public:
     }
 
     /**
+     * @brief Check if the stereo-depth high-accuracy ("precision") mode is currently enabled
+     * @return True if the high-accuracy mode is enabled, false otherwise
+     */
+    bool isDepthCameraPrecisionModeEnabled() {
+        return slamtec_aurora_sdk_dataprovider_depthcam_is_precision_mode_enabled(_sdk) != 0;
+    }
+
+    /**
+     * @brief Check whether the connected device's stereo model provides a per-pixel confidence map
+     * @details When true, peekDepthCameraFrameWithConfidence() can return the map (enable its
+     *          streaming first via setEnhancedImagingSubscription with
+     *          SLAMTEC_AURORA_SDK_ENHANCED_IMAGE_TYPE_DEPTH_CONFIDENCE) and
+     *          RemoteController::setStereoDepthConfidenceThreshold() is honoured.
+     * @return True if the confidence map is supported, false otherwise
+     */
+    bool isDepthCameraConfidenceMapSupported() {
+        return slamtec_aurora_sdk_dataprovider_depthcam_is_confidence_map_supported(_sdk) != 0;
+    }
+
+    /**
+     * @brief Get the stereo-depth confidence threshold the device is currently applying
+     * @return The current threshold, 0..255 (the default 1 on devices without confidence support)
+     */
+    int getDepthCameraConfidenceThreshold() {
+        return slamtec_aurora_sdk_dataprovider_depthcam_get_confidence_threshold(_sdk);
+    }
+
+    /**
      * @brief Get the semantic segmentation label set name
      * @param[out] labelSetName The label set name
      * @return True if the label set name is retrieved successfully, false otherwise
@@ -1930,6 +2319,49 @@ public:
         buffer.frame_data_size = imgBuffer.size();
         
         result = slamtec_aurora_sdk_dataprovider_semantic_segmentation_peek_frame(_sdk, &desc, &buffer);
+
+        if (errcode) {
+            *errcode = result;
+        }
+
+        if (result == SLAMTEC_AURORA_SDK_ERRORCODE_OK) {
+            frameOut = std::move(RemoteEnhancedImagingFrame(desc, std::move(imgBuffer)));
+        }
+
+        return result == SLAMTEC_AURORA_SDK_ERRORCODE_OK;
+    }
+
+    /**
+     * @brief Peek the current semantic segmentation frame AND its bounding boxes atomically
+     * @details Both come from the SAME frame — prefer this over peeking the frame and boxes with two
+     *          separate calls (which can race and mix frames).
+     * @param[out] frameOut The segmentation frame (class map)
+     * @param[out] boundingBoxInfoOut The per-instance bounding boxes of the same frame
+     * @param[out] errcode The error code, set to nullptr if not interested
+     * @return True if a frame is available (box list may be empty), false otherwise
+     */
+    bool peekSemanticSegmentationFrameWithBoundingBoxes(RemoteEnhancedImagingFrame& frameOut, slamtec_aurora_sdk_semantic_segmentation_bounding_box_info_t & boundingBoxInfoOut, slamtec_aurora_sdk_errorcode_t* errcode = nullptr) {
+        slamtec_aurora_sdk_enhanced_imaging_frame_desc_t desc;
+        slamtec_aurora_sdk_enhanced_imaging_frame_buffer_t buffer;
+
+        std::vector<uint8_t> imgBuffer;
+        memset(&buffer, 0, sizeof(buffer));
+
+        // size pass
+        auto result = slamtec_aurora_sdk_dataprovider_semantic_segmentation_peek_frame_with_bounding_boxes(_sdk, &desc, &buffer, &boundingBoxInfoOut);
+        if (result != SLAMTEC_AURORA_SDK_ERRORCODE_OK) {
+            if (errcode) {
+                *errcode = result;
+            }
+            return false;
+        }
+
+        imgBuffer.resize(desc.image_desc.data_size);
+        buffer.frame_data = imgBuffer.data();
+        buffer.frame_data_size = imgBuffer.size();
+
+        // fill pass — the frame + boxes returned here are from one atomic snapshot
+        result = slamtec_aurora_sdk_dataprovider_semantic_segmentation_peek_frame_with_bounding_boxes(_sdk, &desc, &buffer, &boundingBoxInfoOut);
 
         if (errcode) {
             *errcode = result;
@@ -2410,6 +2842,7 @@ public:
     bool isRecording() const {
         return slamtec_aurora_sdk_datarecorder_is_recording(_sdk, T) != 0;
     }
+
     
 protected:
     DataRecorder(slamtec_aurora_sdk_session_handle_t& sdk)
@@ -2642,6 +3075,21 @@ public:
      */
     DashcamRecorderManager dashcamRecorder;
 
+    /**
+     * @brief The persistence map manager singleton object
+     * @details Use this object to manage on-device persistence maps
+     * @ingroup Cxx_PersistenceMap_Operations Persistence Map Operations
+     */
+    PersistenceMapManager persistenceMap;
+
+    /**
+     * @brief The POI manager singleton object
+     * @details Use this object to create, query, update and remove the points of interest
+     *          stored by the device
+     * @ingroup Cxx_POI_Operations POI Operations
+     */
+    POIManager poi;
+
 protected:
 
 
@@ -2660,12 +3108,12 @@ protected:
         , rawDataRecorder(obj)
         , colmapDataRecorder(obj)
         , dashcamRecorder(obj)
+        , persistenceMap(obj)
+        , poi(obj)
     {}
 
 
 };
 
 
-
 }}} // namespace rp::standalone::aurora
-

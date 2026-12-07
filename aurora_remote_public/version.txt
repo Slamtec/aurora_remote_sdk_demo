@@ -1,7 +1,7 @@
 SLAMTEC Aurora
 Aurora Cpp SDK
 
-2.1.1-rtm
-2025-12-22 14:43:54
+2.2.0-rtm
+2026-11-25 16:21:11
 
 visit www.slamtec.com for more info

@@ -32,7 +32,7 @@
   <td id="projectlogo"><img alt="Logo" src="slamtec.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">SLAMTEC Aurora Public Remote SDK
-   &#160;<span id="projectnumber">2.1.1-rc1</span>
+   &#160;<span id="projectnumber">2.2.0-rc1</span>
    </div>
   </td>
    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
@@ -94,6 +94,7 @@ $(document).ready(function(){initNavTree('group__Controller__Operations.html',''
 
 <div class="header">
   <div class="summary">
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle">
 <div class="title">Controller Operations<div class="ingroups"><a class="el" href="group__Aurora__SDK__Pure__C.html">Aurora Remote SDK Pure C Interface</a></div></div>  </div>
@@ -103,6 +104,15 @@ $(document).ready(function(){initNavTree('group__Controller__Operations.html',''
 <p>Functions for controlling and interacting with Aurora servers.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gaf0ede9d6659014987f0484a780b03e5e"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#gaf0ede9d6659014987f0484a780b03e5e">slamtec_aurora_sdk_resume_recovery_t</a> { <a class="el" href="group__Controller__Operations.html#ggaf0ede9d6659014987f0484a780b03e5eab4970d6c15a5e7aaab5d1f8d733a4350">SLAMTEC_AURORA_SDK_RESUME_RECOVERY_LAST_POSE</a> = 0, 
+<a class="el" href="group__Controller__Operations.html#ggaf0ede9d6659014987f0484a780b03e5eabf5bcdcbd20915d028e818e8b0c65bac">SLAMTEC_AURORA_SDK_RESUME_RECOVERY_FORCE_POSE</a> = 1, 
+<a class="el" href="group__Controller__Operations.html#ggaf0ede9d6659014987f0484a780b03e5ea0da11baa84f39de549fe8dcaac366af0">SLAMTEC_AURORA_SDK_RESUME_RECOVERY_RELOCALIZE</a> = 2
+ }</td></tr>
+<tr class="memdesc:gaf0ede9d6659014987f0484a780b03e5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a resume re-establishes the pose after a localization freeze.  <a href="group__Controller__Operations.html#gaf0ede9d6659014987f0484a780b03e5e">More...</a><br /></td></tr>
+<tr class="separator:gaf0ede9d6659014987f0484a780b03e5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:gad2c65d8eec1e216dcbb23b9664fbed79"><td class="memItemLeft" align="right" valign="top">int AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#gad2c65d8eec1e216dcbb23b9664fbed79">slamtec_aurora_sdk_controller_get_discovered_servers</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, <a class="el" href="group__SDK__Basic__Data__Types.html#gaedf34c2a27ccf0969bc5705d47193ae7">slamtec_aurora_sdk_server_connection_info_t</a> *servers, size_t max_server_count)</td></tr>
@@ -144,6 +154,9 @@ Functions</h2></td></tr>
 <tr class="memitem:gad67b6edee6b1cb4f6a1adc2836638738"><td class="memItemLeft" align="right" valign="top">int AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#gad67b6edee6b1cb4f6a1adc2836638738">slamtec_aurora_sdk_controller_is_raw_data_subscribed</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle)</td></tr>
 <tr class="memdesc:gad67b6edee6b1cb4f6a1adc2836638738"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the raw data is subscribed.  <a href="group__Controller__Operations.html#gad67b6edee6b1cb4f6a1adc2836638738">More...</a><br /></td></tr>
 <tr class="separator:gad67b6edee6b1cb4f6a1adc2836638738"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga753ba1c5ae9406e93b8a48806307046c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#ga753ba1c5ae9406e93b8a48806307046c">slamtec_aurora_sdk_controller_set_fullres_image_subscription</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, int enable)</td></tr>
+<tr class="memdesc:ga753ba1c5ae9406e93b8a48806307046c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the full resolution camera image subscription.  <a href="group__Controller__Operations.html#ga753ba1c5ae9406e93b8a48806307046c">More...</a><br /></td></tr>
+<tr class="separator:ga753ba1c5ae9406e93b8a48806307046c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gae1d855a36041ff748ba9892196c8acdb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#gae1d855a36041ff748ba9892196c8acdb">slamtec_aurora_sdk_controller_set_enhanced_imaging_subscription</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, slamtec_aurora_sdk_enhanced_image_type_t type, int enable)</td></tr>
 <tr class="memdesc:gae1d855a36041ff748ba9892196c8acdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the enhanced imaging subscription.  <a href="group__Controller__Operations.html#gae1d855a36041ff748ba9892196c8acdb">More...</a><br /></td></tr>
 <tr class="separator:gae1d855a36041ff748ba9892196c8acdb"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -174,6 +187,21 @@ Functions</h2></td></tr>
 <tr class="memitem:ga865597e5a3f1363baf23027c45326951"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#ga865597e5a3f1363baf23027c45326951">slamtec_aurora_sdk_controller_require_local_map_merge</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, const <a class="el" href="group__SDK__Basic__Data__Types.html#ga01840dc21269a490c9c337e9b723d0df">slamtec_aurora_sdk_pose_se3_t</a> *center_pose, float search_radius, uint64_t timeout_ms)</td></tr>
 <tr class="memdesc:ga865597e5a3f1363baf23027c45326951"><td class="mdescLeft">&#160;</td><td class="mdescRight">Require the remote Device to perform local map merge within a specified area.  <a href="group__Controller__Operations.html#ga865597e5a3f1363baf23027c45326951">More...</a><br /></td></tr>
 <tr class="separator:ga865597e5a3f1363baf23027c45326951"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga421dd0e907cf5824adf048b1b3bcd73d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#ga421dd0e907cf5824adf048b1b3bcd73d">slamtec_aurora_sdk_controller_require_force_pose</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, const <a class="el" href="group__SDK__Basic__Data__Types.html#gafb6a2b46c1095a5a1542f47240f438af">slamtec_aurora_sdk_force_pose_request_t</a> *request, uint64_t timeout_ms)</td></tr>
+<tr class="memdesc:ga421dd0e907cf5824adf048b1b3bcd73d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Require the remote Device to perform force pose with a pose hint.  <a href="group__Controller__Operations.html#ga421dd0e907cf5824adf048b1b3bcd73d">More...</a><br /></td></tr>
+<tr class="separator:ga421dd0e907cf5824adf048b1b3bcd73d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa26eb6b7ca3a28841f8f1ea4ecc6cf6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#gaa26eb6b7ca3a28841f8f1ea4ecc6cf6d">slamtec_aurora_sdk_controller_get_tracking_status</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, <a class="el" href="group__SDK__Basic__Data__Types.html#ga1b24b46855355781582874b7fe0a9d72">slamtec_aurora_sdk_tracking_status_desc_t</a> *status_out, uint64_t timeout_ms)</td></tr>
+<tr class="memdesc:gaa26eb6b7ca3a28841f8f1ea4ecc6cf6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the full on-demand tracking status.  <a href="group__Controller__Operations.html#gaa26eb6b7ca3a28841f8f1ea4ecc6cf6d">More...</a><br /></td></tr>
+<tr class="separator:gaa26eb6b7ca3a28841f8f1ea4ecc6cf6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4d9d8b857ae497a7d1b7783bc9b42e44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#ga4d9d8b857ae497a7d1b7783bc9b42e44">slamtec_aurora_sdk_controller_request_freeze_localization</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, int freeze, uint64_t timeout_ms)</td></tr>
+<tr class="memdesc:ga4d9d8b857ae497a7d1b7783bc9b42e44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request the remote Device to toggle freeze localization/mapping processing.  <a href="group__Controller__Operations.html#ga4d9d8b857ae497a7d1b7783bc9b42e44">More...</a><br /></td></tr>
+<tr class="separator:ga4d9d8b857ae497a7d1b7783bc9b42e44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5d0f9d564707af76560ca2fe4371c4f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#ga5d0f9d564707af76560ca2fe4371c4f1">slamtec_aurora_sdk_controller_resume_localization</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, const <a class="el" href="group__SDK__Basic__Data__Types.html#ga01ec79c4bb8c4129939e0eb931ba9233">slamtec_aurora_sdk_resume_options_t</a> *options, uint64_t timeout_ms)</td></tr>
+<tr class="memdesc:ga5d0f9d564707af76560ca2fe4371c4f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resume (unfreeze) localization, choosing how the pose is re-established.  <a href="group__Controller__Operations.html#ga5d0f9d564707af76560ca2fe4371c4f1">More...</a><br /></td></tr>
+<tr class="separator:ga5d0f9d564707af76560ca2fe4371c4f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga57eab38f9cdaf4942e7750862cda84d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#ga57eab38f9cdaf4942e7750862cda84d7">slamtec_aurora_sdk_controller_resume_localization_with_pose</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, const <a class="el" href="group__SDK__Basic__Data__Types.html#ga01840dc21269a490c9c337e9b723d0df">slamtec_aurora_sdk_pose_se3_t</a> *resume_pose_twb, uint64_t timeout_ms)</td></tr>
+<tr class="memdesc:ga57eab38f9cdaf4942e7750862cda84d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resume (unfreeze) localization with an explicit recovery pose.  <a href="group__Controller__Operations.html#ga57eab38f9cdaf4942e7750862cda84d7">More...</a><br /></td></tr>
+<tr class="separator:ga57eab38f9cdaf4942e7750862cda84d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga46dfe79e7f5c9bedd616d91d8b51532e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__Controller__Operations.html#ga46dfe79e7f5c9bedd616d91d8b51532e">slamtec_aurora_sdk_controller_get_last_relocalization_status</a> (<a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a> handle, <a class="el" href="group__SDK__Basic__Data__Types.html#gaa2e5bfb04d8284ae0e23d7d5b0c646d5">slamtec_aurora_sdk_device_relocalization_status_t</a> *status_out, uint64_t timeout_ms)</td></tr>
 <tr class="memdesc:ga46dfe79e7f5c9bedd616d91d8b51532e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the last relocalization status.  <a href="group__Controller__Operations.html#ga46dfe79e7f5c9bedd616d91d8b51532e">More...</a><br /></td></tr>
 <tr class="separator:ga46dfe79e7f5c9bedd616d91d8b51532e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -198,6 +226,35 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Functions for controlling and interacting with Aurora servers. </p>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gaf0ede9d6659014987f0484a780b03e5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf0ede9d6659014987f0484a780b03e5e">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_resume_recovery_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group__Controller__Operations.html#gaf0ede9d6659014987f0484a780b03e5e">slamtec_aurora_sdk_resume_recovery_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How a resume re-establishes the pose after a localization freeze. </p>
+<p>Passed to <a class="el" href="group__Controller__Operations.html#ga5d0f9d564707af76560ca2fe4371c4f1" title="Resume (unfreeze) localization, choosing how the pose is re-established.">slamtec_aurora_sdk_controller_resume_localization()</a>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaf0ede9d6659014987f0484a780b03e5eab4970d6c15a5e7aaab5d1f8d733a4350"></a>SLAMTEC_AURORA_SDK_RESUME_RECOVERY_LAST_POSE&#160;</td><td class="fielddoc"><p>Resume at the last pose and seed nothing (the default) </p>
+<p>Nothing is asserted about where the device is. If it moved while paused, tracking fails its own checks and the ordinary tracking-lost then relocalization path recovers it. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf0ede9d6659014987f0484a780b03e5eabf5bcdcbd20915d028e818e8b0c65bac"></a>SLAMTEC_AURORA_SDK_RESUME_RECOVERY_FORCE_POSE&#160;</td><td class="fielddoc"><p>Resume and force-set the supplied pose. </p>
+<p>Equivalent to unfreezing and issuing a force pose. Requires a pose; when none is supplied the auto-saved pre-freeze pose is used instead. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaf0ede9d6659014987f0484a780b03e5ea0da11baa84f39de549fe8dcaac366af0"></a>SLAMTEC_AURORA_SDK_RESUME_RECOVERY_RELOCALIZE&#160;</td><td class="fielddoc"><p>Resume and always relocalize. </p>
+<p>The pose is never asserted - it is only the centre of the first search stage, which widens to the whole map if that fails. Tracking resumes at the relocalization result, and may still enter a tracking-lost/relocalize cycle. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="ga5b844a511e4e67bb487778ec3d53ff01"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga5b844a511e4e67bb487778ec3d53ff01">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_controller_cancel_relocalization()</h2>
@@ -537,6 +594,51 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="gaa26eb6b7ca3a28841f8f1ea4ecc6cf6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa26eb6b7ca3a28841f8f1ea4ecc6cf6d">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_controller_get_tracking_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API slamtec_aurora_sdk_controller_get_tracking_status </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga1b24b46855355781582874b7fe0a9d72">slamtec_aurora_sdk_tracking_status_desc_t</a> *&#160;</td>
+          <td class="paramname"><em>status_out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>timeout_ms</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the full on-demand tracking status. </p>
+<p>One query returns the tracking state, the working state (which reports paused while localization is frozen or a map load is in progress), the pose recovery (force pose) progress and the current map id. Unlike the per-frame tracking info stream this stays available while the device is paused, since no frames flow then. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+    <tr><td class="paramname">status_out</td><td>- the tracking status snapshot will be stored in this pointer </td></tr>
+    <tr><td class="paramname">timeout_ms</td><td>- the timeout in milliseconds </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the error code </dd></dl>
+
+</div>
+</div>
 <a id="ga4e0bca5f102374737483880cd573da08"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga4e0bca5f102374737483880cd573da08">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_controller_is_connected()</h2>
 
@@ -653,6 +755,98 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>non-zero means subscribed </dd></dl>
+
+</div>
+</div>
+<a id="ga4d9d8b857ae497a7d1b7783bc9b42e44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4d9d8b857ae497a7d1b7783bc9b42e44">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_controller_request_freeze_localization()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API slamtec_aurora_sdk_controller_request_freeze_localization </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>freeze</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>timeout_ms</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Request the remote Device to toggle freeze localization/mapping processing. </p>
+<p>Resuming through this call uses SLAMTEC_AURORA_SDK_RESUME_RECOVERY_LAST_POSE: it resumes at the last pose and seeds nothing. If the device moved while paused, expect tracking lost followed by relocalization. Use <a class="el" href="group__Controller__Operations.html#ga5d0f9d564707af76560ca2fe4371c4f1" title="Resume (unfreeze) localization, choosing how the pose is re-established.">slamtec_aurora_sdk_controller_resume_localization()</a> to choose another recovery.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+    <tr><td class="paramname">freeze</td><td>- non-zero to freeze, zero to resume </td></tr>
+    <tr><td class="paramname">timeout_ms</td><td>- the timeout in milliseconds </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the error code </dd></dl>
+
+</div>
+</div>
+<a id="ga421dd0e907cf5824adf048b1b3bcd73d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga421dd0e907cf5824adf048b1b3bcd73d">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_controller_require_force_pose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API slamtec_aurora_sdk_controller_require_force_pose </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group__SDK__Basic__Data__Types.html#gafb6a2b46c1095a5a1542f47240f438af">slamtec_aurora_sdk_force_pose_request_t</a> *&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>timeout_ms</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Require the remote Device to perform force pose with a pose hint. </p>
+<p>A force pose is a resume carrying the force-pose recovery: the pose is asserted, then verified against the frames that follow. If it does not hold up, the device falls through to relocalization and, failing that, reports tracking lost.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+    <tr><td class="paramname">request</td><td>- the force pose request; zero the structure, then set at least the pose </td></tr>
+    <tr><td class="paramname">timeout_ms</td><td>- the timeout in milliseconds </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the error code </dd></dl>
 
 </div>
 </div>
@@ -959,6 +1153,97 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga5d0f9d564707af76560ca2fe4371c4f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5d0f9d564707af76560ca2fe4371c4f1">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_controller_resume_localization()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API slamtec_aurora_sdk_controller_resume_localization </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group__SDK__Basic__Data__Types.html#ga01ec79c4bb8c4129939e0eb931ba9233">slamtec_aurora_sdk_resume_options_t</a> *&#160;</td>
+          <td class="paramname"><em>options</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>timeout_ms</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resume (unfreeze) localization, choosing how the pose is re-established. </p>
+<p>The general form of the resume request. See slamtec_aurora_sdk_resume_recovery_t for what each option does. A pose is required for SLAMTEC_AURORA_SDK_RESUME_RECOVERY_FORCE_POSE (where it is asserted) and optional for SLAMTEC_AURORA_SDK_RESUME_RECOVERY_RELOCALIZE (where it only narrows the first search stage); it is ignored for SLAMTEC_AURORA_SDK_RESUME_RECOVERY_LAST_POSE. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+    <tr><td class="paramname">options</td><td>- the resume options; zero the structure, then set the recovery and, when the recovery needs one, the pose together with the HAS_POSE flag </td></tr>
+    <tr><td class="paramname">timeout_ms</td><td>- the timeout in milliseconds </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the error code </dd></dl>
+
+</div>
+</div>
+<a id="ga57eab38f9cdaf4942e7750862cda84d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga57eab38f9cdaf4942e7750862cda84d7">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_controller_resume_localization_with_pose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API slamtec_aurora_sdk_controller_resume_localization_with_pose </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="group__SDK__Basic__Data__Types.html#ga01840dc21269a490c9c337e9b723d0df">slamtec_aurora_sdk_pose_se3_t</a> *&#160;</td>
+          <td class="paramname"><em>resume_pose_twb</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>timeout_ms</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resume (unfreeze) localization with an explicit recovery pose. </p>
+<p>Leaves the freeze-localization state like requesting freeze=0, but supplies the pose (base in world, Twb) the tracker should recover at, overriding the auto-saved pre-freeze pose. Use after loading a different map while frozen, when the saved pose would be meaningless. On firmware without this extension the pose is ignored and the resume behaves like a plain unfreeze.</p>
+<p>Shorthand for <a class="el" href="group__Controller__Operations.html#ga5d0f9d564707af76560ca2fe4371c4f1" title="Resume (unfreeze) localization, choosing how the pose is re-established.">slamtec_aurora_sdk_controller_resume_localization()</a> with SLAMTEC_AURORA_SDK_RESUME_RECOVERY_FORCE_POSE. Note the pose is asserted, not verified: if it is wrong the device reports tracking lost at it and then relocalizes. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+    <tr><td class="paramname">resume_pose_twb</td><td>- the recovery pose (base to world); must not be NULL </td></tr>
+    <tr><td class="paramname">timeout_ms</td><td>- the timeout in milliseconds </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the error code </dd></dl>
+
+</div>
+</div>
 <a id="ga69a3c91798961f6e050abc8aaf030a7f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga69a3c91798961f6e050abc8aaf030a7f">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_controller_resync_map_data()</h2>
 
@@ -1119,6 +1404,47 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ga753ba1c5ae9406e93b8a48806307046c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga753ba1c5ae9406e93b8a48806307046c">&#9670;&nbsp;</a></span>slamtec_aurora_sdk_controller_set_fullres_image_subscription()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__SDK__Basic__Data__Types.html#ga594824a6dfa667c6bdd6c8f95b3a37a3">slamtec_aurora_sdk_errorcode_t</a> AURORA_SDK_API slamtec_aurora_sdk_controller_set_fullres_image_subscription </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__SDK__Basic__Data__Types.html#ga28b02b17902e8c35063bba0df20bd715">slamtec_aurora_sdk_session_handle_t</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>enable</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the full resolution camera image subscription. </p>
+<p>Enable or disable the full resolution camera image stream.</p>
+<p>When enabled, the device will stream full sensor resolution images (JPEG compressed).</p>
+<p>Use <a class="el" href="group__DataProvider__Operations.html#gab3202e187f650d134408e2968468414f" title="Peek the full resolution camera image.">slamtec_aurora_sdk_dataprovider_peek_camera_fullres_image()</a> to retrieve the images.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>- the session handle </td></tr>
+    <tr><td class="paramname">enable</td><td>- non-zero to enable, zero to disable </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the error code </dd></dl>
 
 </div>
 </div>
@@ -1350,6 +1676,7 @@ Functions</h2></td></tr>
 <p>Set the raw data subscription. </p>
 <p>Ask the controller to subscribe the raw camera image data from the server.</p>
 <p>As the raw image data is not compressed, it may cost a lot of network bandwidth.</p>
+<p>The raw image stream carries the very frames the device encodes the preview stream from, so while it is enabled it also acts as the preview image source: the redundant preview stream is suppressed (and restored once the raw subscription is disabled), and the raw frames feed <a class="el" href="group__DataProvider__Operations.html#gaa63eac86ea4c1fce3dff293ae96c6732" title="Peek the camera preview image.">slamtec_aurora_sdk_dataprovider_peek_camera_preview_image()</a> and the preview image callback. Preview images therefore stay available even for sessions created with SLAMTEC_AURORA_SDK_SESSION_FLAG_NO_PREVIEW_IMAGE_SUBSCRIPTION.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">handle</td><td>- the session handle </td></tr>

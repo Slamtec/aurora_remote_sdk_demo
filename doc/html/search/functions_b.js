@@ -1,6 +1,19 @@
 var searchData=
 [
-  ['querysessionstatus_1104',['querySessionStatus',['../classrp_1_1standalone_1_1aurora_1_1RemoteMapManager.html#aeaa00ab2944dd396dab225bedefb7599',1,'rp::standalone::aurora::RemoteMapManager']]],
-  ['querystatusfloat64_1105',['queryStatusFloat64',['../classrp_1_1standalone_1_1aurora_1_1DataRecorder.html#a4baa6ce0fe8609ec21ef50ea55dae03a',1,'rp::standalone::aurora::DataRecorder']]],
-  ['querystatusint64_1106',['queryStatusInt64',['../classrp_1_1standalone_1_1aurora_1_1DataRecorder.html#ae6d76da51f67b8eb8204c4399baf5e9f',1,'rp::standalone::aurora::DataRecorder']]]
+  ['peekcamerafullresimage_1417',['peekCameraFullresImage',['../classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a790487850b302fce9d1ca8ea5cd53cf6',1,'rp::standalone::aurora::RemoteDataProvider']]],
+  ['peekcamerapreviewimage_1418',['peekCameraPreviewImage',['../classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a6eefba14f1c9dc5a81e619821ce759f6',1,'rp::standalone::aurora::RemoteDataProvider']]],
+  ['peekdepthcameraframe_1419',['peekDepthCameraFrame',['../classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a3d4df2af85ddb5e080af126572ed4cb9',1,'rp::standalone::aurora::EnhancedImaging']]],
+  ['peekdepthcameraframewithconfidence_1420',['peekDepthCameraFrameWithConfidence',['../classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#af58371f80eb894fd934712c711a80b55',1,'rp::standalone::aurora::EnhancedImaging']]],
+  ['peekdepthcamerarelatedrectifiedimage_1421',['peekDepthCameraRelatedRectifiedImage',['../classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a0d18b406f19011cba350612d06352455',1,'rp::standalone::aurora::EnhancedImaging']]],
+  ['peekhistorypose_1422',['peekHistoryPose',['../classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a2133fad2e279e1303836de273db1e3aa',1,'rp::standalone::aurora::RemoteDataProvider']]],
+  ['peekimudata_1423',['peekIMUData',['../classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a9aa3bd005a4f0d6e13ba02c992736237',1,'rp::standalone::aurora::RemoteDataProvider']]],
+  ['peekrecentlidarscansinglelayer_1424',['peekRecentLIDARScanSingleLayer',['../classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a00c02b12393c2b3e1c5bf7ac3fc54ea9',1,'rp::standalone::aurora::RemoteDataProvider']]],
+  ['peekrelocalizationstatus_1425',['peekRelocalizationStatus',['../classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#af92b02eacad65a10e0c6a10cf8518fd6',1,'rp::standalone::aurora::RemoteDataProvider']]],
+  ['peeksemanticsegmentationframe_1426',['peekSemanticSegmentationFrame',['../classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#af8bab5da5833c2c9aab0f67056e81336',1,'rp::standalone::aurora::EnhancedImaging']]],
+  ['peeksemanticsegmentationframewithboundingboxes_1427',['peekSemanticSegmentationFrameWithBoundingBoxes',['../classrp_1_1standalone_1_1aurora_1_1EnhancedImaging.html#a7165cf13c06d0249719306381a205251',1,'rp::standalone::aurora::EnhancedImaging']]],
+  ['peektrackingdata_1428',['peekTrackingData',['../classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a448d3da5892ddce8c9751f95a65e9c19',1,'rp::standalone::aurora::RemoteDataProvider']]],
+  ['peekvslamsystemstatus_1429',['peekVSLAMSystemStatus',['../classrp_1_1standalone_1_1aurora_1_1RemoteDataProvider.html#a5aeffeeed7f264b35a44ff675e760a23',1,'rp::standalone::aurora::RemoteDataProvider']]],
+  ['pop_5fback_1430',['pop_back',['../classrp_1_1standalone_1_1aurora_1_1SDKServerConnectionDesc.html#a9d14c8cea3bfc58b2e105f93e63883b4',1,'rp::standalone::aurora::SDKServerConnectionDesc']]],
+  ['posecovariance_1431',['PoseCovariance',['../classrp_1_1standalone_1_1aurora_1_1PoseCovariance.html#a78c286dc4ccd8239b1608ac1e2f2ecb8',1,'rp::standalone::aurora::PoseCovariance::PoseCovariance()'],['../classrp_1_1standalone_1_1aurora_1_1PoseCovariance.html#ad1a7b07fc669e6f0a004530ddceaa4d5',1,'rp::standalone::aurora::PoseCovariance::PoseCovariance(const float *external_buffer)'],['../classrp_1_1standalone_1_1aurora_1_1PoseCovariance.html#a06ce4346588b964c341c73c4bb929871',1,'rp::standalone::aurora::PoseCovariance::PoseCovariance(const slamtec_aurora_sdk_pose_covariance_t &amp;c_struct)'],['../classrp_1_1standalone_1_1aurora_1_1PoseCovariance.html#a23d870e5705bedbaa47e7976e344e01c',1,'rp::standalone::aurora::PoseCovariance::PoseCovariance(const PoseCovariance &amp;other)']]],
+  ['push_5fback_1432',['push_back',['../classrp_1_1standalone_1_1aurora_1_1SDKServerConnectionDesc.html#aae82178f9f0fc839ccc031e874d7b5d8',1,'rp::standalone::aurora::SDKServerConnectionDesc']]]
 ];
